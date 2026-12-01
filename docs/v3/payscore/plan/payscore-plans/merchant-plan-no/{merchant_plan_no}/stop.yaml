@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2023.10.13
+  x-last-updated-at: 2024.09.02
   x-role:
     - 普通商户
   tags:
@@ -62,6 +62,9 @@ post:
             type: string
             description: 支付分计划状态
             example: NORMAL
+            enum:
+              - NORMAL #计划正常进行中，可以签约
+              - STOP #计划停止，无法签约，已签约的计划可以继续完成服务
           total_original_price:
             type: number
             description: 支付分计划原总金额(单位分)

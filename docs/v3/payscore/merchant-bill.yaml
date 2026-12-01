@@ -1,11 +1,11 @@
 get:
-  x-last-updated-at: 2021.09.18
+  x-last-updated-at: 2025.01.02
   x-role:
     - 直连商户
   tags:
     - 支付分
   summary: 商户申请获取对账单API
-  description: 商户可以调用此接口获取对账单文件的下载链接，并在有效期内请求下载链接可以下载对账单文件。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter6_1_29.shtml)
+  description: '商户可以调用此接口获取对账单文件的下载链接，并在有效期内请求下载链接可以下载对账单文件。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter6_1_29.shtml)'
   parameters:
     - name: bill_date
       in: query
@@ -13,14 +13,14 @@ get:
       type: string
       description: 账单日期
       example: '2019-06-11'
-    - name: tar_type
+    - type: string
+      name: tar_type
       in: query
       nullable: true
-      type: string
       description: 压缩类型
       example: GZIP
-      allOf:
-        - $ref: '../../definitions/Enumerations.yaml#BillTarType'
+      enum:
+        - GZIP
     - name: encryption_algorithm
       in: query
       required: true
@@ -28,7 +28,7 @@ get:
       description: 加密算法
       example: AEAD_AES_256_GCM
       enum:
-        - AEAD_AES_256_GCM #账单使用AEAD_AES_256_GCM加密算法进行加密
+        - AEAD_AES_256_GCM
     - name: service_id
       in: query
       required: true
@@ -36,7 +36,7 @@ get:
       description: 服务ID
       example: '2002000000000558128851361561536'
   responses:
-    '200':
+    "200":
       schema:
         type: object
         required:
@@ -68,6 +68,8 @@ get:
                   type: string
                   description: 哈希类型
                   example: SHA1
+                  enum:
+                    - SHA1 #Secure Hash Algorithm 1
                 hash_value:
                   type: string
                   description: 哈希值
@@ -75,7 +77,7 @@ get:
                 download_url:
                   type: string
                   description: 下载地址
-                  example: https://api.mch.weixin.qq.com/v3/payscore/bill/downloadurl?token=xxx
+                  example: 'https://api.mch.weixin.qq.com/v3/payscore/bill/downloadurl?token=xxx'
                 encrypt_key:
                   type: string
                   description: 加密密钥

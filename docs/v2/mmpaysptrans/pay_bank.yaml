@@ -1,4 +1,5 @@
 post:
+  x-last-updated-at: 2024.11.13
   x-api-cert-required: true
   tags:
     - APIv2∙资金应用∙付款

@@ -33,7 +33,7 @@ interface ApplyCancelWithdraw
                     'account_number' => 'd+xT+MQCvrLHeorwC+w==',
                 ],
                 'identity_info' => [
-                    'id_doc_type' => 'IDENTIFICATION_TYPE_IDCARD',
+                    'id_doc_type' => 'IDENTIFICATION_TYPE_ID_CARD',
                     'identification_name' => 'pVd1HJ6zyvPedzfg==',
                     'identification_no' => 'AOZdYGISxo4y44/UgZ69bkw==',
                 ],
@@ -70,7 +70,7 @@ interface ApplyCancelWithdraw
                     'account_number' => 'd+xT+MQCvrLHeorwC+w==',
                 ],
                 'identity_info' => [
-                    'id_doc_type' => 'IDENTIFICATION_TYPE_IDCARD',
+                    'id_doc_type' => 'IDENTIFICATION_TYPE_ID_CARD',
                     'identification_name' => 'pVd1HJ6zyvPedzfg==',
                     'identification_no' => 'AOZdYGISxo4y44/UgZ69bkw==',
                 ],

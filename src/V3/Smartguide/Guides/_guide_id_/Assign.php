@@ -15,7 +15,7 @@ interface Assign
      * @link https://wechatpay.im/openapi/v3/smartguide/guides/%7Bguide_id%7D/assign
      */
     public function post(array $options = [
-        'guide_id' => '',
+        'guide_id' => 'LLA3WJ6DSZUfiaZDS79FH5Wm5m4X69TBic',
         'json' => [
             'sub_mchid' => '1234567890',
             'out_trade_no' => '20150806125346',
@@ -28,7 +28,7 @@ interface Assign
      * @link https://wechatpay.im/openapi/v3/smartguide/guides/%7Bguide_id%7D/assign
      */
     public function postAsync(array $options = [
-        'guide_id' => '',
+        'guide_id' => 'LLA3WJ6DSZUfiaZDS79FH5Wm5m4X69TBic',
         'json' => [
             'sub_mchid' => '1234567890',
             'out_trade_no' => '20150806125346',

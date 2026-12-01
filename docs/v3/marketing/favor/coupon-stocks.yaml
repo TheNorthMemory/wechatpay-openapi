@@ -7,44 +7,265 @@ post:
   tags:
     - 运营工具∙代金券
   summary: 创建代金券批次API
-  description: 通过调用此接口可创建代金券批次，包括预充值&免充值类型。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/marketing/convention/chapter3_1.shtml)
+  description: '通过调用此接口可创建代金券批次，包括预充值&免充值类型。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/marketing/convention/chapter3_1.shtml)'
   parameters:
     - name: _
       in: body
       required: true
       schema:
-        allOf:
-          - $ref: '../../../definitions/FavorCouponStock.yaml#StockBase'
-          - $ref: '../../../definitions/FavorCouponStock.yaml#StockExtra'
-          - type: object
+        type: object
+        required:
+          - stock_name
+          - available_begin_time
+          - available_end_time
+          - stock_use_rule
+          - no_cash
+          - stock_type
+          - belong_merchant
+          - coupon_use_rule
+          - out_request_no
+        properties:
+          stock_name:
+            type: string
+            description: 批次名称
+            example: 微信支付代金券批次
+          available_begin_time:
+            type: string
+            format: rfc3339
+            description: 开始时间
+            example: '2015-05-20T13:29:35.120+08:00'
+          available_end_time:
+            type: string
+            format: rfc3339
+            description: 结束时间
+            example: '2015-05-20T13:29:35.120+08:00'
+          stock_use_rule:
+            type: object
+            required:
+              - max_coupons
+              - max_amount
+              - max_coupons_per_user
+              - natural_person_limit
+              - prevent_api_abuse
             properties:
-              pattern_info:
+              max_coupons:
+                type: integer
+                description: 发放总上限
+                example: 100
+              max_amount:
+                type: integer
+                description: 总预算
+                example: 5000
+              max_amount_by_day:
+                type: integer
+                description: 单天发放上限金额
+                example: 400
+              max_coupons_per_user:
+                type: integer
+                description: 单个用户可领个数
+                example: 3
+              natural_person_limit:
+                type: boolean
+                description: 是否开启自然人限制
+              prevent_api_abuse:
+                type: boolean
+                description: api发券防刷
+            description: 发放规则
+          no_cash:
+            type: boolean
+            description: 是否无资金流
+          stock_type:
+            type: string
+            description: 批次类型
+            enum:
+              - NORMAL
+              - DISCOUNT
+              - EXCHAHGE
+              - RANDOM
+              - DISCOUNT_CUT
+          comment:
+            type: string
+            description: 批次备注
+            example: 零售批次
+          belong_merchant:
+            type: string
+            description: 归属商户号
+            example: '98568865'
+          pattern_info:
+            type: object
+            required:
+              - description
+            properties:
+              jump_target:
+                type: string
+                description: 卡包跳转目标
+                example: PAYMENT_CODE
+                enum:
+                  - PAYMENT_CODE
+                  - MINI_PROGRAM
+                  - DEFAULT_PAGE
+              mini_program_appid:
+                type: string
+                description: 小程序appid
+                example: wx23232232323
+              mini_program_path:
+                type: string
+                description: 小程序path
+                example: /path/index/index
+              description:
+                type: string
+                description: 使用说明
+                example: 微信支付营销代金券
+              merchant_logo:
+                type: string
+                description: 商户logo
+                example: CDN地址
+              merchant_name:
+                type: string
+                description: 品牌名称
+                example: 微信支付
+              background_color:
+                type: string
+                description: 背景颜色
+                enum:
+                  - COLOR010 #色值 #63b359
+                  - COLOR020 #色值 #2c9f67
+                  - COLOR030 #色值 #509fc9
+                  - COLOR040 #色值 #5885cf
+                  - COLOR050 #色值 #9062c0
+                  - COLOR060 #色值 #d09a45
+                  - COLOR070 #色值 #e4b138
+                  - COLOR080 #色值 #ee903c
+                  - COLOR081 #色值 #f08500
+                  - COLOR082 #色值 #a9d92d
+                  - COLOR090 #色值 #dd6549
+                  - COLOR100 #色值 #cc463d
+                  - COLOR101 #色值 #cf3e36
+                  - COLOR102 #色值 #5E6671
+              coupon_image:
+                type: string
+                description: 券详情图片
+                example: https://qpic.cn/xxx
+          coupon_use_rule:
+            type: object
+            required:
+              - available_merchants
+            properties:
+              combine_use:
+                type: boolean
+                description: 是否可叠加其他优惠
+              coupon_available_time:
                 type: object
+                description: 券生效时间
                 properties:
-                  jump_target:
-                    type: string
-                    description: 卡包跳转目标
-                    example: PAYMENT_CODE
-                    enum:
-                      - PAYMENT_CODE
-                      - MINI_PROGRAM
-                      - DEFAULT_PAGE
-                  mini_program_appid:
-                    type: string
-                    description: 小程序appid
-                    example: wx23232232323
-                  mini_program_path:
-                    type: string
-                    description: 小程序path
-                    example: /path/index/index
-              coupon_use_rule:
-                type: object
-                properties:
-                  combine_use:
+                  fix_available_time:
+                    type: object
+                    description: 固定时间段可用
+                    required:
+                      - available_week_day
+                      - begin_time
+                    properties:
+                      available_week_day:
+                        type: array
+                        description: 可用星期数
+                        items:
+                          type: integer
+                          enum:
+                           - 0
+                           - 1
+                           - 2
+                           - 3
+                           - 4
+                           - 5
+                           - 6
+                      begin_time:
+                        type: integer
+                        description: 当天开始时间
+                        example: 0
+                      end_time:
+                        type: integer
+                        description: 当天结束时间
+                        example: 3600
+                  second_day_available:
                     type: boolean
-                    description: 是否可叠加其他优惠
+                    description: 领取第二天生效
+                  available_time_after_receive:
+                    type: integer
+                    description: 领取后有效时间
+                    example: 7
+              fixed_normal_coupon:
+                type: object
+                description: 固定面额满减券使用规则
+                required:
+                  - coupon_amount
+                  - transaction_minimum
+                properties:
+                  coupon_amount:
+                    type: integer
+                    description: 面额
+                    example: 100
+                  transaction_minimum:
+                    type: integer
+                    description: 门槛
+                    example: 100
+              goods_tag:
+                type: array
+                description: 订单优惠标记
+                items:
+                  type: string
+              trade_type:
+                type: array
+                description: 指定支付模式
+                items:
+                  type: string
+                  enum:
+                    - MICROAPP #小程序支付
+                    - APPPAY #APP支付
+                    - PPAY #免密支付
+                    - CARD #刷卡支付
+                    - FACE #人脸支付
+                    - OTHER #其他支付，公众号、扫码等
+              available_items:
+                type: array
+                description: 可核销商品编码
+                items:
+                  type: string
+              unavailable_items:
+                type: array
+                description: 不参与优惠商品编码
+                items:
+                  type: string
+              available_merchants:
+                type: array
+                description: 可核销商户号
+                items:
+                  type: string
+              limit_card:
+                type: object
+                description: 指定银行卡BIN
+                required:
+                  - name
+                  - bin
+                properties:
+                  name:
+                    type: string
+                    description: 银行卡名字
+                    example: 精粹白金
+                  bin:
+                    type: array
+                    description: 银行卡BIN
+                    items:
+                      type: string
+          out_request_no:
+            type: string
+            description: 商户单据号
+            example: example_out_request_no
+          ext_info:
+            type: string
+            description: 扩展属性
+            example: '{"exinfo1":"1234","exinfo2":"3456"}'
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:

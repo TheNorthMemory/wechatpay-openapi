@@ -1,9 +1,10 @@
 post:
+  x-last-updated-at: 2025.07.04
   x-api-cert-required: true
   tags:
     - APIv2∙资金应用∙分账
   summary: 请求多次分账
-  description: '微信订单支付成功后，服务商代子商户发起分账请求，将结算后的钱分到分账接收方。多次分账请求仅会按照传入的分账接收方进行分账，不会对剩余的金额进行任何操作。故操作成功后，在待分账金额不等于零时，订单依旧能够再次进行分账。● 多次分账，可以将本商户作为分账接收方直接传入，实现释放资金给本商户的功能。[官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation.php?chapter=27_6&index=2) [官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation_sl.php?chapter=25_6&index=2)'
+  description: 微信订单支付成功后，服务商代子商户发起分账请求，将结算后的钱分到分账接收方。多次分账请求仅会按照传入的分账接收方进行分账，不会对剩余的金额进行任何操作。故操作成功后，在待分账金额不等于零时，订单依旧能够再次进行分账。● 多次分账，可以将本商户作为分账接收方直接传入，实现释放资金给本商户的功能。[官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation.php?chapter=27_6&index=2) [官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation_sl.php?chapter=25_6&index=2)
   consumes:
     - application/xml
   produces:
@@ -13,9 +14,274 @@ post:
       in: body
       required: true
       schema:
-        $ref: '../../../definitions/multiprofitsharing.yaml#/multiprofitsharing.request'
+        type: object
+        xml:
+          name: xml
+        required:
+          - mch_id
+          - appid
+          - nonce_str
+          - sign
+          - sign_type
+          - transaction_id
+          - out_order_no
+          - receivers
+        properties:
+          mch_id:
+            type: string
+            description: 商户号
+            example: '1900000100'
+            maxLength: 32
+          sub_mch_id:
+            type: string
+            description: 子商户号
+            example: '1900000109'
+            maxLength: 32
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888
+            maxLength: 32
+          sub_appid:
+            type: string
+            description: 子商户公众账号ID
+            example: wx8888888888888888
+            maxLength: 32
+            nullable: true
+          nonce_str:
+            type: string
+            description: 随机字符串
+            example: 5K8264ILTKCH16CQ2502SI8ZNMTM67VS
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            example: C380BEC2BFD727A4B6845133519F3AD6C380BEC2BFD727A4B6845133519F3AD6
+            maxLength: 64
+          sign_type:
+            type: string
+            description: 签名类型
+            example: HMAC-SHA256
+            maxLength: 32
+            enum:
+              - HMAC-SHA256
+          transaction_id:
+            type: string
+            description: 微信订单号
+            example: '4208450740201411110007820472'
+            maxLength: 32
+          out_order_no:
+            type: string
+            description: 商户分账单号
+            example: P20150806125346
+            maxLength: 64
+          receivers:
+            type: string
+            format: jsonArrayLike
+            description: 分账接收方列表`JSON`格式字符串
+            maxLength: 10240
+            example: '[{"type": "MERCHANT_ID","account": "190001001","amount": 100,"description": "分到商户"}, {"type": "PERSONAL_OPENID","account": "86693952","amount": 888,"description": "分到个人"}]'
+            xml:
+              x-cdata: true
+            x-json:
+              type: array
+              x-key: receiver
+              description: 分账接收方列表`JSON`表达式
+              items:
+                type: object
+                required:
+                  - type
+                  - account
+                  - amount
+                  - description
+                properties:
+                  type:
+                    type: string
+                    description: 分账接收方类型
+                    enum:
+                      - MERCHANT_ID
+                      - PERSONAL_OPENID
+                      - PERSONAL_SUB_OPENID
+                  account:
+                    type: string
+                    description: 分账接收方账号
+                    example: '190001001'
+                  amount:
+                    type: number
+                    description: 分账金额
+                    example: 100
+                  description:
+                    type: string
+                    description: 分账描述
+                    example: 分到商户
+                  name:
+                    type: string
+                    description: 分账个人接收方姓名
+                    example: 分到个人
+          brand_mch_id:
+            type: string
+            description: 品牌主商户号
+            example: '1900000108'
+            maxLength: 32
   responses:
     '200':
       description: ''
       schema:
-        $ref: '../../../definitions/multiprofitsharing.yaml#/multiprofitsharing.response'
+        type: object
+        xml:
+          name: xml
+        required:
+          - return_code
+          - appid
+          - mch_id
+          - nonce_str
+          - sign
+          - result_code
+          - transaction_id
+          - out_order_no
+          - order_id
+          - status
+        properties:
+          sub_appid:
+            type: string
+            description: 子商户公众账号ID
+            maxLength: 32
+            nullable: true
+          sub_mch_id:
+            type: string
+            description: 子商户号
+            maxLength: 32
+          return_code:
+            type: string
+            description: 返回状态码
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          return_msg:
+            type: string
+            description: 返回信息
+            maxLength: 128
+            nullable: true
+          appid:
+            type: string
+            description: 公众账号ID
+            maxLength: 32
+          mch_id:
+            type: string
+            description: 商户号
+            maxLength: 32
+          nonce_str:
+            type: string
+            description: 随机字符串
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            maxLength: 32
+          result_code:
+            type: string
+            description: 业务结果
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          err_code:
+            type: string
+            description: 错误代码
+            maxLength: 32
+            nullable: true
+          err_code_des:
+            type: string
+            description: 错误代码描述
+            maxLength: 128
+            nullable: true
+          transaction_id:
+            type: string
+            description: 微信订单号
+            example: '4208450740201411110007820472'
+            maxLength: 32
+          out_order_no:
+            type: string
+            description: 商户分账单号
+            example: P20150806125346
+            maxLength: 64
+          order_id:
+            type: string
+            description: 微信分账单号
+            example: '3008450740201411110007820472'
+            maxLength: 64
+          receivers:
+            type: string
+            format: jsonArrayLike
+            description: 分账接收方列表`JSON`格式字符串
+            maxLength: 10240
+            xml:
+              x-cdata: true
+            example: '[{"type": "MERCHANT_ID","account": "190001001","amount": 100,"description": "分到商户","detail_id": "36011111111111111111111","finish_time": "20180608170132","receiver_mchid": "1900000110""result": "SUCCESS"}, {"type": "PERSONAL_OPENID","account": "86693952","amount": 888,"description": "分到个人","detail_id": "36011111111111111111111","finish_time": "20180608170132","receiver_mchid": "1900000110","result": "SUCCESS"}]'
+            x-json:
+              type: array
+              x-key: receiver
+              description: 分账接收方列表`JSON`表达式
+              items:
+                type: object
+                required:
+                  - type
+                  - amount
+                  - description
+                  - detail_id
+                  - finish_time
+                  - receiver_account
+                  - receiver_mchid
+                  - result
+                properties:
+                  type:
+                    type: string
+                    description: 分账接收方类型
+                    enum:
+                      - MERCHANT_ID
+                      - PERSONAL_OPENID
+                      - PERSONAL_SUB_OPENID
+                  amount:
+                    type: number
+                    description: 分账金额
+                    example: 100
+                  description:
+                    type: string
+                    description: 分账描述
+                    example: 分到商户
+                  detail_id:
+                    type: string
+                    description: 分账明细单号
+                    example: '36011111111111111111111'
+                  finish_time:
+                    type: string
+                    description: 分账完成时间
+                    example: '20180608170132'
+                  receiver_account:
+                    type: string
+                    description: 分账接收方账号
+                    example: '190001001'
+                  receiver_mchid:
+                    type: string
+                    description: 分账接收商户号
+                    example: '1900000110'
+                  result:
+                    type: string
+                    description: 分账结果
+                    enum:
+                      - PENDING
+                      - SUCCESS
+                      - CLOSED
+          status:
+            type: string
+            description: 分账单状态
+            maxLength: 32
+            enum:
+              - PROCESSING #处理中
+              - FINISHED #处理完成
+          brand_mch_id:
+            type: string
+            description: 品牌主商户号
+            example: '1900000108'
+            maxLength: 32

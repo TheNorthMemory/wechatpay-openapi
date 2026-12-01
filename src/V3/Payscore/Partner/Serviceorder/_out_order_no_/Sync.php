@@ -21,9 +21,7 @@ interface Sync
             'sub_mchid' => '1900000109',
             'type' => 'Order_Paid',
             'detail' => [
-                'seq' => 1,
                 'paid_time' => '20091225091210',
-                'paid_amount' => 1,
             ],
         ],
     ]): ResponseInterface;
@@ -40,9 +38,7 @@ interface Sync
             'sub_mchid' => '1900000109',
             'type' => 'Order_Paid',
             'detail' => [
-                'seq' => 1,
                 'paid_time' => '20091225091210',
-                'paid_amount' => 1,
             ],
         ],
     ]): PromiseInterface;

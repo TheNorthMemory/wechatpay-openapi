@@ -1,4 +1,5 @@
 post:
+  x-last-updated-at: 2025.06.19
   tags:
     - APIv2∙酒店押金
   summary: 支付押金（JSAPI/APP支付）

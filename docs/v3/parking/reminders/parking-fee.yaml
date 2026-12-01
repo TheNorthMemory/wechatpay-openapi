@@ -81,3 +81,11 @@ post:
             type: integer
             description: 已付金额
             example: 0
+          code:
+            type: string
+            description: 响应码
+            example: PARAM_ERROR
+          message:
+            type: string
+            description: 返回信息
+            example: 参数错误

@@ -1,8 +1,9 @@
 post:
+  x-last-updated-at: 2025.03.21
   tags:
     - 沙箱环境
   summary: 获取验签密钥API
-  description: '[官方沙箱环境文档](https://pay.weixin.qq.com/wiki/doc/api/tools/sp_coupon.php?chapter=23_1&index=2)'
+  description: '[官方沙箱环境文档](https://pay.weixin.qq.com/doc/v2/merchant/4011984810)'
   consumes:
     - application/xml
   produces:
@@ -45,7 +46,6 @@ post:
               name: xml
             required:
               - return_code
-              - return_msg
             properties:
               return_code:
                 type: string
@@ -60,12 +60,12 @@ post:
                 description: 返回信息
                 example: OK
                 maxLength: 128
+                nullable: true
           - type: object
             xml:
               name: xml
             required:
               - mch_id
-              - sandbox_signkey
             properties:
               mch_id:
                 type: string
@@ -77,3 +77,4 @@ post:
                 description: 沙箱密钥
                 example: 013467007045764
                 maxLength: 32
+                nullable: true

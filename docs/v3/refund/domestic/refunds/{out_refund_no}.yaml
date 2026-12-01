@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2023.10.18
+  x-last-updated-at: 2026.01.09
   x-role:
     - 直连商户
     - 服务商
@@ -54,6 +54,11 @@ get:
             type: string
             description: 退款渠道
             example: ORIGINAL
+            enum:
+              - ORIGINAL #原路退款
+              - BALANCE #退回到余额
+              - OTHER_BALANCE #原账户异常退到其他余额账户
+              - OTHER_BANKCARD #原银行卡异常退到其他银行卡
           user_received_account:
             type: string
             description: 退款入账账户
@@ -70,10 +75,22 @@ get:
             type: string
             description: 退款状态
             example: SUCCESS
+            enum:
+              - SUCCESS #退款成功
+              - CLOSED #退款关闭
+              - PROCESSING #退款处理中
+              - ABNORMAL #退款异常
           funds_account:
             type: string
             description: 资金账户
             example: UNSETTLED
+            enum:
+              - UNSETTLED #未结算资金
+              - AVAILABLE #可用余额
+              - UNAVAILABLE #不可用余额
+              - OPERATION #运营户
+              - BASIC #基本账户（含可用余额和不可用余额）
+              - ECNY_BASIC #数字人民币基本账户
           amount:
             type: object
             description: 金额信息
@@ -108,6 +125,9 @@ get:
                       type: string
                       description: 出资账户类型
                       example: AVAILABLE
+                      enum:
+                        - AVAILABLE #可用余额
+                        - UNAVAILABLE #不可用余额
                     amount:
                       type: integer
                       description: 出资金额
@@ -140,6 +160,12 @@ get:
                 type: number
                 description: 手续费退款金额
                 example: 100
+              account:
+                type: string
+                description: 出资账户类型
+              amount:
+                type: integer
+                description: 出资金额
           promotion_detail:
             type: array
             description: 优惠退款信息
@@ -160,10 +186,16 @@ get:
                   type: string
                   description: 优惠范围
                   example: SINGLE
+                  enum:
+                    - GLOBAL #全场优惠类型
+                    - SINGLE #单品优惠类型
                 type:
                   type: string
                   description: 优惠类型
                   example: DISCOUNT
+                  enum:
+                    - COUPON #代金券类型，需要走结算资金的充值型代金券
+                    - DISCOUNT #优惠券类型，不走结算资金的免充值型优惠券
                 amount:
                   type: integer
                   description: 优惠券面额
@@ -207,3 +239,18 @@ get:
                         type: integer
                         description: 商品退货数量
                         example: 1
+                wechatpay_goods_id:
+                  type: string
+                  description: 微信侧商品编码
+                goods_name:
+                  type: string
+                  description: 商品名称
+                unit_price:
+                  type: integer
+                  description: 商品单价
+                refund_quantity:
+                  type: integer
+                  description: 商品退货数量
+                merchant_goods_id:
+                  type: string
+                  description: 商户侧商品编码

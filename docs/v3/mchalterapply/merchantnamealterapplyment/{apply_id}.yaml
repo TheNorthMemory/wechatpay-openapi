@@ -21,8 +21,8 @@ get:
         required:
           - apply_id
           - out_request_no
-          - merchant_code
           - state
+          - sub_mchid
         properties:
           apply_id:
             type: string
@@ -31,11 +31,7 @@ get:
           out_request_no:
             type: string
             description: 业务申请编号
-            example: '1900013511_10000'
-          merchant_code:
-            type: string
-            description: 微信支付商户号
-            example: '1900006491'
+            example: 1900013511_10000
           state:
             type: string
             description: 申请单状态
@@ -50,3 +46,7 @@ get:
             type: string
             description: 总体驳回原因
             example: 身份证背面识别失败，请上传更清晰的身份证图片。
+          sub_mchid:
+            type: string
+            description: 二级商户号
+            example: '1900006491'

@@ -33,7 +33,7 @@ post:
           out_request_no:
             type: string
             description: 创建请求单号
-            example: '34657_20250101_123456'
+            example: 34657_20250101_123456
           stock:
             type: object
             description: 批次信息

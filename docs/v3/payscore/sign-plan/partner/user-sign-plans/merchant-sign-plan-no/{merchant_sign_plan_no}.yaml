@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2023.10.13
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
   tags:
@@ -92,6 +92,12 @@ get:
             type: string
             description: 计划签约状态
             example: UNSIGNED
+            enum:
+              - UNSIGNED #用户未签约
+              - SIGNED #用户已签约
+              - SIGN_PLAN_CANCEL #签约计划已取消
+              - COMPLETE #签约计划的所有计划详情已经全部完成
+              - EXPIRE #签约计划已过期
           cancel_sign_time:
             type: string
             format: rfc3339
@@ -101,6 +107,11 @@ get:
             type: string
             description: 签约计划取消类型
             example: NOT_CANCEL
+            enum:
+              - NOT_CANCEL #用户已签约协议未取消
+              - USER #用户取消已签约的协议
+              - MERCHANT #商户取消已签约的协议
+              - REVOKE_SERVICE #用户解除服务授权时取消服务下的已签约协议
           cancel_reason:
             type: string
             description: 签约计划取消原因
@@ -159,6 +170,11 @@ get:
                   type: string
                   description: 计划明细状态
                   example: NOT_USED
+                  enum:
+                    - NOT_USED #本计划详情还未使用
+                    - USING #本计划详情使用中，已有对应的服务订单
+                    - USED #本计划详情已使用，对应的服务订单已完成支付
+                    - SIGN_PLAN_DETAIL_CANCEL #本计划详情已取消使用，对应的服务订单已取消
                 order_id:
                   type: string
                   description: 计划明细对应的支付分服务单号

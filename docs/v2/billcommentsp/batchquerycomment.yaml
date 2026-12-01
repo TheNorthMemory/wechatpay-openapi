@@ -1,9 +1,10 @@
 post:
+  x-last-updated-at: 2025.04.18
   x-api-cert-required: true
   tags:
     - APIv2∙通用
   summary: 拉取订单评价数据
-  description: '商户可以通过该接口拉取用户在微信支付交易记录中针对你的支付记录进行的评价内容。商户可结合商户系统逻辑对该内容数据进行存储、分析、展示、客服回访以及其他使用。如商户业务对评价内容有依赖，可主动引导用户进入微信支付交易记录进行评价。[官方JSAPI文档](https://pay.weixin.qq.com/wiki/doc/api/jsapi.php?chapter=9_17&index=11) [官方NATIVE文档](https://pay.weixin.qq.com/wiki/doc/api/native.php?chapter=9_17&index=11) [官方APP文档](https://pay.weixin.qq.com/wiki/doc/api/app/app.php?chapter=9_99&index=12) [官方H5文档](https://pay.weixin.qq.com/wiki/doc/api/H5.php?chapter=9_17&index=11) [官方小程序支付文档](https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_17&index=11)'
+  description: 商户可以通过该接口拉取用户在微信支付交易记录中针对你的支付记录进行的评价内容。商户可结合商户系统逻辑对该内容数据进行存储、分析、展示、客服回访以及其他使用。如商户业务对评价内容有依赖，可主动引导用户进入微信支付交易记录进行评价。[官方JSAPI文档](https://pay.weixin.qq.com/wiki/doc/api/jsapi.php?chapter=9_17&index=11) [官方NATIVE文档](https://pay.weixin.qq.com/wiki/doc/api/native.php?chapter=9_17&index=11) [官方APP文档](https://pay.weixin.qq.com/wiki/doc/api/app/app.php?chapter=9_99&index=12) [官方H5文档](https://pay.weixin.qq.com/wiki/doc/api/H5.php?chapter=9_17&index=11) [官方小程序支付文档](https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_17&index=11)
   consumes:
     - application/xml
   produces:
@@ -13,9 +14,110 @@ post:
       in: body
       required: true
       schema:
-        $ref: '../../definitions/batchquerycomment.yaml#/batchquerycomment.request'
+        type: object
+        xml:
+          name: xml
+        required:
+          - appid
+          - mch_id
+          - nonce_str
+          - sign
+          - sign_type
+          - begin_time
+          - end_time
+          - offset
+        properties:
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888
+            maxLength: 32
+          mch_id:
+            type: string
+            description: 商户号
+            example: '1900000109'
+            maxLength: 32
+          nonce_str:
+            type: string
+            description: 随机字符串
+            example: 5K8264ILTKCH16CQ2502SI8ZNMTM67VS
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            example: 3AE1368BD96B4644FA5823E024CFE938F1B852EFA87919EDDEE324AE24C8C04F
+            maxLength: 64
+          sign_type:
+            type: string
+            description: 签名类型
+            example: HMAC-SHA256
+            maxLength: 32
+            enum:
+              - HMAC-SHA256
+          begin_time:
+            type: string
+            description: 开始时间
+            example: '20170724000000'
+            maxLength: 19
+          end_time:
+            type: string
+            description: 结束时间
+            example: '20170725000000'
+            maxLength: 19
+          offset:
+            type: number
+            format: uint
+            description: 位移
+            example: '0'
+            maxLength: 64
+          limit:
+            type: number
+            format: uint
+            description: 条数
+            example: '100'
+            maxLength: 32
+            nullable: true
   responses:
     '200':
       description: ''
       schema:
-        $ref: '../../definitions/batchquerycomment.yaml#/batchquerycomment.response'
+        type: object
+        xml:
+          name: xml
+        required:
+          - return_code
+          - return_msg
+          - result_code
+          - err_code
+        properties:
+          return_code:
+            type: string
+            description: 返回状态码
+            example: SUCCESS
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          return_msg:
+            type: string
+            description: 返回信息
+            example: OK
+            maxLength: 128
+          result_code:
+            type: string
+            description: 业务结果
+            example: FAIL
+            maxLength: 16
+            enum:
+              - FAIL
+          err_code:
+            type: string
+            description: 错误代码
+            example: SYSTEMERROR
+            maxLength: 16
+          err_code_des:
+            type: string
+            description: 错误代码描述
+            example: 签名失败
+            maxLength: 128
+            nullable: true

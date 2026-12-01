@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2022.08.09
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
   tags:
@@ -22,6 +22,7 @@ get:
       in: query
       type: integer
       description: 请求资源起始位置
+      example: 0
     - name: limit
       in: query
       type: integer
@@ -227,3 +228,6 @@ get:
                     - OTHER_FAIL_REASON_TYPE
                     - REALNAME_ACCOUNT_RECEIVED_QUOTA_EXCEED
                     - TRANSFER_REMARK_SET_FAIL
+                    - RECEIVE_ACCOUNT_NOT_PERMMIT #请在产品设置中调整，添加该用户为收款人
+                    - PAYEE_ACCOUNT_ABNORMAL #请联系用户完善其在微信支付的身份信息以继续收款
+                    - PAYER_ACCOUNT_ABNORMAL #可前往商户平台获取解除功能限制指引

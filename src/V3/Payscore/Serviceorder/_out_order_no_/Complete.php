@@ -15,7 +15,7 @@ interface Complete
      * @link https://wechatpay.im/openapi/v3/payscore/serviceorder/%7Bout_order_no%7D/complete
      */
     public function post(array $options = [
-        'out_order_no' => '',
+        'out_order_no' => '1234323JKHDFE1243252',
         'json' => [
             'appid' => 'wxd678efh567hg6787',
             'service_id' => '2002000000000558128851361561536',
@@ -57,7 +57,7 @@ interface Complete
      * @link https://wechatpay.im/openapi/v3/payscore/serviceorder/%7Bout_order_no%7D/complete
      */
     public function postAsync(array $options = [
-        'out_order_no' => '',
+        'out_order_no' => '1234323JKHDFE1243252',
         'json' => [
             'appid' => 'wxd678efh567hg6787',
             'service_id' => '2002000000000558128851361561536',

@@ -45,15 +45,10 @@ post:
                 example: MERCHANT
                 enum:
                   - MERCHANT
-                  - TRANSACTION_USER
               mch_info:
                 type: object
                 description: 转账接收方商户信息
                 properties:
-                  mch_id:
-                    type: string
-                    description: 商户号
-                    example: '1900001108'
                   mchid:
                     type: string
                     description: 商户号
@@ -95,10 +90,6 @@ post:
             type: string
             description: 二级商户号
             example: '1900000109'
-          sub_appid:
-            type: string
-            description: 二级商户AppID
-            example: wx8888888888888888
           business_type:
             type: string
             description: 业务类型
@@ -127,9 +118,9 @@ post:
                     type: object
                     description: 转账接收方商户信息
                     properties:
-                      mch_id:
+                      mchid:
                         type: string
-                        description: 商户号
+                        description: 商户号，接收方类型为MERCHANT时，接收方账号为商户号
                         example: '1900001108'
           out_bill_no:
             type: string
@@ -176,3 +167,7 @@ post:
             type: string
             description: 出资商户号
             example: '1900001109'
+          sp_appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888

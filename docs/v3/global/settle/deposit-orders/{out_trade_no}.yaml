@@ -1,0 +1,79 @@
+get:
+  x-last-updated-at: 2026.11.27
+  x-role:
+    - 机构模式
+  tags:
+    - 跨境∙押金
+  summary: 押金消费查询
+  description: 查询押金订单
+  parameters:
+    - name: out_trade_no
+      in: path
+      type: string
+      required: true
+      description: 商户订单号
+      example: '1217752501201407033233368018'
+    - name: sp_appid
+      in: query
+      type: string
+      required: true
+      description: 机构APPID
+      example: wx8888888888888888
+    - name: sub_appid
+      in: query
+      type: string
+      required: false
+      description: 子商户APPID
+      example: wx8888888888888888
+    - name: sub_mchid
+      in: query
+      type: string
+      required: true
+      description: 子商户号
+      example: '1900000109'
+  responses:
+    '200':
+      schema:
+        type: object
+        required:
+          - code
+          - message
+        properties:
+          consumption_state:
+            type: string
+            description: 押金消费状态
+            example: REVERSED
+          total_amount:
+            type: string
+            description: 押金标价金额
+            example: '10000'
+          total_amount_currency:
+            type: string
+            description: 押金标价币种
+            example: HKD
+          transaction_id:
+            type: string
+            description: 微信订单号
+            example: '4200000002202604259056512307'
+          out_trade_no:
+            type: string
+            description: 商户订单号
+            example: '1217752501201407033233368018'
+          success_time:
+            type: string
+            format: rfc3339
+            description: 支付成功时间
+            example: '1990-12-31T15:59:60-08:00'
+          consume_amount:
+            type: string
+            description: 押金消费标价金额
+            example: '888'
+          consume_amount_currency:
+            type: string
+            description: 押金消费标价币种
+            example: HKD
+          consume_time:
+            type: string
+            format: rfc3339
+            description: 押金消费时间
+            example: '1990-12-31T15:59:60-08:00'

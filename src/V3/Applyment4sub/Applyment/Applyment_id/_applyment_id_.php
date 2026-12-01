@@ -15,7 +15,7 @@ interface _applyment_id_
      * @link https://wechatpay.im/openapi/v3/applyment4sub/applyment/applyment_id/%7Bapplyment_id%7D
      */
     public function get(array $options = [
-        'applyment_id' => '',
+        'applyment_id' => '2000001234567890',
     ]): ResponseInterface;
 
     /**
@@ -24,6 +24,6 @@ interface _applyment_id_
      * @link https://wechatpay.im/openapi/v3/applyment4sub/applyment/applyment_id/%7Bapplyment_id%7D
      */
     public function getAsync(array $options = [
-        'applyment_id' => '',
+        'applyment_id' => '2000001234567890',
     ]): PromiseInterface;
 }

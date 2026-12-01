@@ -6,7 +6,7 @@ patch:
     - 支付分∙先享卡
   deprecated: true
   summary: 更新先享卡订单API
-  description: 当用户在商户侧消费时，用户完成微信先享卡的目标或者领取奖励时，商户需要将信息同步至微信先享卡平台，用于在微信先享卡小程序展示及先享卡到期后的用户结算。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/payscore/discount-card/chapter3_2.shtml)
+  description: '当用户在商户侧消费时，用户完成微信先享卡的目标或者领取奖励时，商户需要将信息同步至微信先享卡平台，用于在微信先享卡小程序展示及先享卡到期后的用户结算。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/payscore/discount-card/chapter3_2.shtml)'
   parameters:
     - name: out_order_no
       in: path
@@ -50,8 +50,9 @@ patch:
                 performance_type:
                   type: string
                   description: 履约类型
-                  example: INCREASE
-                  $ref: '../../../definitions/Enumerations.yaml#PayScoreDiscountCardOrderPerformanceType'
+                  enum:
+                    - INCREASE
+                    - DECREASE
                 count:
                   type: integer
                   description: 目标数量
@@ -93,8 +94,9 @@ patch:
                 reward_type:
                   type: string
                   description: 奖励类型
-                  example: INCREASE
-                  $ref: '../../../definitions/Enumerations.yaml#PayScoreDiscountCardOrderRewardType'
+                  enum:
+                    - INCREASE
+                    - DECREASE
                 count:
                   type: integer
                   description: 奖励数量
@@ -112,7 +114,7 @@ patch:
                   description: 备注说明
                   example: 特价商品
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:
@@ -135,7 +137,7 @@ get:
     - 支付分∙先享卡
   deprecated: true
   summary: 通过先享卡订单号查询订单API
-  description: 商户可以通过先享卡订单号或商户订单号查询用户目前的先享卡使用情况、订单状态，可用于对账或者界面展示。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/payscore/discount-card/chapter3_1.shtml)
+  description: '商户可以通过先享卡订单号或商户订单号查询用户目前的先享卡使用情况、订单状态，可用于对账或者界面展示。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/payscore/discount-card/chapter3_1.shtml)'
   parameters:
     - name: out_order_no
       in: path
@@ -144,7 +146,7 @@ get:
       description: 先享卡订单号
       example: 233bcbf407e87789b8e471f251774f95
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:
@@ -231,8 +233,13 @@ get:
           state:
             type: string
             description: 订单状态
-            example: CREATED
-            $ref: '../../../definitions/Enumerations.yaml#PayScoreDiscountCardOrderState'
+            enum:
+              - CREATED
+              - SETTLING
+              - CHARGING
+              - CHARGED
+              - NO_CHARGE
+              - REVOKED
           total_amount:
             type: integer
             description: 总金额
@@ -289,8 +296,9 @@ get:
                 performance_type:
                   type: string
                   description: 履约类型
-                  example: INCREASE
-                  $ref: '../../../definitions/Enumerations.yaml#PayScoreDiscountCardOrderPerformanceType'
+                  enum:
+                    - INCREASE
+                    - DECREASE
                 count:
                   type: integer
                   description: 目标数量
@@ -340,8 +348,9 @@ get:
                 reward_type:
                   type: string
                   description: 奖励类型
-                  example: INCREASE
-                  $ref: '../../../definitions/Enumerations.yaml#PayScoreDiscountCardOrderRewardType'
+                  enum:
+                    - INCREASE
+                    - DECREASE
                 count:
                   type: integer
                   description: 奖励数量

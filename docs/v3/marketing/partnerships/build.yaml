@@ -1,12 +1,15 @@
 post:
-  x-last-updated-at: 2020.04.09
-  x-role: [直连商户, 服务商, 渠道商]
+  x-last-updated-at: 2026.10.16
+  x-role:
+    - 直连商户
+    - 服务商
+    - 渠道商
   tags:
     - 运营工具∙委托营销
   summary: 建立合作关系API
-  description: 该接口主要为商户提供营销资源的授权能力，可授权给其他商户或小程序，方便商户间的互利合作。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/marketing/partnerships/chapter3_1.shtml)
+  description: '该接口主要为商户提供营销资源的授权能力，可授权给其他商户或小程序，方便商户间的互利合作。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/marketing/partnerships/chapter3_1.shtml)'
   parameters:
-    - name: Idempotency-Key
+    - name: 'Idempotency-Key'
       in: header
       type: string
       description: 业务请求幂等值
@@ -17,11 +20,14 @@ post:
       required: true
       schema:
         type: object
-        required: [partner, authorized_data]
+        required:
+          - partner
+          - authorized_data
         properties:
           partner:
             type: object
-            required: [type]
+            required:
+              - type
             description: 合作方信息
             properties:
               type:
@@ -41,7 +47,8 @@ post:
                 example: '2480029552'
           authorized_data:
             type: object
-            required: [business_type]
+            required:
+              - business_type
             description: 被授权数据
             properties:
               business_type:
@@ -56,14 +63,21 @@ post:
                 description: 授权批次ID
                 example: '2433405'
   responses:
-    200:
+    "200":
       schema:
         type: object
-        required: [partner, authorized_data, state, build_time, create_time, update_time]
+        required:
+          - partner
+          - authorized_data
+          - state
+          - build_time
+          - create_time
+          - update_time
         properties:
           partner:
             type: object
-            required: [type]
+            required:
+              - type
             description: 合作方信息
             properties:
               type:
@@ -83,7 +97,8 @@ post:
                 example: '2480029552'
           authorized_data:
             type: object
-            required: [business_type]
+            required:
+              - business_type
             description: 被授权数据
             properties:
               business_type:
@@ -98,7 +113,11 @@ post:
                 description: 授权批次ID
                 example: '2433405'
           state:
-            $ref: '../../../definitions/Enumerations.yaml#State'
+            type: string
+            description: 合作状态
+            enum:
+              - ESTABLISHED
+              - TERMINATED
           build_time:
             type: string
             format: rfc3339

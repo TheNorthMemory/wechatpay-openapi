@@ -93,10 +93,6 @@ post:
             type: string
             description: 二级商户号
             example: '1900000109'
-          sub_appid:
-            type: string
-            description: 二级商户AppID
-            example: wx8888888888888888
           receiver_detail:
             type: object
             description: 转账接收方信息
@@ -124,11 +120,18 @@ post:
                     description: 赔付单信息
                     required:
                       - transaction_id
+                      - type
                     properties:
                       transaction_id:
                         type: string
                         description: 交易订单号
                         example: '1217752501201407033233368018'
+                      type:
+                        type: string
+                        description: 赔付单类型
+                        enum:
+                          - WXPAY #微信支付订单
+                          - WXVALUE #支付分服务订单
           out_bill_no:
             type: string
             description: 商户单号
@@ -170,3 +173,7 @@ post:
             type: string
             description: 出资商户号
             example: '1900001109'
+          sp_appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888

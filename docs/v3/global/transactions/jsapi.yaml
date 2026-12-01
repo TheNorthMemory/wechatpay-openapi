@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2022.08.04
+  x-last-updated-at: 2025.03.21
   x-role:
     - 直连模式
     - 机构模式
@@ -49,6 +49,7 @@ post:
           sub_appid:
             type: string
             description: 子商户APPID
+            example: wx8888888888888888
           description:
             type: string
             description: 商品描述
@@ -73,6 +74,8 @@ post:
             type: string
             description: 交易类型
             example: JSAPI
+            enum:
+              - JSAPI
           limit_pay:
             type: string
             description: 指定支付方式
@@ -198,6 +201,10 @@ post:
                         type: integer
                         description: 商品数量
                         example: 1
+                      category:
+                        type: string
+                        description: 商品种类
+                        example: FOOD_BEVERAGE
                       price:
                         type: integer
                         description: 商品单价

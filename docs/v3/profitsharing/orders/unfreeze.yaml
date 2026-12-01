@@ -106,6 +106,10 @@ post:
                   type: string
                   description: 分账结果
                   example: SUCCESS
+                  enum:
+                    - PENDING #待分账，非终态
+                    - SUCCESS #分账成功，终态
+                    - CLOSED #已关闭，终态
                 fail_reason:
                   type: string
                   description: 分账失败原因

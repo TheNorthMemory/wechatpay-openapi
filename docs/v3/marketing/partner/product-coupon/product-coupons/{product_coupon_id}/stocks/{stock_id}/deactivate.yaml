@@ -36,7 +36,7 @@ post:
           out_request_no:
             type: string
             description: 失效请求单号
-            example: '34657_20250101_123456'
+            example: 34657_20250101_123456
           deactivate_reason:
             type: string
             description: 失效原因

@@ -57,8 +57,6 @@ interface App
             'time_expire' => '2019-12-31T15:59:60+08:00',
             'prepay_id' => 'wx201410272009395522657a690389285100',
             'notify_url' => 'https://yourapp.com/notify',
-            'trade_scenario' => 'RECOMMERCE',
-            'limit_pay' => ['no_balance'],
             'contract_info' => [
                 'mchid' => '1900000109',
                 'appid' => 'wxd678efh567hg6787',
@@ -66,15 +64,6 @@ interface App
                 'plan_id' => 12535,
                 'contract_display_account' => '微信代扣用户A',
                 'notify_url' => 'https://yourapp.com/notify',
-            ],
-            'subsidy_info' => [
-                'subsidy_detail' => [[
-                    'subsidy_period_type' => 'PERIOD',
-                    'subsidy_plan' => [[
-                        'subsidy_installment_num' => 3,
-                        'subsidy_percent' => 100,
-                    ],],
-                ],],
             ],
         ],
         'headers' => [
@@ -130,8 +119,6 @@ interface App
             'time_expire' => '2019-12-31T15:59:60+08:00',
             'prepay_id' => 'wx201410272009395522657a690389285100',
             'notify_url' => 'https://yourapp.com/notify',
-            'trade_scenario' => 'RECOMMERCE',
-            'limit_pay' => ['no_balance'],
             'contract_info' => [
                 'mchid' => '1900000109',
                 'appid' => 'wxd678efh567hg6787',
@@ -139,15 +126,6 @@ interface App
                 'plan_id' => 12535,
                 'contract_display_account' => '微信代扣用户A',
                 'notify_url' => 'https://yourapp.com/notify',
-            ],
-            'subsidy_info' => [
-                'subsidy_detail' => [[
-                    'subsidy_period_type' => 'PERIOD',
-                    'subsidy_plan' => [[
-                        'subsidy_installment_num' => 3,
-                        'subsidy_percent' => 100,
-                    ],],
-                ],],
             ],
         ],
         'headers' => [

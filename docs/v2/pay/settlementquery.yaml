@@ -18,7 +18,7 @@ post:
           name: xml
         required:
           - appid
-          - mchid
+          - mch_id
           - usetag
           - nonce_str
           - offset
@@ -31,7 +31,7 @@ post:
             type: string
             description: 公众账号ID
             example: wxd678efh567hg6787
-          mchid:
+          mch_id:
             type: string
             description: 商户号
             example: '1900000109'

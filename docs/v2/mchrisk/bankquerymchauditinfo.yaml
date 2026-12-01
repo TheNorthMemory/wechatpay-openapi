@@ -1,4 +1,5 @@
 post:
+  x-last-updated-at: 2024.08.08
   tags:
     - APIv2∙风控
   summary: 间联模式查询商户审核状态开放接口
@@ -12,9 +13,154 @@ post:
       in: body
       required: true
       schema:
-        $ref: '../../definitions/bankquerymchauditinfo.yaml#/bankquerymchauditinfo.request'
+        type: object
+        xml:
+          name: xml
+        required:
+          - mch_id
+          - sub_mch_id
+          - channel_id
+          - nonce_str
+          - sign
+          - sign_type
+        properties:
+          mch_id:
+            type: string
+            description: 服务商号
+            example: '1900000109'
+            maxLength: 32
+          sub_mch_id:
+            type: string
+            description: 子商户号
+            example: '999990016'
+            maxLength: 32
+          channel_id:
+            type: string
+            description: 渠道号
+            example: '999990017'
+            maxLength: 32
+          nonce_str:
+            type: string
+            description: 随机字符串
+            example: C380BEC2BFD787A4B6847627519F3AD6
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            example: 5K8264ILTKCH16CQ2502SI8ZNMTM67VS
+            maxLength: 32
+          sign_type:
+            type: string
+            description: 签名类型
+            enum:
+              - HMAC-SHA256
+            example: HMAC-SHA256
+            maxLength: 32
   responses:
     '200':
       description: ''
       schema:
-        $ref: '../../definitions/bankquerymchauditinfo.yaml#/bankquerymchauditinfo.response'
+        type: object
+        xml:
+          name: xml
+        required:
+          - return_code
+          - return_msg
+          - result_code
+          - mch_id
+          - sub_mch_id
+          - channel_id
+          - audit_status
+          - audit_comment
+          - nonce_str
+          - sign
+        properties:
+          return_code:
+            type: string
+            description: 返回状态码
+            example: SUCCESS
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          return_msg:
+            type: string
+            description: 返回结果
+            example: 签名失败
+            maxLength: 128
+          result_code:
+            type: string
+            description: 业务结果
+            example: SUCCESS
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          err_code:
+            type: string
+            description: 错误代码
+            example: SYSTEMERROR
+            maxLength: 32
+            nullable: true
+          err_code_des:
+            type: string
+            description: 错误描述
+            example: 系统错误
+            maxLength: 128
+            nullable: true
+          mch_id:
+            type: string
+            description: 服务商号
+            example: '1900000109'
+            maxLength: 32
+          sub_mch_id:
+            type: string
+            description: 子商户号
+            example: '999990016'
+            maxLength: 32
+          channel_id:
+            type: string
+            description: 渠道号
+            example: '999990017'
+            maxLength: 32
+          audit_status:
+            type: string
+            description: 审核状态
+            example: AUDITING/PASSED/REJECTED
+            maxLength: 32
+            enum:
+              - AUDITING #审核中
+              - PASSED #已通过
+              - REJECTED #已驳回
+          audit_comment:
+            type: string
+            description: 审核备注
+            example: RISK_NO_ENTRY
+            maxLength: 128
+            enum:
+              - RISK_NO_ENTRY #此商户风险较高，暂不支持接入
+              - COMPANYNAME_NO_RESULT #此商户企业名称在工商局查不到记录，请核实商户名称
+              - RISK_DELAY_ENTRY #此商户资料审核中，请耐心等待
+              - CHANNEL_NEED_MERCHANT_COMFIRM #贵渠道下的商户需完成开户意愿确认
+              - SUBJECT_NEED_MERCHANT_COMFIRM #此商户主体已存在，请联系商户确认开户意愿
+              - TRADE_NEED_MERCHANT_COMFIRM #此商户需要补充特殊行业资料，请进行开户意愿确认
+              - RISK_NEED_MERCHANT_COMFIRM #此商户主体存在风险，请补充相关资料
+              - INCOM_NUMBER_ABNORMAL #贵渠道当日商户进件频次异常，请次日尝试进件
+          nonce_str:
+            type: string
+            description: 随机字符串
+            example: C380BEC2BFD757A4B6845179519F3AD6
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            example: 5K8264ILTKCH16CQ2502SI8ZNMTM67VS
+            maxLength: 32
+          sign_type:
+            type: string
+            description: 签名类型
+            example: HMAC-SHA256
+            maxLength: 32
+            nullable: true
+            enum:
+              - HMAC-SHA256

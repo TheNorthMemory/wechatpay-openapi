@@ -91,7 +91,7 @@ post:
             description: 微信用户在商户对应appid下的唯一标识
   responses:
     '200':
-      description: ''
+      description: 
       schema:
         type: object
         properties:
@@ -156,7 +156,7 @@ get:
       description: 公众账号ID
   responses:
     '200':
-      description: ''
+      description: 
       schema:
         type: object
         properties:

@@ -95,4 +95,4 @@ post:
           package_info:
             type: string
             description: 跳转领取页面的package信息
-            example: 'affffddafdfafddffda=='
+            example: affffddafdfafddffda==

@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2023.01.13
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
   tags:
@@ -64,3 +64,6 @@ get:
             type: string
             description: 出租车状态
             example: IN_OPERATION
+            enum:
+              - IN_OPERATION #投入营运
+              - OUT_OPERATION #退出营运

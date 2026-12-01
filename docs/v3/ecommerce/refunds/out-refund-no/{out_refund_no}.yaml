@@ -1,11 +1,12 @@
 get:
-  x-last-updated-at: 2025.06.19
-  x-role: [电商平台]
+  x-last-updated-at: 2026.04.24
+  x-role:
+    - 电商平台
   tags:
     - 收付通∙退款
     - 收付通∙个人收款
   summary: 通过商户退款单号查询退款
-  description: 提交退款申请后，通过调用该接口查询退款状态。[官方文档](https://pay.weixin.qq.com/docs/merchant/apis/personal-collections/query-refund-by-out-refund-no.html) [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/refunds/chapter3_2.shtml) [官方文档](https://pay.weixin.qq.com/docs/partner/apis/ecommerce-refund/refunds/query-refund-by-out-refund-no.html)
+  description: '提交退款申请后，通过调用该接口查询退款状态。[官方文档](https://pay.weixin.qq.com/docs/merchant/apis/personal-collections/query-refund-by-out-refund-no.html) [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/refunds/chapter3_2.shtml) [官方文档](https://pay.weixin.qq.com/docs/partner/apis/ecommerce-refund/refunds/query-refund-by-out-refund-no.html)'
   parameters:
     - name: out_refund_no
       in: path
@@ -24,7 +25,7 @@ get:
       description: 二级商户号
       example: '1900000109'
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:
@@ -55,8 +56,11 @@ get:
           channel:
             type: string
             description: 退款渠道
-            example: ORIGINAL
-            $ref: '../../../../definitions/Enumerations.yaml#RefundChannel'
+            enum:
+              - ORIGINAL
+              - BALANCE
+              - OTHER_BALANCE
+              - OTHER_BANKCARD
           user_received_account:
             type: string
             description: 退款入账账户
@@ -74,8 +78,11 @@ get:
           status:
             type: string
             description: 退款状态
-            example: SUCCESS
-            $ref: '../../../../definitions/Enumerations.yaml#RefundStatus'
+            enum:
+              - SUCCESS
+              - CLOSE
+              - PROCESSING
+              - ABNORMAL
           amount:
             type: object
             description: 退款金额信息
@@ -142,13 +149,15 @@ get:
                 scope:
                   type: string
                   description: 优惠范围
-                  example: SINGLE
-                  $ref: '../../../../definitions/Enumerations.yaml#TransactionPromotionScope'
+                  enum:
+                    - GLOBAL
+                    - SINGLE
                 type:
                   type: string
                   description: 优惠类型
-                  example: DISCOUNT
-                  $ref: '../../../../definitions/Enumerations.yaml#RefundPromotionDetailType'
+                  enum:
+                    - COUPON
+                    - DISCOUNT
                 amount:
                   type: integer
                   description: 优惠券面额

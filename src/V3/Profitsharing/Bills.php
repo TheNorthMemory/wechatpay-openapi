@@ -16,7 +16,7 @@ interface Bills
      */
     public function get(array $options = [
         'query' => [
-            'sub_mchid' => '',
+            'sub_mchid' => '19000000001',
             'bill_date' => '2019-06-11',
             'tar_type' => 'GZIP',
         ],
@@ -29,7 +29,7 @@ interface Bills
      */
     public function getAsync(array $options = [
         'query' => [
-            'sub_mchid' => '',
+            'sub_mchid' => '19000000001',
             'bill_date' => '2019-06-11',
             'tar_type' => 'GZIP',
         ],

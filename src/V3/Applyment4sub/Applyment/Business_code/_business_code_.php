@@ -15,7 +15,7 @@ interface _business_code_
      * @link https://wechatpay.im/openapi/v3/applyment4sub/applyment/business_code/%7Bbusiness_code%7D
      */
     public function get(array $options = [
-        'business_code' => '',
+        'business_code' => '1900013511_10000',
     ]): ResponseInterface;
 
     /**
@@ -24,6 +24,6 @@ interface _business_code_
      * @link https://wechatpay.im/openapi/v3/applyment4sub/applyment/business_code/%7Bbusiness_code%7D
      */
     public function getAsync(array $options = [
-        'business_code' => '',
+        'business_code' => '1900013511_10000',
     ]): PromiseInterface;
 }

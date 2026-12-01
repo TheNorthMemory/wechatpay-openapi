@@ -120,7 +120,7 @@ interface Serviceorder
             'sub_mchid' => '1900000109',
             'channel_id' => '1230000109',
             'out_order_no' => '1234323JKHDFE1243252',
-            'query_id' => '',
+            'query_id' => '15646546545165651651',
         ],
     ]): ResponseInterface;
 
@@ -135,7 +135,7 @@ interface Serviceorder
             'sub_mchid' => '1900000109',
             'channel_id' => '1230000109',
             'out_order_no' => '1234323JKHDFE1243252',
-            'query_id' => '',
+            'query_id' => '15646546545165651651',
         ],
     ]): PromiseInterface;
 }

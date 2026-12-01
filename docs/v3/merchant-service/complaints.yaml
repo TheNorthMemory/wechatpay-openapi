@@ -1,11 +1,14 @@
 get:
   x-last-updated-at: 2020.11.27
-  x-role: [直连商户, 服务商, 渠道商]
+  x-role:
+    - 直连商户
+    - 服务商
+    - 渠道商
   tags:
     - 风险合规∙消费者投诉
   deprecated: true
   summary: 查询投诉信息API
-  description: 商户可通过调用此接口，查询指定时间段的所有用户投诉信息，并在返回结果分页输出查询结果。对于服务商、渠道商，可通过调用此接口，查询指定子商户号对应子商户的投诉信息，若不指定，则查询所有子商户投诉信。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/tool/merchant-service/chapter3_1.shtml)
+  description: '商户可通过调用此接口，查询指定时间段的所有用户投诉信息，并在返回结果分页输出查询结果。对于服务商、渠道商，可通过调用此接口，查询指定子商户号对应子商户的投诉信息，若不指定，则查询所有子商户投诉信。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/tool/merchant-service/chapter3_1.shtml)'
   parameters:
     - name: limit
       in: query
@@ -37,10 +40,12 @@ get:
       description: 特约商户号
       example: '1900012181'
   responses:
-    200:
+    "200":
       schema:
         type: object
-        required: [offset, limit]
+        required:
+          - offset
+          - limit
         properties:
           offset:
             type: integer
@@ -59,8 +64,15 @@ get:
             items:
               type: object
               description: 用户投诉信息详情
-              required: [out_trade_no, complaint_time, amount, complaint_detail, complaint_state, transaction_id]
-              x-is-sensitive: [payer_phone]
+              required:
+                - out_trade_no
+                - complaint_time
+                - amount
+                - complaint_detail
+                - complaint_state
+                - transaction_id
+              x-is-sensitive:
+                - payer_phone
               properties:
                 out_trade_no:
                   type: string
@@ -85,7 +97,16 @@ get:
                   description: 投诉详情
                   example: 反馈一个重复扣费的问题
                 complaint_state:
-                  $ref: '../../definitions/Enumerations.yaml#ComplaintState'
+                  type: string
+                  description: 投诉单状态
+                  enum:
+                    - PAYER_COMPLAINTED
+                    - FROZENED
+                    - FROZEN_FINISHED
+                    - PAYER_CANCELED
+                    - MERCHANT_REFUNDED
+                    - SYSTEM_REFUNDED
+                    - MANUAL_UNFROZEN
                 transaction_id:
                   type: string
                   description: 微信订单号

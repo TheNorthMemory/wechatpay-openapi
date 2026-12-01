@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2022.05.30
+  x-last-updated-at: 2024.11.05
   x-role:
     - 电商平台
   tags:
@@ -48,7 +48,7 @@ get:
           order_id:
             type: string
             description: 微信出境单号
-            example: '42000000000_123123'
+            example: 42000000000_123123
           result:
             type: string
             description: 出境结果
@@ -97,3 +97,6 @@ get:
             type: string
             description: 手续费承担账户
             example: BASIC
+            enum:
+              - BASIC #基本账户
+              - FEES #手续费账户

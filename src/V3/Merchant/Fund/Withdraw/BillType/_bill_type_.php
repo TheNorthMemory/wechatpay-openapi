@@ -15,8 +15,8 @@ interface _bill_type_
      * @link https://wechatpay.im/openapi/v3/merchant/fund/withdraw/bill-type/%7Bbill_type%7D
      */
     public function get(array $options = [
+        'bill_type' => 'NO_SUCC',
         'query' => [
-            'bill_type' => 'NO_SUCC',
             'bill_date' => '2019-06-11',
             'tar_type' => 'GZIP',
         ],
@@ -28,8 +28,8 @@ interface _bill_type_
      * @link https://wechatpay.im/openapi/v3/merchant/fund/withdraw/bill-type/%7Bbill_type%7D
      */
     public function getAsync(array $options = [
+        'bill_type' => 'NO_SUCC',
         'query' => [
-            'bill_type' => 'NO_SUCC',
             'bill_date' => '2019-06-11',
             'tar_type' => 'GZIP',
         ],

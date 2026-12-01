@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2020.07.09
+  x-last-updated-at: 2024.08.27
   x-role:
     - 直连商户
   tags:
@@ -91,6 +91,10 @@ get:
                 type: string
                 description: 批次关闭原因
                 example: OVERDUE_CLOSE
+                enum:
+                  - OVERDUE_CLOSE #系统超时关闭，可能原因账户余额不足或其他错误
+                  - TRANSFER_SCENE_INVALID #付款确认时，转账场景已不可用，系统做关单处理
+                  - PAYER_ACCOUNT_ABNORMAL #商户账户付款受限，可前往商户平台获取解除功能限制指引
               total_amount:
                 type: integer
                 description: 转账总金额
@@ -149,10 +153,3 @@ get:
                   type: string
                   description: 明细状态
                   example: SUCCESS
-          offset:
-            type: integer
-            description: 请求资源起始位置
-          limit:
-            type: integer
-            description: 最大资源条数
-            example: 20

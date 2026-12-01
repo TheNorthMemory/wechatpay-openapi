@@ -44,11 +44,11 @@ post:
           appid:
             type: string
             description: 公众账号AppID
-            example: 'wx233544546545989'
+            example: wx233544546545989
           send_request_no:
             type: string
             description: 发券请求单号
-            example: '34657_20250101_123456'
+            example: 34657_20250101_123456
           attach:
             type: string
             description: 自定义附加信息

@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2021.11.10
+  x-last-updated-at: 2026.08.13
   tags:
     - APIv2∙实名校验
   summary: 通过code换取accesstoken

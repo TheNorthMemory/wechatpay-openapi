@@ -28,11 +28,13 @@ get:
       in: query
       type: number
       description: 请求资源起始位置
+      example: 0
       default: 0
     - name: limit
       in: query
       type: number
       description: 最大资源条数
+      example: 20
       default: 20
     - name: detail_state
       in: query
@@ -178,6 +180,7 @@ get:
                     - SUCCESS #转账成功
                     - FAIL #转账失败
                     - BANK_REFUND #银行返回转账成功后，拒绝入账，资金会返回商户账户
+                    - PROCESSING #正在处理中，转账结果尚未明确
           offset:
             type: number
             description: 请求资源起始位置

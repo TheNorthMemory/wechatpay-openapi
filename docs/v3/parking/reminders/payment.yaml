@@ -102,3 +102,15 @@ post:
             example: "4200001999202407041234567890"
   responses:
     204: {}
+    '200':
+      schema:
+        type: object
+        properties:
+          code:
+            type: string
+            description: 响应码
+            example: PARAM_ERROR
+          message:
+            type: string
+            description: 返回信息
+            example: 参数错误

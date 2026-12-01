@@ -1,6 +1,6 @@
 get:
+  x-last-updated-at: 2024.11.18
   x-base-uri: https://payapp.mch.weixin.qq.com/
-  x-last-updated-at: 2021.11.10
   tags:
     - APIv2∙实名校验
   summary: 授权获取code

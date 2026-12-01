@@ -17,9 +17,9 @@ interface Deduction
     public function get(array $options = [
         'query' => [
             'service_id' => '2002000000000558128851361561536',
-            'appid' => '',
+            'appid' => 'wxd678efh567hg6787',
             'sub_mchid' => '1900000109',
-            'sub_appid' => '',
+            'sub_appid' => 'wxd678efh567hg6999',
             'channel_id' => '1230000109',
             'out_order_no' => '1234323JKHDFE1243252',
         ],
@@ -33,9 +33,9 @@ interface Deduction
     public function getAsync(array $options = [
         'query' => [
             'service_id' => '2002000000000558128851361561536',
-            'appid' => '',
+            'appid' => 'wxd678efh567hg6787',
             'sub_mchid' => '1900000109',
-            'sub_appid' => '',
+            'sub_appid' => 'wxd678efh567hg6999',
             'channel_id' => '1230000109',
             'out_order_no' => '1234323JKHDFE1243252',
         ],

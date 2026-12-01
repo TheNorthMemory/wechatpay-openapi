@@ -14,21 +14,14 @@ post:
         type: object
         required:
           - company_mchid
-          - trade_number
           - openid
           - region_id
-          - driver_license
-          - plate_number
           - fapiao_card_information
         properties:
           company_mchid:
             type: string
             description: 出租车经营主体商户号
             example: '1900000109'
-          trade_number:
-            type: string
-            description: 面对面付款单号
-            example: '10001071012021110600437180176110'
           appid:
             type: string
             description: 应用ID
@@ -41,14 +34,6 @@ post:
             type: integer
             description: 行政区划代码
             example: 310100
-          driver_license:
-            type: string
-            description: 营运资格证号
-            example: '6298416'
-          plate_number:
-            type: string
-            description: 车牌号
-            example: 浙AD12345
           fapiao_card_information:
             type: object
             description: 发票卡券信息
@@ -269,28 +254,4 @@ post:
             description: 获取乘客行程单详情的凭证
             example: ESvqG19gjw0qiiy1eeRA4VusLrOmIYQOMJ8rXX2V
   responses:
-    '200':
-      schema:
-        type: object
-        required:
-          - card_appid
-          - card_openid
-          - card_id
-          - card_code
-        properties:
-          card_appid:
-            type: string
-            description: 插入用户卡包的公众号AppID
-            example: wxab8acb865bb1637e
-          card_openid:
-            type: string
-            description: 用户在插卡公众号下的OpenID
-            example: plN5twRbHym_j-QcqCzstl0HmwEs
-          card_id:
-            type: string
-            description: 出租车电子发票卡券模板ID
-            example: p4gLgvlAYSEOpeXGFVJRFxgop6iY
-          card_code:
-            type: string
-            description: 出租车电子发票在卡包中的编码
-            example: '379550244162'
+    '204': {}

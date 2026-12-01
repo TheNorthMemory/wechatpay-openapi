@@ -34,12 +34,18 @@ post:
             description: 银行附言
             example: xx平台提现
           account_type:
-            $ref: '../../../definitions/Enumerations.yaml#BillAccountType'
+            type: string
+            description: 资金账户类型
+            enum:
+              - BASIC
+              - OPERATION
+              - FEES
           notify_url:
             type: string
             description: 提现结果通知地址
+            example: https://yourapp.com/notify
   responses:
-    '200':
+    "200":
       schema:
         type: object
         required:

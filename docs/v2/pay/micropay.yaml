@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2026.04.24
+  x-last-updated-at: 2026.11.02
   tags:
     - APIv2∙基础支付
   summary: 提交付款码支付
@@ -548,3 +548,8 @@ post:
                 description: 该字段已废弃
                 example: N
                 maxLength: 1
+              rate:
+                type: string
+                description: 汇率
+                maxLength: 16
+                example: '640053060'

@@ -19,7 +19,6 @@ interface _account_
         'account' => '86693852',
         'query' => [
             'sub_mchid' => '1900000109',
-            'transaction_id' => '4208450740201411110007820472',
             'appid' => 'wx8888888888888888',
             'sub_appid' => 'wx8888888888888889',
             'type' => 'MERCHANT_ID',
@@ -36,7 +35,6 @@ interface _account_
         'account' => '86693852',
         'query' => [
             'sub_mchid' => '1900000109',
-            'transaction_id' => '4208450740201411110007820472',
             'appid' => 'wx8888888888888888',
             'sub_appid' => 'wx8888888888888889',
             'type' => 'MERCHANT_ID',

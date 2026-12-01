@@ -20,7 +20,7 @@ interface SubmitAccountHostingApplyment
             'organization_type' => '2401 | 2500 | 4 | 2',
             'finance_institution' => true,
             'business_license_info' => [
-                'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2390 | CERTIFICATE_TYPE_2391',
+                'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2394 | CERTIFICATE_TYPE_2395',
                 'business_license_copy' => '47ZC6GC-vnrbEny__Ie_An5-tCpqxucuxi-vByf3Gjm7KE53',
                 'business_license_number' => '123456789012345678',
                 'merchant_name' => '腾讯科技有限公司',
@@ -36,7 +36,7 @@ interface SubmitAccountHostingApplyment
                 'finance_license_pics' => ['MediaId'],
             ],
             'id_holder_type' => 'LEGAL | SUPER',
-            'id_doc_type' => 'IDENTIFICATION_TYPE_IDCARD | IDENTIFICATION_TYPE_OVERSEA_PASSPORT | IDENTIFICATION_TYPE_HONGKONG_PASSPORT | IDENTIFICATION_TYPE_MACAO_PASSPORT',
+            'id_doc_type' => 'IDENTIFICATION_TYPE_OVERSEA_PASSPORT | IDENTIFICATION_TYPE_FOREIGN_RESIDENT | IDENTIFICATION_TYPE_HONGKONG_MACAO_RESIDENT | IDENTIFICATION_TYPE_TAIWAN_RESIDENT',
             'authorize_letter_copy' => '',
             'id_card_info' => [
                 'id_card_copy' => 'xpnFuAxhBTEO_PvWkfSCJ3zVIn001D8daLC-ehEuo0BJqRTvDujqhThn4ReFxikqJ5YW6zFQ',
@@ -55,7 +55,7 @@ interface SubmitAccountHostingApplyment
                 'doc_period_end' => '2020-01-02',
             ],
             'ubo_info_list' => [[
-                'ubo_id_doc_type' => 'IDENTIFICATION_TYPE_IDCARD | IDENTIFICATION_TYPE_OVERSEA_PASSPORT | IDENTIFICATION_TYPE_HONGKONG_PASSPORT | IDENTIFICATION_TYPE_MACAO_PASSPORT',
+                'ubo_id_doc_type' => 'IDENTIFICATION_TYPE_OVERSEA_PASSPORT | IDENTIFICATION_TYPE_FOREIGN_RESIDENT | IDENTIFICATION_TYPE_HONGKONG_MACAO_RESIDENT | IDENTIFICATION_TYPE_TAIWAN_RESIDENT',
                 'ubo_id_doc_copy' => '',
                 'ubo_id_doc_copy_back' => '',
                 'ubo_id_doc_name' => '',
@@ -75,7 +75,7 @@ interface SubmitAccountHostingApplyment
             'contact_info' => [
                 'contact_type' => '65',
                 'contact_name' => 'pVd1HJ6zyvPedzGaV+X3IdGdbDnuC4Eelw/wDa4SzfeespQO/0kjiwfqdfg==',
-                'contact_id_doc_type' => 'IDENTIFICATION_TYPE_IDCARD | IDENTIFICATION_TYPE_OVERSEA_PASSPORT | IDENTIFICATION_TYPE_HONGKONG_PASSPORT | IDENTIFICATION_TYPE_MACAO_PASSPORT',
+                'contact_id_doc_type' => 'IDENTIFICATION_TYPE_OVERSEA_PASSPORT | IDENTIFICATION_TYPE_FOREIGN_RESIDENT | IDENTIFICATION_TYPE_HONGKONG_MACAO_RESIDENT | IDENTIFICATION_TYPE_TAIWAN_RESIDENT',
                 'contact_id_card_number' => 'pVd1HJ6zmty7/mYNxLMpRSvMRtelw/wDa4SzfeespQO/0kjiwfqdfg==',
                 'contact_id_doc_copy' => '',
                 'contact_id_doc_copy_back' => '',
@@ -116,7 +116,7 @@ interface SubmitAccountHostingApplyment
             'organization_type' => '2401 | 2500 | 4 | 2',
             'finance_institution' => true,
             'business_license_info' => [
-                'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2390 | CERTIFICATE_TYPE_2391',
+                'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2394 | CERTIFICATE_TYPE_2395',
                 'business_license_copy' => '47ZC6GC-vnrbEny__Ie_An5-tCpqxucuxi-vByf3Gjm7KE53',
                 'business_license_number' => '123456789012345678',
                 'merchant_name' => '腾讯科技有限公司',
@@ -132,7 +132,7 @@ interface SubmitAccountHostingApplyment
                 'finance_license_pics' => ['MediaId'],
             ],
             'id_holder_type' => 'LEGAL | SUPER',
-            'id_doc_type' => 'IDENTIFICATION_TYPE_IDCARD | IDENTIFICATION_TYPE_OVERSEA_PASSPORT | IDENTIFICATION_TYPE_HONGKONG_PASSPORT | IDENTIFICATION_TYPE_MACAO_PASSPORT',
+            'id_doc_type' => 'IDENTIFICATION_TYPE_OVERSEA_PASSPORT | IDENTIFICATION_TYPE_FOREIGN_RESIDENT | IDENTIFICATION_TYPE_HONGKONG_MACAO_RESIDENT | IDENTIFICATION_TYPE_TAIWAN_RESIDENT',
             'authorize_letter_copy' => '',
             'id_card_info' => [
                 'id_card_copy' => 'xpnFuAxhBTEO_PvWkfSCJ3zVIn001D8daLC-ehEuo0BJqRTvDujqhThn4ReFxikqJ5YW6zFQ',
@@ -151,7 +151,7 @@ interface SubmitAccountHostingApplyment
                 'doc_period_end' => '2020-01-02',
             ],
             'ubo_info_list' => [[
-                'ubo_id_doc_type' => 'IDENTIFICATION_TYPE_IDCARD | IDENTIFICATION_TYPE_OVERSEA_PASSPORT | IDENTIFICATION_TYPE_HONGKONG_PASSPORT | IDENTIFICATION_TYPE_MACAO_PASSPORT',
+                'ubo_id_doc_type' => 'IDENTIFICATION_TYPE_OVERSEA_PASSPORT | IDENTIFICATION_TYPE_FOREIGN_RESIDENT | IDENTIFICATION_TYPE_HONGKONG_MACAO_RESIDENT | IDENTIFICATION_TYPE_TAIWAN_RESIDENT',
                 'ubo_id_doc_copy' => '',
                 'ubo_id_doc_copy_back' => '',
                 'ubo_id_doc_name' => '',
@@ -171,7 +171,7 @@ interface SubmitAccountHostingApplyment
             'contact_info' => [
                 'contact_type' => '65',
                 'contact_name' => 'pVd1HJ6zyvPedzGaV+X3IdGdbDnuC4Eelw/wDa4SzfeespQO/0kjiwfqdfg==',
-                'contact_id_doc_type' => 'IDENTIFICATION_TYPE_IDCARD | IDENTIFICATION_TYPE_OVERSEA_PASSPORT | IDENTIFICATION_TYPE_HONGKONG_PASSPORT | IDENTIFICATION_TYPE_MACAO_PASSPORT',
+                'contact_id_doc_type' => 'IDENTIFICATION_TYPE_OVERSEA_PASSPORT | IDENTIFICATION_TYPE_FOREIGN_RESIDENT | IDENTIFICATION_TYPE_HONGKONG_MACAO_RESIDENT | IDENTIFICATION_TYPE_TAIWAN_RESIDENT',
                 'contact_id_card_number' => 'pVd1HJ6zmty7/mYNxLMpRSvMRtelw/wDa4SzfeespQO/0kjiwfqdfg==',
                 'contact_id_doc_copy' => '',
                 'contact_id_doc_copy_back' => '',

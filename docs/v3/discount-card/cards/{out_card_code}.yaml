@@ -37,7 +37,7 @@ get:
             description: 先享卡模板ID
             example: 87789b2f25177433bcbf407e8e471f95
           openid:
-            type: 'string '
+            type: string
             description: 用户标识
             example: oUpF8uMuAJ2pxb1Q9zNjWeS6o
           out_card_code:

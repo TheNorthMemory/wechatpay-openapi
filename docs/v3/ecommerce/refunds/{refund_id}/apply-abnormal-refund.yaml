@@ -1,12 +1,12 @@
 post:
-  x-last-updated-at: 2024.10.15
+  x-last-updated-at: 2026.04.24
   x-role:
     - 电商平台
   tags:
     - 收付通∙退款
     - 收付通∙个人收款
   summary: 发起异常退款
-  description: 提交退款申请后，查询退款确认状态为退款异常，可调用此接口发起异常退款处理。支持退款至用户、退款至交易商户银行账户两种处理方式。 [官方文档](https://pay.weixin.qq.com/docs/partner/apis/ecommerce-refund/refunds/create-abnormal-refund.html)
+  description: '提交退款申请后，查询退款确认状态为退款异常，可调用此接口发起异常退款处理。支持退款至用户、退款至交易商户银行账户两种处理方式。 [官方文档](https://pay.weixin.qq.com/docs/partner/apis/ecommerce-refund/refunds/create-abnormal-refund.html)'
   parameters:
     - $ref: '../../../../definitions/Parameters.yaml#/HTTP_WECHATPAY_SERIAL'
     - name: refund_id
@@ -73,7 +73,7 @@ post:
             description: 收款用户姓名
             example: UPgQcZSdq3zOayJwZ5XLrHY2dZU1W2Cd
   responses:
-    '200':
+    "200":
       schema:
         type: object
         required:
@@ -120,8 +120,11 @@ post:
           status:
             type: string
             description: 退款状态
-            example: SUCCESS
-            $ref: '../../../../definitions/Enumerations.yaml#RefundStatus'
+            enum:
+              - SUCCESS
+              - CLOSE
+              - PROCESSING
+              - ABNORMAL
           funds_account:
             type: string
             description: 资金账户

@@ -126,6 +126,11 @@ get:
                   type: string
                   description: 支付分服务单状态
                   example: DOING
+                  enum:
+                    - DOING #服务订单进行中
+                    - REVOKED #服务订单已取消
+                    - WAITPAY #服务订单待支付
+                    - DONE #服务订单已完成
           complaint_full_refunded:
             type: boolean
             description: 投诉单是否已全额退款

@@ -15,7 +15,7 @@ interface Notify
      * @link https://wechatpay.im/openapi/v3/papay/contracts/%7Bcontract_id%7D/notify
      */
     public function post(array $options = [
-        'contract_id' => '',
+        'contract_id' => '123124412412423431',
         'json' => [
             'mchid' => '1230000109',
             'appid' => 'wxd678efh567hg6787',
@@ -36,7 +36,7 @@ interface Notify
      * @link https://wechatpay.im/openapi/v3/papay/contracts/%7Bcontract_id%7D/notify
      */
     public function postAsync(array $options = [
-        'contract_id' => '',
+        'contract_id' => '123124412412423431',
         'json' => [
             'mchid' => '1230000109',
             'appid' => 'wxd678efh567hg6787',

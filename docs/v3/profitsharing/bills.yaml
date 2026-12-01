@@ -14,22 +14,23 @@ get:
       nullable: true
       type: string
       description: 二级商户号
+      example: '19000000001'
     - name: bill_date
       in: query
       required: true
       type: string
       description: 账单日期
       example: '2019-06-11'
-    - name: tar_type
+    - type: string
+      name: tar_type
       in: query
       nullable: true
-      type: string
       description: 压缩类型
       example: GZIP
-      allOf:
-        - $ref: '../../definitions/Enumerations.yaml#BillTarType'
+      enum:
+        - GZIP
   responses:
-    '200':
+    "200":
       schema:
         type: object
         required:
@@ -40,7 +41,7 @@ get:
           download_url:
             type: string
             description: 下载地址
-            example: https://api.mch.weixin.qq.com/v3/bill/downloadurl?token=xxx
+            example: 'https://api.mch.weixin.qq.com/v3/bill/downloadurl?token=xxx'
           hash_type:
             type: string
             description: 哈希类型

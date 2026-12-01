@@ -17,14 +17,14 @@ interface Guides
      */
     public function post(array $options = [
         'json' => [
-            'sub_mchid' => '',
-            'corpid' => '',
-            'store_id' => 0,
-            'userid' => '',
+            'sub_mchid' => '1234567890',
+            'corpid' => '1234567890',
+            'store_id' => 1234,
+            'userid' => 'robert',
             'name' => '',
             'mobile' => '',
-            'qr_code' => '',
-            'avatar' => '',
+            'qr_code' => 'https://open.work.weixin.qq.com/wwopen/userQRCode?vcode=xxx',
+            'avatar' => 'http://wx.qlogo.cn/mmopen/ajNVdqHZLLA3WJ6DSZUfiakYe37PKnQhBIeOQBO4czqrnZDS79FH5Wm5m4X69TBicnHFlhiafvDwklOpZeXYQQ2icg/0',
             'group_qrcode' => 'https://work.weixin.qq.com/xxxxxxx',
         ],
         'headers' => [
@@ -39,14 +39,14 @@ interface Guides
      */
     public function postAsync(array $options = [
         'json' => [
-            'sub_mchid' => '',
-            'corpid' => '',
-            'store_id' => 0,
-            'userid' => '',
+            'sub_mchid' => '1234567890',
+            'corpid' => '1234567890',
+            'store_id' => 1234,
+            'userid' => 'robert',
             'name' => '',
             'mobile' => '',
-            'qr_code' => '',
-            'avatar' => '',
+            'qr_code' => 'https://open.work.weixin.qq.com/wwopen/userQRCode?vcode=xxx',
+            'avatar' => 'http://wx.qlogo.cn/mmopen/ajNVdqHZLLA3WJ6DSZUfiakYe37PKnQhBIeOQBO4czqrnZDS79FH5Wm5m4X69TBicnHFlhiafvDwklOpZeXYQQ2icg/0',
             'group_qrcode' => 'https://work.weixin.qq.com/xxxxxxx',
         ],
         'headers' => [
@@ -61,12 +61,12 @@ interface Guides
      */
     public function get(array $options = [
         'query' => [
-            'sub_mchid' => '',
-            'store_id' => 0,
-            'userid' => '',
+            'sub_mchid' => '1234567890',
+            'store_id' => 1234,
+            'userid' => 'robert',
             'mobile' => '',
-            'work_id' => '',
-            'limit' => 0,
+            'work_id' => 'robert',
+            'limit' => 5,
             'offset' => 0,
         ],
         'headers' => [
@@ -81,12 +81,12 @@ interface Guides
      */
     public function getAsync(array $options = [
         'query' => [
-            'sub_mchid' => '',
-            'store_id' => 0,
-            'userid' => '',
+            'sub_mchid' => '1234567890',
+            'store_id' => 1234,
+            'userid' => 'robert',
             'mobile' => '',
-            'work_id' => '',
-            'limit' => 0,
+            'work_id' => 'robert',
+            'limit' => 5,
             'offset' => 0,
         ],
         'headers' => [

@@ -134,10 +134,6 @@ post:
             type: string
             description: 失败原因
             example: PAYEE_ACCOUNT_ABNORMAL
-          openid:
-            type: string
-            description: 收款用户OpenID
-            example: o-MYE42l80oelYMDE34nYD456Xoy
           user_name:
             type: string
             format: base64

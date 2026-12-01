@@ -24,7 +24,6 @@ interface TransferBills
             'receiver' => [
                 'type' => 'MERCHANT',
                 'mch_info' => [
-                    'mch_id' => '1900001108',
                     'mchid' => '1900001108',
                 ],
             ],
@@ -48,7 +47,6 @@ interface TransferBills
             'receiver' => [
                 'type' => 'MERCHANT',
                 'mch_info' => [
-                    'mch_id' => '1900001108',
                     'mchid' => '1900001108',
                 ],
             ],

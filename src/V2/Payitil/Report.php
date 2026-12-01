@@ -28,6 +28,12 @@ interface Report
                 'state' => 'OK',
                 'err_msg' => '',
             ],]),
+            'sign_type' => 'HMAC-SHA256',
+            'execute_time_' => '1000',
+            'out_trade_no' => '1217752501201407033233368018',
+            'time' => '20091227091010',
+            'sub_appid' => 'wx8888888888888888',
+            'sub_mch_id' => '1900000109',
         ],
     ]): ResponseInterface;
 
@@ -50,6 +56,12 @@ interface Report
                 'state' => 'OK',
                 'err_msg' => '',
             ],]),
+            'sign_type' => 'HMAC-SHA256',
+            'execute_time_' => '1000',
+            'out_trade_no' => '1217752501201407033233368018',
+            'time' => '20091227091010',
+            'sub_appid' => 'wx8888888888888888',
+            'sub_mch_id' => '1900000109',
         ],
     ]): PromiseInterface;
 }

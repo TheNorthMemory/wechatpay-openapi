@@ -57,15 +57,19 @@ post:
           out_settle_batch_no:
             type: string
             description: 商户结算批次单号
+            example: '123699878455555'
           settle_batch_no:
             type: string
             description: 微信支付结算批次单号
+            example: '123688554855555666'
           individual_auth_id:
             type: string
             description: 商品单个人收款方受理授权ID
+            example: '1900000109'
           description:
             type: string
             description: 收款方描述
+            example: 共计2笔订单，订单金额xxx元，平台服务费xxx元，合计收款xxx元
           state:
             type: string
             description: 批次状态
@@ -86,10 +90,12 @@ post:
             type: string
             format: rfc3339
             description: 批次创建时间
+            example: '2024-06-08T10:34:56+08:00'
           finish_time:
             type: string
             format: rfc3339
             description: 批次完成时间
+            example: '2024-06-08T10:34:56+08:00'
           abnormal_type:
             type: string
             description: 异常原因类型
@@ -114,6 +120,7 @@ post:
                 type: string
                 format: rfc3339
                 description: 批次创建时间
+                example: '2025-04-22T10:34:56+08:00'
               abnormal_fund_receipt_id:
                 type: string
                 description: 微信支付异常资金付款单号

@@ -17,10 +17,10 @@ interface Add
     public function post(array $options = [
         'json' => [
             'appid' => 'wx8888888888888888',
-            'type' => 'MERCHANT_ID',
+            'type' => 'MERCHANT_ID | PERSONAL_OPENID',
             'account' => '190001001',
             'name' => '张三网络公司',
-            'relation_type' => 'SUPPLIER',
+            'relation_type' => 'MERCHANT_ID | PERSONAL_OPENID',
         ],
         'headers' => [
             'Wechatpay-Serial' => 'PUB_KEY_ID_0114232134912410000000000000',
@@ -35,10 +35,10 @@ interface Add
     public function postAsync(array $options = [
         'json' => [
             'appid' => 'wx8888888888888888',
-            'type' => 'MERCHANT_ID',
+            'type' => 'MERCHANT_ID | PERSONAL_OPENID',
             'account' => '190001001',
             'name' => '张三网络公司',
-            'relation_type' => 'SUPPLIER',
+            'relation_type' => 'MERCHANT_ID | PERSONAL_OPENID',
         ],
         'headers' => [
             'Wechatpay-Serial' => 'PUB_KEY_ID_0114232134912410000000000000',

@@ -1,9 +1,10 @@
 post:
+  x-last-updated-at: 2024.11.18
   x-api-cert-required: true
   tags:
     - APIv2∙风控
   summary: 银行特约商户录入/银行特约商户资料查询
-  description: '银行服务商接入微信支付前需要将下属特约商户基本资料信息报备给微信，在微信支付侧生成特约商户识别码后方可提交微信支付。特约商户识别码是区分子商户交易、结算和清分的标志。提供给银行服务商报备后的商户查询。通过MCHID（识别码），返回商户全部资料信息。[官方文档](https://pay.weixin.qq.com/wiki/doc/api/mch_bank.php?chapter=9_21&index=3&p=9) [官方文档](https://pay.weixin.qq.com/wiki/doc/api/mch_bank.php?chapter=9_22&index=3&p=9)'
+  description: 银行服务商接入微信支付前需要将下属特约商户基本资料信息报备给微信，在微信支付侧生成特约商户识别码后方可提交微信支付。特约商户识别码是区分子商户交易、结算和清分的标志。提供给银行服务商报备后的商户查询。通过MCHID（识别码），返回商户全部资料信息。[官方文档](https://pay.weixin.qq.com/wiki/doc/api/mch_bank.php?chapter=9_21&index=3&p=9) [官方文档](https://pay.weixin.qq.com/wiki/doc/api/mch_bank.php?chapter=9_22&index=3&p=9)
   consumes:
     - application/xml
   produces:
@@ -12,15 +13,239 @@ post:
     - name: action
       in: query
       type: string
-      enum: [add, query]
+      enum:
+        - add
+        - query
       required: true
     - name: _
       in: body
       required: true
       schema:
-        $ref: '../../../definitions/submchmanage.yaml#/submchmanage.request'
+        type: object
+        xml:
+          name: xml
+        required:
+          - appid
+          - mch_id
+          - sign
+          - page_index
+          - merchant_shortname
+          - service_phone
+          - channel_id
+          - business
+          - merchant_remark
+        properties:
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wxd678efh567hg6787
+            maxLength: 32
+          mch_id:
+            type: string
+            description: 商户号
+            example: '1230000109'
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            example: C380BEC2BFD727A4B6845133519F3AD6
+            maxLength: 32
+          merchant_name:
+            type: string
+            description: 商户名称
+            example: 商户名称
+            maxLength: 50
+          sub_mch_id:
+            type: string
+            description: 商户识别码
+            example: '1230000109'
+          page_index:
+            type: string
+            description: 页码
+            example: '1'
+            maxLength: 10
+          page_size:
+            type: string
+            description: 展示资料个数
+            example: '10'
+            maxLength: 10
+            nullable: true
+          merchant_shortname:
+            type: string
+            description: 商户简称
+            example: 商户简称
+            maxLength: 20
+          service_phone:
+            type: string
+            description: 客服电话
+            example: '075586010000'
+            maxLength: 20
+          contact:
+            type: string
+            description: 联系人
+            example: 联系人
+            maxLength: 10
+          contact_phone:
+            type: string
+            description: 联系电话
+            example: '13000000000'
+            maxLength: 11
+          contact_email:
+            type: string
+            description: 联系邮箱
+            example: test@test.com
+            maxLength: 30
+          channel_id:
+            type: string
+            description: 渠道号
+            example: '10100000'
+            maxLength: 32
+          business:
+            type: string
+            description: 经营类目
+            example: '101'
+            maxLength: 10
+          contact_wechatid_type:
+            type: string
+            description: 联系人微信账号类型
+            example: type_openid
+            maxLength: 32
+          contact_wechatid:
+            type: string
+            description: 联系人微信账号
+            example: OPENID_012312321
+            maxLength: 32
+          merchant_remark:
+            type: string
+            description: 商户备注
+            example: 商户的唯一备注
+            maxLength: 20
   responses:
     '200':
       description: ''
       schema:
-        $ref: '../../../definitions/submchmanage.yaml#/submchmanage.response'
+        type: object
+        xml:
+          name: xml
+        required:
+          - return_code
+          - mchinfo
+          - total
+          - mch_id
+          - sub_mch_id
+        properties:
+          return_code:
+            type: string
+            description: 返回状态码
+            example: SUCCESS
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          return_msg:
+            type: string
+            description: 返回信息
+            example: 签名失败
+            maxLength: 128
+            nullable: true
+          result_code:
+            type: string
+            description: 业务结果
+            example: SUCCESS
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          result_msg:
+            type: string
+            description: 业务结果描述
+            example: OK
+            maxLength: 16
+          total:
+            type: string
+            description: 总记录数
+            example: '1'
+            maxLength: 32
+          mchinfo:
+            type: array
+            description: 商户信息列表
+            items:
+              type: object
+              required:
+                - appid
+                - mch_id
+                - merchant_name
+                - merchant_shortname
+                - service_phone
+                - business
+                - channel_id
+                - channel_name
+              properties:
+                appid:
+                  type: string
+                  description: 公众账号ID
+                  example: wxd678efh567hg6787
+                  maxLength: 32
+                mch_id:
+                  type: string
+                  description: 商户号
+                  example: '1230000109'
+                  maxLength: 32
+                merchant_name:
+                  type: string
+                  description: 商户名称
+                  example: 商户名称
+                  maxLength: 50
+                merchant_shortname:
+                  type: string
+                  description: 商户简称
+                  example: 商户简称
+                  maxLength: 20
+                service_phone:
+                  type: string
+                  description: 客服电话
+                  example: '075586010000'
+                  maxLength: 20
+                contact:
+                  type: string
+                  description: 联系人
+                  example: 联系人
+                  maxLength: 10
+                  nullable: true
+                contact_phone:
+                  type: string
+                  description: 联系电话
+                  example: '13000000000'
+                  maxLength: 11
+                  nullable: true
+                contact_email:
+                  type: string
+                  description: 联系邮箱
+                  example: test@test.com
+                  maxLength: 30
+                  nullable: true
+                business:
+                  type: string
+                  description: 经营类目
+                  example: '101'
+                  maxLength: 10
+                channel_id:
+                  type: string
+                  description: 渠道商商户号
+                  example: '100000001'
+                  maxLength: 32
+                channel_name:
+                  type: string
+                  description: 渠道商名称
+                  example: 渠道商的全称
+                  maxLength: 50
+          mch_id:
+            type: string
+            description: 商户号
+            example: '1900000109'
+            maxLength: 32
+          sub_mch_id:
+            type: string
+            description: 商户识别码
+            example: '013467007045764'
+            maxLength: 32

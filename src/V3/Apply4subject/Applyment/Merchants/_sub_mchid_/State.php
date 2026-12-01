@@ -15,7 +15,7 @@ interface State
      * @link https://wechatpay.im/openapi/v3/apply4subject/applyment/merchants/%7Bsub_mchid%7D/state
      */
     public function get(array $options = [
-        'sub_mchid' => '',
+        'sub_mchid' => '20001111',
     ]): ResponseInterface;
 
     /**
@@ -24,6 +24,6 @@ interface State
      * @link https://wechatpay.im/openapi/v3/apply4subject/applyment/merchants/%7Bsub_mchid%7D/state
      */
     public function getAsync(array $options = [
-        'sub_mchid' => '',
+        'sub_mchid' => '20001111',
     ]): PromiseInterface;
 }

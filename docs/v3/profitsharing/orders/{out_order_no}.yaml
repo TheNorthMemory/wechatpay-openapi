@@ -59,6 +59,8 @@ get:
               - PENDING
               - SUCCESS
               - CLOSED
+              - PROCESSING #处理中，非终态，分账结果存在非终态，可稍后再次查询，直到状态为FINISHED。
+              - FINISHED #分账完成，终态，仅代表分账动账执行完毕，每个接收方的分账结果请查看receivers中的result字段
           receivers:
             type: array
             description: 分账接收方列表
@@ -106,10 +108,22 @@ get:
                     - RECEIVER_RECEIPT_LIMIT #超出用户月收款限额
                     - PAYER_ACCOUNT_ABNORMAL #分出方账户异常
                     - INVALID_REQUEST #描述参数设置失败
+                    - PENDING #待分账，非终态
+                    - SUCCESS #分账成功，终态
+                    - CLOSED #已关闭，终态
                 fail_reason:
                   type: string
                   description: 分账失败原因
                   example: ACCOUNT_ABNORMAL
+                  enum:
+                    - ACCOUNT_ABNORMAL #分账接收账户异常
+                    - NO_RELATION #分账关系已解除
+                    - RECEIVER_HIGH_RISK #高风险接收方
+                    - RECEIVER_REAL_NAME_NOT_VERIFIED #接收方未实名
+                    - NO_AUTH #分账权限已解除
+                    - RECEIVER_RECEIPT_LIMIT #超出用户月收款限额
+                    - PAYER_ACCOUNT_ABNORMAL #分出方账户异常
+                    - INVALID_REQUEST #描述参数设置失败
                 detail_id:
                   type: string
                   description: 分账明细单号

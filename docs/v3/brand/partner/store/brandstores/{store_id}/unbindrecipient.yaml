@@ -38,4 +38,4 @@ post:
           failed_reason:
             type: string
             description: 解绑失败原因
-            example: 'example_failed_reason'
+            example: example_failed_reason

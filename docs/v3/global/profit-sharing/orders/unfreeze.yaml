@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2022.08.04
+  x-last-updated-at: 2025.01.07
   x-role:
     - 直连模式
     - 机构模式
@@ -126,12 +126,16 @@ post:
                 detail_type:
                   type: string
                   description: 分账明细类型
+                  example: DISTRIBUTE_TO_OTHERS
                 settlement_currency:
                   type: string
                   description: 出资方结算币种
+                  example: HKD
                 settlement_amount:
                   type: integer
                   description: 出资方结算金额
+                  example: 110
                 rate:
                   type: integer
                   description: 汇率值
+                  example: 81000000

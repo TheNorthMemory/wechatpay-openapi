@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2025.09.02
+  x-last-updated-at: 2026.04.24
   x-role:
     - 电商平台
     - 服务商
@@ -132,9 +132,11 @@ get:
                       coupon_id:
                         type: string
                         description: 券ID
+                        example: '109519'
                       name:
                         type: string
                         description: 优惠名称
+                        example: 单品惠-6
                       scope:
                         type: string
                         description: 优惠范围
@@ -150,18 +152,23 @@ get:
                       amount:
                         type: integer
                         description: 优惠券面额
+                        example: 100
                       stock_id:
                         type: string
                         description: 活动批次ID
+                        example: '931386'
                       wechatpay_contribute:
                         type: integer
                         description: 微信出资
+                        example: 0
                       merchant_contribute:
                         type: integer
                         description: 商户出资
+                        example: 0
                       other_contribute:
                         type: integer
                         description: 其他出资
+                        example: 0
                       currency:
                         type: string
                         description: 优惠币种
@@ -234,23 +241,3 @@ get:
                 type: string
                 description: 用户标识
                 example: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
-          trade_scenario:
-            type: string
-            description: 交易场景
-            example: RECOMMERCE
-            enum:
-              - RECOMMERCE
-          installment_info:
-            type: object
-            description: 使用的商户贴息信息(微信分付)
-            required:
-              - use_subsidy
-              - selected_installment_number
-            properties:
-              use_subsidy:
-                type: boolean
-                description: 是否使用了商户贴息
-              selected_installment_number:
-                type: integer
-                description: 用户实际选择分期期数
-                example: 3

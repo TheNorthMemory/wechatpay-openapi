@@ -48,7 +48,7 @@ post:
       required: true
       type: string
       description: 商户管理记录ID
-      example: 56
+      example: '56'
   responses:
     200:
       schema:

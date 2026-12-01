@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2023.05.12
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
   tags:
@@ -16,7 +16,6 @@ post:
           - appid
           - description
           - out_trade_no
-          - notify_url
           - contract_id
           - user_id
           - amount
@@ -51,10 +50,6 @@ post:
             type: string
             description: 订单优惠标记
             example: test
-          notify_url:
-            type: string
-            description: 商户接收通知地址
-            example: https://www.weixin.qq.com/wxpay/pay
           contract_id:
             type: string
             description: 签约协议号
@@ -126,10 +121,6 @@ post:
               profit_sharing:
                 type: boolean
                 description: 是否指定分账
-          payment_mode:
-            type: string
-            description: 扣款模式
-            example: SYNC
   responses:
     '200':
       schema:

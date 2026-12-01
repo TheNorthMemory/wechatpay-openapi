@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2026.03.30
+  x-last-updated-at: 2026.09.01
   tags:
     - APIv2∙基础支付
   summary: 统一下单
@@ -201,6 +201,11 @@ post:
             description: 交易类型
             example: JSAPI
             maxLength: 16
+            enum:
+              - JSAPI
+              - NATIVE
+              - APP
+              - MWEB
           product_id:
             type: string
             description: 商品ID

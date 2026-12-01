@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2020.11.16
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
   tags:
@@ -36,6 +36,9 @@ get:
             type: string
             description: 用户状态
             example: FORBIDDEN
+            enum:
+              - NORMAL #根据校园轻松付风控规则，现在可扣款
+              - FORBIDDEN #根据校园轻松付风控规则，拒绝该用户扣款
           debt_count:
             type: integer
             description: 当前用户欠款笔数

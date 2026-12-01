@@ -20,7 +20,7 @@ post:
           sp_appid:
             type: string
             description: 公众账号ID
-            example: 'wx8888888888888888'
+            example: wx8888888888888888
           receiver:
             type: object
             description: 收款方信息
@@ -64,10 +64,6 @@ post:
             type: string
             description: 出资商户号
             example: '1900001109'
-          transfer_scene_id:
-            type: string
-            description: 转账场景ID
-            example: '1001'
           user_recv_perception:
             type: string
             description: 用户收款感知
@@ -102,4 +98,4 @@ post:
           package_info:
             type: string
             description: 跳转领取页面的package信息
-            example: 'affffddafdfafddffda=='
+            example: affffddafdfafddffda==

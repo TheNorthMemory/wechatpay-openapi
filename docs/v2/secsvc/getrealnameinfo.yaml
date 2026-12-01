@@ -1,6 +1,6 @@
 post:
-  x-base-uri: https://fraud.mch.weixin.qq.com/
   x-last-updated-at: 2021.11.10
+  x-base-uri: https://fraud.mch.weixin.qq.com/
   tags:
     - APIv2∙实名校验
   summary: 微信支付实名授权

@@ -15,7 +15,7 @@ interface Cancel
      * @link https://wechatpay.im/openapi/v3/apply4subject/applyment/%7Bbusiness_code%7D/cancel
      */
     public function post(array $options = [
-        'business_code' => '',
+        'business_code' => '1900013511_10000',
     ]): ResponseInterface;
 
     /**
@@ -24,6 +24,6 @@ interface Cancel
      * @link https://wechatpay.im/openapi/v3/apply4subject/applyment/%7Bbusiness_code%7D/cancel
      */
     public function postAsync(array $options = [
-        'business_code' => '',
+        'business_code' => '1900013511_10000',
     ]): PromiseInterface;
 }

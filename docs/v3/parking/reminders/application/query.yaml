@@ -455,3 +455,11 @@ get:
             maxLength: 64
             description: 微信停车场ID
             example: "21232735744117624001123604298240"
+          code:
+            type: string
+            description: 响应码
+            example: PARAM_ERROR
+          message:
+            type: string
+            description: 返回信息
+            example: 参数错误

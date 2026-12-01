@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2023.07.21
+  x-last-updated-at: 2024.11.18
   x-role:
     - 直连商户
     - 服务商
@@ -124,6 +124,7 @@ get:
           offset:
             type: integer
             description: 分页页码
+            example: 1
           limit:
             type: integer
             description: 分页大小

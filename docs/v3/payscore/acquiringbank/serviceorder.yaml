@@ -272,6 +272,10 @@ post:
                   type: integer
                   description: 优惠数量
                   example: 2
+                amount:
+                  type: integer
+                  description: 优惠金额
+                  example: 100
           risk_fund:
             type: object
             description: 订单风险金
@@ -379,6 +383,7 @@ get:
       in: query
       type: string
       description: 回跳查询ID
+      example: '15646546545165651651'
   responses:
     '200':
       schema:

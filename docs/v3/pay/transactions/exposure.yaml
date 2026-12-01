@@ -54,4 +54,4 @@ post:
           market_exposure_token:
             type: string
             description: 曝光凭证
-            example: 'Dfkdsf324+-LKFD='
+            example: Dfkdsf324+-LKFD=

@@ -25,7 +25,6 @@ interface Transactions
             'attach' => '自定义数据',
             'out_trade_no' => '121775250124070332',
             'goods_tag' => 'test',
-            'notify_url' => 'https://www.weixin.qq.com/wxpay/pay',
             'contract_id' => '2045011120563805041758214605',
             'user_id' => '20200330tony',
             'amount' => [
@@ -44,7 +43,6 @@ interface Transactions
             'settle_info' => [
                 'profit_sharing' => true,
             ],
-            'payment_mode' => 'SYNC',
         ],
     ]): ResponseInterface;
 
@@ -62,7 +60,6 @@ interface Transactions
             'attach' => '自定义数据',
             'out_trade_no' => '121775250124070332',
             'goods_tag' => 'test',
-            'notify_url' => 'https://www.weixin.qq.com/wxpay/pay',
             'contract_id' => '2045011120563805041758214605',
             'user_id' => '20200330tony',
             'amount' => [
@@ -81,7 +78,6 @@ interface Transactions
             'settle_info' => [
                 'profit_sharing' => true,
             ],
-            'payment_mode' => 'SYNC',
         ],
     ]): PromiseInterface;
 }

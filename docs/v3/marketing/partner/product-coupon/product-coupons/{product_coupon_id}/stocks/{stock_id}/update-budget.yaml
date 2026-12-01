@@ -36,7 +36,7 @@ post:
           out_request_no:
             type: string
             description: 修改请求单号
-            example: '34657_20250101_123456'
+            example: 34657_20250101_123456
           update_mode:
             type: string
             description: 更新模式

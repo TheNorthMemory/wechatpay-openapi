@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.03.18
+  x-last-updated-at: 2025.03.28
   x-role:
     - 服务商
   tags:
@@ -77,7 +77,7 @@ post:
               service_phone:
                 type: string
                 description: 门店服务电话
-                example: '0755-86013388'
+                example: 0755-86013388
               business_hours:
                 type: string
                 description: 门店经营时间

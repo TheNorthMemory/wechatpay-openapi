@@ -106,6 +106,9 @@ post:
                       type: string
                       description: 货币类型
                       example: CNY
+                      enum:
+                        - CNY #扣费货币类型-人民币
           cancel_scheduled_policy_period_id:
             type: integer
             description: 发生了取消预约的扣费计划项编号
+            example: 1

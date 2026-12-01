@@ -116,10 +116,6 @@ post:
                   type: string
                   description: 子商户应用ID
                   example: wxd678efh567hg6999
-          time_start:
-            type: string
-            description: 交易起始时间
-            example: '2019-12-31T15:59:60+08:00'
           time_expire:
             type: string
             description: 交易结束时间
@@ -128,15 +124,6 @@ post:
             type: string
             description: 通知地址
             example: 'https://yourapp.com/notify'
-          limit_pay:
-            type: array
-            description: 指定支付方式
-            items:
-              type: string
-              enum:
-                - no_balance
-                - no_debit
-                - balance_only
           combine_payer_info:
             type: object
             description: 支付者

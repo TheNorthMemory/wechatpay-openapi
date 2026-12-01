@@ -7,7 +7,7 @@ info:
     整理自官方文档中心[普通商户](https://pay.weixin.qq.com/doc/v3/merchant/4012062524) [合作伙伴](https://pay.weixin.qq.com/doc/v3/partner/4012069852) [全球](https://pay.weixin.qq.com/doc/global/v3/zh)
     本[项目/工具地址](https://github.com/TheNorthMemory/wechatpay-openapi)
     **访问第一次加载比较慢，请耐心等待大约1-2分钟不等(小文件下载比较多)。**
-  version: 1.1.23
+  version: 1.1.24
 schemes:
   - https
 consumes:
@@ -1047,6 +1047,12 @@ paths:
     $ref: ./v3/global/refunds/id/{refund_id}.yaml
   /v3/global/refunds/out-refund-no/{out_refund_no}:
     $ref: ./v3/global/refunds/out-refund-no/{out_refund_no}.yaml
+  /v3/global/settle/deposit-orders/{out_trade_no}:
+    $ref: ./v3/global/settle/deposit-orders/{out_trade_no}.yaml
+  /v3/global/settle/deposit-orders/{out_trade_no}/consume:
+    $ref: ./v3/global/settle/deposit-orders/{out_trade_no}/consume.yaml
+  /v3/global/settle/deposit-orders/{out_trade_no}/reverse:
+    $ref: ./v3/global/settle/deposit-orders/{out_trade_no}/reverse.yaml
   /v3/global/settle/settlements:
     $ref: ./v3/global/settle/settlements.yaml
   /v3/global/statements:

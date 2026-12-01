@@ -143,6 +143,11 @@ post:
                 enum:
                   - ADMIN
                   - STAFF
+                  - LEGAL_PERSON #法人
+              transaction_id:
+                type: string
+                description: 微信支付订单号
+                example: '4215463511252015071056489715'
           online_bank_recharge_info:
             type: object
             description: 网银充值的付款信息

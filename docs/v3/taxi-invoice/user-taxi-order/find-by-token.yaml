@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2023.01.13
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
   tags:
@@ -69,6 +69,9 @@ get:
             type: string
             description: 乘客行程单来源
             example: SOURCE_PAY
+            enum:
+              - SOURCE_PAY #微信支付面对面付款
+              - SOURCE_DEVICE #出租车车载终端
           pay_time:
             type: string
             description: 面对面付款时间

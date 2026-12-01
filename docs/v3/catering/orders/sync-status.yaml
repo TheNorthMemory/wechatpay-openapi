@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2019.07.01
+  x-last-updated-at: 2025.08.14
   x-role:
     - 渠道服务商
     - 服务商
@@ -32,7 +32,7 @@ post:
           sp_mchid:
             type: string
             maxLength: 32
-            example: 1900000100
+            example: '1900000100'
             description: 微信支付分配的服务商商户号
           sp_appid:
             type: string
@@ -42,12 +42,12 @@ post:
           channel_id:
             type: string
             maxLength: 32
-            example: 1900000109
+            example: '1900000109'
             description: 微信支付分配的渠道商商户号
           sub_mchid:
             type: string
             maxLength: 32
-            example: 1900000100
+            example: '1900000100'
             description: 微信支付分配子商户商户号
           sub_appid:
             type: string
@@ -57,7 +57,7 @@ post:
           out_shop_no:
             type: string
             maxLength: 32
-            example: 6895
+            example: '6895'
             description: 商户旗下门店的唯一编号
           sub_openid:
             type: string

@@ -217,6 +217,12 @@ post:
                 description: 交易类型
                 example: JSAPI
                 maxLength: 16
+                enum:
+                  - JSAPI
+                  - NATIVE
+                  - APP
+                  - MWEB
+                  - PAP
               trade_state:
                 type: string
                 description: 交易状态
@@ -449,3 +455,8 @@ post:
                             type: number
                             description: 商品单价
                             example: 528800
+              rate:
+                type: string
+                description: 汇率
+                maxLength: 16
+                example: '640053060'

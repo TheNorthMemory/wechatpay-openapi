@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2022.04.19
+  x-last-updated-at: 2024.11.05
   x-role:
     - 电商平台
   tags:
@@ -31,6 +31,8 @@ get:
             type: string
             description: 哈希类型
             example: SHA1
+            enum:
+              - SHA1 #Secure Hash Algorithm 1
           hash_value:
             type: string
             description: 哈希值

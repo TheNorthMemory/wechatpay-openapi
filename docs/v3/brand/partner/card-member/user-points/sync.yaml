@@ -23,7 +23,7 @@ post:
           out_request_no:
             type: string
             description: 商家请求单号
-            example: '100002322019090134234sfdf'
+            example: 100002322019090134234sfdf
           brand_id:
             type: string
             description: 品牌ID
@@ -59,7 +59,7 @@ post:
           out_request_no:
             type: string
             description: 商家请求单号
-            example: '100002322019090134234sfdf'
+            example: 100002322019090134234sfdf
           brand_id:
             type: string
             description: 品牌ID

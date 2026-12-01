@@ -1,4 +1,5 @@
 get:
+  x-last-updated-at: 2025.01.07
   x-version:
     - 2023.12.05
   x-role:
@@ -90,6 +91,7 @@ get:
             description: 商户申请单号
             example: '123456'
 patch:
+  x-last-updated-at: 2025.01.07
   x-version:
     - 2023.12.05
   x-role:

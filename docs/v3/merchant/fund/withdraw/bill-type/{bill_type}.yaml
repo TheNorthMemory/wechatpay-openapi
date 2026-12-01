@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2020.11.30
+  x-last-updated-at: 2024.12.19
   x-role:
     - 电商平台
     - 服务商
@@ -7,32 +7,31 @@ get:
     - 收付通∙提现
     - 运营工具∙用工卡
   summary: 按日下载提现异常文件API
-  description: 电商服务商按日查询并下载提现状态为异常的提现单，提现异常包括提现失败和银行退票。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3_partner/Offline/apis/chapter4_1_24.shtml) [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/fund/chapter3_4.shtml)
+  description: '电商服务商按日查询并下载提现状态为异常的提现单，提现异常包括提现失败和银行退票。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3_partner/Offline/apis/chapter4_1_24.shtml) [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/fund/chapter3_4.shtml)'
   parameters:
     - name: bill_type
-      in: query
-      nullable: true
+      in: path
       type: string
+      required: true
       description: 账单类型
-      default: NO_SUCC
       enum:
-        - NO_SUCC
+        - NO_SUCC #包括提现失败和提现退票账单
     - name: bill_date
       in: query
       required: true
       type: string
       description: 账单日期
       example: '2019-06-11'
-    - name: tar_type
+    - type: string
+      name: tar_type
       in: query
       nullable: true
-      type: string
       description: 压缩类型
       example: GZIP
-      allOf:
-        - $ref: '../../../../../definitions/Enumerations.yaml#BillTarType'
+      enum:
+        - GZIP
   responses:
-    '200':
+    "200":
       schema:
         type: object
         required:

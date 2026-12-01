@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2022.08.04
+  x-last-updated-at: 2026.11.27
   x-role:
     - 直连模式
     - 机构模式
@@ -191,6 +191,9 @@ get:
                   type: string
                   description: 优惠范围
                   example: SINGLE
+                  enum:
+                    - GLOBAL #全场代金券
+                    - SINGLE #单品优惠
                 type:
                   type: string
                   description: 优惠类型
@@ -210,7 +213,7 @@ get:
                   type: string
                   description: 活动ID
                   example: '931386'
-                wxpay_contribute_amount:
+                wechatpay_contribute_amount:
                   type: integer
                   description: 微信出资
                   example: 0

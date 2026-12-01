@@ -24,7 +24,7 @@ interface Withdraw
             'remark' => '交易体现',
             'bank_memo' => 'xx平台提现',
             'account_type' => 'BASIC | OPERATION | FEES',
-            'notify_url' => '',
+            'notify_url' => 'https://yourapp.com/notify',
         ],
     ]): ResponseInterface;
 
@@ -40,7 +40,7 @@ interface Withdraw
             'remark' => '交易体现',
             'bank_memo' => 'xx平台提现',
             'account_type' => 'BASIC | OPERATION | FEES',
-            'notify_url' => '',
+            'notify_url' => 'https://yourapp.com/notify',
         ],
     ]): PromiseInterface;
 }

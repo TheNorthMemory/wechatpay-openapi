@@ -23,6 +23,7 @@ interface Profitsharingfinish
             'transaction_id' => '4208450740201411110007820472',
             'out_order_no' => 'P20150806125346',
             'description' => '分账已完成',
+            'brand_mch_id' => '1900000108',
         ],
         'security' => true,
     ]): ResponseInterface;
@@ -41,6 +42,7 @@ interface Profitsharingfinish
             'transaction_id' => '4208450740201411110007820472',
             'out_order_no' => 'P20150806125346',
             'description' => '分账已完成',
+            'brand_mch_id' => '1900000108',
         ],
         'security' => true,
     ]): PromiseInterface;

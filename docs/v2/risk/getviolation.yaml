@@ -1,9 +1,10 @@
 post:
+  x-last-updated-at: 2024.11.18
   x-api-cert-required: true
   tags:
     - APIv2∙风控
   summary: 银行特约商户违规信息查询
-  description: '方便银行服务商查询特约商户违规记录 [官方文档](https://pay.weixin.qq.com/wiki/doc/api/mch_bank.php?chapter=9_28&index=1&p=902)'
+  description: 方便银行服务商查询特约商户违规记录 [官方文档](https://pay.weixin.qq.com/wiki/doc/api/mch_bank.php?chapter=9_28&index=1&p=902)
   consumes:
     - application/xml
   produces:
@@ -13,9 +14,175 @@ post:
       in: body
       required: true
       schema:
-        $ref: '../../definitions/getviolation.yaml#/getviolation.request'
+        type: object
+        xml:
+          name: xml
+        properties:
+          mch_id:
+            description: 商户号
+            type: string
+            maxLength: 32
+            example: '1230000110'
+          nonce_str:
+            type: string
+            description: 随机字符串
+            example: 5K8264ILTKCH16CQ2502SI8ZNMTM67VS
+            maxLength: 32
+          sign:
+            description: 签名
+            type: string
+            maxLength: 32
+            example: C380BEC2BFD727A4B6845133519F3AD6
+          sign_type:
+            description: 签名类型
+            type: string
+            maxLength: 32
+            example: HMAC-SHA256
+            enum:
+              - HMAC-SHA256
+          begin_time:
+            description: 开始时间
+            type: string
+            maxLength: 32
+            example: '2020-05-11 10:10:00'
+          end_time:
+            description: 结束时间
+            type: string
+            maxLength: 32
+            example: '2020-05-11 10:10:00'
+          page_index:
+            description: 页码
+            type: string
+            maxLength: 10
+            example: '1'
+          page_size:
+            description: 每页返回的数量
+            type: string
+            maxLength: 10
+            example: '10'
+          violation_records_format:
+            description: 违规记录数据格式
+            type: string
+            maxLength: 10
+            example: json
+            enum:
+              - csv
+              - json
   responses:
     '200':
       description: ''
       schema:
-        $ref: '../../definitions/getviolation.yaml#/getviolation.response'
+        type: object
+        required:
+          - return_code
+          - result_code
+          - result_msg
+        xml:
+          name: xml
+        properties:
+          return_code:
+            type: string
+            description: 返回状态码
+            example: FAIL
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          return_msg:
+            type: string
+            description: 错误码描述
+            example: 签名失败
+            maxLength: 128
+            nullable: true
+          error_code:
+            type: string
+            description: 错误码
+            example: '20002'
+            maxLength: 32
+            nullable: true
+          error_code_des:
+            type: string
+            description: 错误代码描述
+            example: 商户号信息有误，请检查修改后重试
+            maxLength: 128
+            nullable: true
+          result_code:
+            type: string
+            description: 返回状态码
+            example: FAIL
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          result_msg:
+            type: string
+            description: 错误码描述
+            example: 签名失败
+            maxLength: 128
+            nullable: true
+          violation_records:
+            xml:
+              x-cdata: true
+            type: string
+            format: jsonObjectLike
+            description: 违规记录数据`JSON`格式字符串
+            example: '{"total_size":1,"violation_records":[{"company_name":"ABC公司","handle_method":"刷单欺诈,整改 限期 2天","handle_state":"超时未处理","illegal_type":"其他","punish_time":"2018-07-24 20:12:25","sub_mch_id":"1900012891"}]}'
+            maxLength: 1024
+            nullable: true
+            x-json:
+              type: object
+              description: 违规数据`JSON`表达式
+              required:
+                - total_size
+                - violation_records
+              properties:
+                total_size:
+                  type: number
+                  description: 记录总数
+                  example: 1
+                violation_records:
+                  type: array
+                  description: 违规记录列表
+                  items:
+                    type: object
+                    required:
+                      - company_name
+                      - handle_method
+                      - handle_state
+                      - punish_time
+                      - sub_mch_id
+                    properties:
+                      company_name:
+                        type: string
+                        description: 公司名称
+                        example: ABC公司
+                      handle_method:
+                        type: string
+                        description: 处理方式
+                        example: 刷单欺诈,整改 限期 2天
+                      handle_state:
+                        type: string
+                        description: 处理状态
+                        example: 超时未处理
+                      punish_time:
+                        type: string
+                        description: 处罚时间
+                        example: 其他
+                      sub_mch_id:
+                        type: string
+                        description: 违规子商户号
+                        example: '1900012891'
+                      deadline:
+                        type: string
+                        description: 最后处理时间
+                        example: 2018-07-24 20:12:25
+          err_code:
+            type: string
+            description: 错误代码
+            example: INVALID_REQUEST
+            maxLength: 32
+          err_code_des:
+            type: string
+            description: 错误代码描述
+            example: 商户号信息有误，请检查修改后重试
+            maxLength: 128

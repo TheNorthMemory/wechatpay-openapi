@@ -33,6 +33,10 @@ interface Refunds
                 'refund' => 888,
                 'total' => 888,
                 'currency' => 'CNY',
+                'from' => [[
+                    'fund_source' => 'FUNDS_REFUNDABLE_BALANCE | ORDER_REFUNDABLE_BALANCE',
+                    'amount' => 888,
+                ],],
             ],
             'notify_url' => 'https://www.weixin.qq.com/wxpay/pay.php',
         ],
@@ -60,6 +64,10 @@ interface Refunds
                 'refund' => 888,
                 'total' => 888,
                 'currency' => 'CNY',
+                'from' => [[
+                    'fund_source' => 'FUNDS_REFUNDABLE_BALANCE | ORDER_REFUNDABLE_BALANCE',
+                    'amount' => 888,
+                ],],
             ],
             'notify_url' => 'https://www.weixin.qq.com/wxpay/pay.php',
         ],
@@ -74,7 +82,7 @@ interface Refunds
         'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 跨境(香港接入)
         'query' => [
             'transaction_id' => '1217752501201407033233368018',
-            'out_trade_no' => '',
+            'out_trade_no' => '1217752501201407033233368018',
             'mchid' => '1900000109',
             'sub_mchid' => '1900000109',
             'sp_mchid' => '1900000100',
@@ -92,7 +100,7 @@ interface Refunds
         'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 跨境(香港接入)
         'query' => [
             'transaction_id' => '1217752501201407033233368018',
-            'out_trade_no' => '',
+            'out_trade_no' => '1217752501201407033233368018',
             'mchid' => '1900000109',
             'sub_mchid' => '1900000109',
             'sp_mchid' => '1900000100',

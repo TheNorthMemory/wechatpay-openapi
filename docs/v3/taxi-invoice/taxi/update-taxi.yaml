@@ -86,3 +86,9 @@ post:
             type: integer
             description: 行政区划ID
             example: 510100
+          taxi_state:
+            type: string
+            description: 出租车状态
+            enum:
+              - IN_OPERATION #投入营运
+              - OUT_OPERATION #退出营运

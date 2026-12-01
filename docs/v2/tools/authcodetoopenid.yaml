@@ -1,4 +1,5 @@
 post:
+  x-last-updated-at: 2025.07.07
   tags:
     - APIv2∙通用
   summary: 授权码查询openid

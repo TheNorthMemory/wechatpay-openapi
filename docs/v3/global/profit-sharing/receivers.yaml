@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2022.08.04
+  x-last-updated-at: 2025.03.21
   x-role:
     - 直连模式
     - 机构模式
@@ -136,16 +136,21 @@ post:
             type: integer
             description: 分账接收方预计分账比例
             example: 2000
-          file_id:
-            type: string
-            description: 微信文件标识ID
-            example: de851a06-5a38-9d31-a102-275a17c477de
           state:
             type: string
             description: 接收方关系状态
+            example: AUDIT_FAILED
+            enum:
+              - INIT #待审核，等待微信审核接收方资料
+              - EFFECTIVE #生效中，接收方关系生效中
+              - AUDIT_FAILED #审核未通过，接收方审核未通过
           fail_reason:
             type: string
             description: 接收关系添加失败原因
+            example: PARTNERSHIP_NOT_SUPPORTED
+            enum:
+              - PARTNERSHIP_NOT_SUPPORTED #合作关系不支持，分账接收方合作关系不支持分账
+              - DEFAULT_ERROR #默认错误，
           application_file_id:
             type: string
             description: 增加分账接收方申请函文件ID
@@ -155,7 +160,7 @@ post:
             description: 分账方与接收方合作关系证明文件ID
             example: de851a06-5a38-9d31-a102-275a17c477de
 delete:
-  x-last-updated-at: 2022.08.04
+  x-last-updated-at: 2025.01.07
   x-role:
     - 直连模式
     - 机构模式

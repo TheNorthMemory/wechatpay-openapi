@@ -38,6 +38,7 @@ post:
           echo_message:
             type: string
             description: 回显信息
+            example: hello
           encrypted_echo_message:
             type: string
             format: base64

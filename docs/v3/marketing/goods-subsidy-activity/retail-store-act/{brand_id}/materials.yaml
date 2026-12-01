@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2023.07.28
+  x-last-updated-at: 2024.11.18
   x-role:
     - 普通商户
     - 服务商
@@ -45,7 +45,7 @@ post:
                 material_id:
                   type: string
                   description: 物料码ID
-                  example: '1001_123456'
+                  example: 1001_123456
                 material_url:
                   type: string
                   description: 物料码链接

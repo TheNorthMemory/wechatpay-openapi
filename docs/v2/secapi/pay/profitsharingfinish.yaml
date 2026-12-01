@@ -1,9 +1,10 @@
 post:
+  x-last-updated-at: 2024.11.13
   x-api-cert-required: true
   tags:
     - APIv2∙资金应用∙分账
   summary: 完结分账
-  description: '1、不需要进行分账的订单，可直接调用本接口将订单的金额全部解冻给特约商户 2、调用多次分账接口后，需要解冻剩余资金时，调用本接口将剩余的分账金额全部解冻给特约商户 3、已调用请求单次分账后，剩余待分账金额为零，不需要再调用此接口。[官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation.php?chapter=27_5&index=6) [官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation_sl.php?chapter=25_5&index=6)'
+  description: 1、不需要进行分账的订单，可直接调用本接口将订单的金额全部解冻给特约商户 2、调用多次分账接口后，需要解冻剩余资金时，调用本接口将剩余的分账金额全部解冻给特约商户 3、已调用请求单次分账后，剩余待分账金额为零，不需要再调用此接口。[官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation.php?chapter=27_5&index=6) [官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation_sl.php?chapter=25_5&index=6)
   consumes:
     - application/xml
   produces:
@@ -13,9 +14,160 @@ post:
       in: body
       required: true
       schema:
-        $ref: '../../../definitions/profitsharingfinish.yaml#/profitsharingfinish.request'
+        type: object
+        xml:
+          name: xml
+        required:
+          - mch_id
+          - appid
+          - nonce_str
+          - sign
+          - sign_type
+          - transaction_id
+          - out_order_no
+          - description
+        properties:
+          mch_id:
+            type: string
+            description: 商户号
+            example: '1900000100'
+            maxLength: 32
+          sub_mch_id:
+            type: string
+            description: 子商户号
+            example: '1900000109'
+            maxLength: 32
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888
+            maxLength: 32
+          nonce_str:
+            type: string
+            description: 随机字符串
+            example: 5K8264ILTKCH16CQ2502SI8ZNMTM67VS
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            example: C380BEC2BFD727A4B6845133519F3AD6C380BEC2BFD727A4B6845133519F3AD6
+            maxLength: 64
+          sign_type:
+            type: string
+            description: 签名类型
+            example: HMAC-SHA256
+            maxLength: 32
+            enum:
+              - HMAC-SHA256
+          transaction_id:
+            type: string
+            description: 微信订单号
+            example: '4208450740201411110007820472'
+            maxLength: 32
+          out_order_no:
+            type: string
+            description: 商户分账单号
+            example: P20150806125346
+            maxLength: 64
+          description:
+            type: string
+            description: 分账完结描述
+            example: 分账已完成
+            maxLength: 80
+          brand_mch_id:
+            type: string
+            description: 品牌主商户号
+            example: '1900000108'
+            maxLength: 32
   responses:
     '200':
       description: ''
       schema:
-        $ref: '../../../definitions/profitsharingfinish.yaml#/profitsharingfinish.response'
+        type: object
+        xml:
+          name: xml
+        required:
+          - return_code
+          - appid
+          - mch_id
+          - nonce_str
+          - sign
+          - result_code
+          - transaction_id
+          - out_order_no
+          - order_id
+        properties:
+          sub_appid:
+            type: string
+            description: 子商户公众账号ID
+            maxLength: 32
+            nullable: true
+          sub_mch_id:
+            type: string
+            description: 子商户号
+            maxLength: 32
+          return_code:
+            type: string
+            description: 返回状态码
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          return_msg:
+            type: string
+            description: 返回信息
+            maxLength: 128
+            nullable: true
+          appid:
+            type: string
+            description: 公众账号ID
+            maxLength: 32
+          mch_id:
+            type: string
+            description: 商户号
+            maxLength: 32
+          nonce_str:
+            type: string
+            description: 随机字符串
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            maxLength: 32
+          result_code:
+            type: string
+            description: 业务结果
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          err_code:
+            type: string
+            description: 错误代码
+            maxLength: 32
+            nullable: true
+          err_code_des:
+            type: string
+            description: 错误代码描述
+            maxLength: 128
+            nullable: true
+          transaction_id:
+            type: string
+            description: 微信订单号
+            example: '4208450740201411110007820472'
+            maxLength: 32
+          out_order_no:
+            type: string
+            description: 商户分账单号
+            example: P20150806125346
+            maxLength: 64
+          order_id:
+            type: string
+            description: 微信分账单号
+            example: '3008450740201411110007820472'
+            maxLength: 64
+          brand_mch_id:
+            type: string
+            description: 品牌主商户号
+            example: '1900000108'
+            maxLength: 32

@@ -169,10 +169,6 @@ post:
           need_user_confirm:
             type: boolean
             description: 是否需要用户确认
-          mchid:
-            type: string
-            description: 商户号
-            example: '1230000109'
           shopping_info:
             type: object
             description: 先用后付购物详情
@@ -193,9 +189,11 @@ post:
                   appid:
                     type: string
                     description: 小程序跳转AppID
+                    example: wxd678efh567hg6787
                   path:
                     type: string
                     description: 小程序跳转path
+                    example: /page/order/orderid=PO213412451223
               goods:
                 type: array
                 description: 商品列表
@@ -236,6 +234,7 @@ post:
           - sub_mchid
           - service_introduction
           - state
+          - channel_id
         properties:
           out_order_no:
             type: string
@@ -405,6 +404,8 @@ post:
                     type: string
                     description: 跳转链接类型
                     example: JUMP_LINK_MINI_PROGRAM
+                    enum:
+                      - JUMP_LINK_MINI_PROGRAM #跳转类型为小程序，跳转AppID和path必填
                   appid:
                     type: string
                     description: 小程序跳转AppID
@@ -445,3 +446,7 @@ post:
                       description: 商品品类ID
                       items:
                         type: string
+          channel_id:
+            type: string
+            description: 渠道商商户号
+            example: '1230000109'

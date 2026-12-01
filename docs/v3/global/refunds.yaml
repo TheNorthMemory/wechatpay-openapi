@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.03.03
+  x-last-updated-at: 2026.11.27
   x-role:
     - 直连模式
     - 机构模式
@@ -80,6 +80,24 @@ post:
                 type: string
                 description: 退款币种
                 example: CNY
+              from:
+                type: array
+                description: 退款出资来源及金额
+                items:
+                  type: object
+                  required:
+                    - fund_source
+                  properties:
+                    fund_source:
+                      type: string
+                      description: 出资来源
+                      enum:
+                        - FUNDS_REFUNDABLE_BALANCE #可垫付退款余额
+                        - ORDER_REFUNDABLE_BALANCE #订单未分可退余额
+                    amount:
+                      type: integer
+                      description: 出资金额
+                      example: 888
           notify_url:
             type: string
             description: 退款通知地址
@@ -185,7 +203,7 @@ post:
                 description: 货币类型
                 example: CNY
 get:
-  x-last-updated-at: 2025.03.03
+  x-last-updated-at: 2026.11.27
   x-role:
     - 直连模式
     - 机构模式
@@ -203,6 +221,7 @@ get:
       in: query
       type: string
       description: 商户订单号
+      example: '1217752501201407033233368018'
     - name: mchid
       in: query
       required: true
@@ -332,6 +351,7 @@ get:
                   enum:
                     - REFUND_SOURCE_UNSETTLED_FUNDS
                     - REFUND_SOURCE_REchARGE_FUNDS
+                    - REFUND_SOURCE_RECHARGE_FUNDS #可用余额退款
                 success_time:
                   type: string
                   description: 退款成功时间
@@ -374,6 +394,14 @@ get:
                       type: string
                       description: 支付币种
                       example: CNY
+                    settlement_refund:
+                      type: integer
+                      description: 结算币种退款金额
+                      example: 888
+                    settlement_currency:
+                      type: string
+                      description: 结算币种
+                      example: HKD
                     exchange_rate:
                       type: object
                       description: 汇率
@@ -389,6 +417,25 @@ get:
                           type: integer
                           description: 汇率值
                           example: 8000000
+                    from:
+                      type: array
+                      description: 退款出资来源及金额
+                      items:
+                        type: object
+                        required:
+                          - fund_source
+                          - amount
+                        properties:
+                          fund_source:
+                            type: string
+                            description: 出资来源
+                            enum:
+                              - FUNDS_REFUNDABLE_BALANCE #可垫付退款余额
+                              - ORDER_REFUNDABLE_BALANCE #订单未分可退余额
+                          amount:
+                            type: integer
+                            description: 出资金额
+                            example: 888
                 refund_detail:
                   type: object
                   description: 优惠退款详情

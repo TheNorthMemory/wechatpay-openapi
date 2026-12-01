@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2023.12.21
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
   tags:
@@ -87,6 +87,11 @@ post:
             type: string
             description: 委托代扣协议状态
             example: SIGNED
+            enum:
+              - SIGNED #签约生效中。
+              - TERMINATED #生效的签约协议已被解约。此时协议已经到达终态，该协议无法再次进行签约；可更换协议号再发起签约。
+              - SIGN_FAILED #用户同意签约但因业务规则限制导致签约失败。如：签约中支付场景，没有完成首期支付。此时协议已经到达终态，该协议无法再次进行签约；可更换协议号再发起签约。
+              - TO_BE_RENEWED #可续期的协议到期后，等待商户传入扣费计划进行续期。
           contract_signed_time:
             type: string
             format: rfc3339
@@ -116,6 +121,12 @@ post:
                 type: string
                 description: 协议解约方式
                 example: USER_TERMINATE
+                enum:
+                  - USER_TERMINATE #用户发起的解约
+                  - MCH_API_TERMINATE #商户通过API发起的解约
+                  - WEPAY_WEB_TERMINATE #商户在商户平台发起的解约
+                  - CUSTOMER_SERVICE_TERMINATE #用户联系微信支付客服发起的解约
+                  - SYSTEM_TERMINATE #微信支付系统主动发起的解约
               contract_terminated_time:
                 type: string
                 format: rfc3339
@@ -155,10 +166,17 @@ post:
                     type: string
                     description: 货币类型
                     example: CNY
+                    enum:
+                      - CNY #扣费货币类型-人民币
               schedule_state:
                 type: string
                 description: 扣费预约状态
                 example: NO_SCHEDULED
+                enum:
+                  - NO_SCHEDULED #未进行预约
+                  - SCHEDULED #已预约成功，未发起扣费或已发起扣费但扣费失败。
+                  - PAID #已发起扣费且扣费成功
+                  - EXPIRED #超过预计扣费时间且没有扣费成功。此时商户无法再进行预约或扣费。
               scheduled_amount:
                 type: object
                 description: 已预约的扣费金额信息
@@ -173,6 +191,8 @@ post:
                     type: string
                     description: 货币类型
                     example: CNY
+                    enum:
+                      - CNY #扣费货币类型-人民币
               deduct_amount:
                 type: object
                 description: 实际扣费金额
@@ -187,6 +207,8 @@ post:
                     type: string
                     description: 货币类型
                     example: CNY
+                    enum:
+                      - CNY #扣费货币类型-人民币
               deduct_date:
                 type: string
                 description: 实际扣费的日期

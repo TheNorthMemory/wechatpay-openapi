@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2023.12.18
+  x-last-updated-at: 2025.08.08
   x-role:
     - 服务商
   tags:
@@ -49,6 +49,8 @@ get:
           create_time:
             type: string
             description: 创建时间
+            example: '2020-01-01T00:00:00+08:00'
           finish_time:
             type: string
             description: 完成时间
+            example: '2020-01-01T00:00:00+08:00'

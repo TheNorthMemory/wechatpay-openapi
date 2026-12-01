@@ -1,8 +1,9 @@
 post:
+  x-last-updated-at: 2024.11.14
   tags:
     - APIv2∙资金应用∙分账
   summary: 添加分账接收方
-  description: '服务商代子商户发起添加分账接收方请求，后续可通过发起分账请求将结算后的钱分到该分账接收方。[官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation.php?chapter=27_3&index=4) [官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation_sl.php?chapter=25_3&index=4)'
+  description: 服务商代子商户发起添加分账接收方请求，后续可通过发起分账请求将结算后的钱分到该分账接收方。[官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation.php?chapter=27_3&index=4) [官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation_sl.php?chapter=25_3&index=4)
   consumes:
     - application/xml
   produces:
@@ -12,9 +13,197 @@ post:
       in: body
       required: true
       schema:
-        $ref: '../../definitions/profitsharingaddreceiver.yaml#/profitsharingaddreceiver.request'
+        type: object
+        xml:
+          name: xml
+        required:
+          - mch_id
+          - appid
+          - nonce_str
+          - sign
+          - sign_type
+          - receiver
+        properties:
+          mch_id:
+            type: string
+            description: 商户号
+            example: '1900000100'
+            maxLength: 32
+          sub_mch_id:
+            type: string
+            description: 子商户号
+            example: '1900000109'
+            maxLength: 32
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888
+            maxLength: 32
+          sub_appid:
+            type: string
+            description: 子商户公众账号ID
+            example: wx8888888888888888
+            maxLength: 32
+            nullable: true
+          nonce_str:
+            type: string
+            description: 随机字符串
+            example: 5K8264ILTKCH16CQ2502SI8ZNMTM67VS
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            example: ABC6DD4AA85C0EECA82C35595A69EFGH
+            maxLength: 64
+          sign_type:
+            type: string
+            description: 签名类型
+            example: HMAC-SHA256
+            maxLength: 32
+            enum:
+              - HMAC-SHA256
+          receiver:
+            type: string
+            format: jsonObjectLike
+            description: 分账接收方`JSON`格式字符串
+            xml:
+              x-cdata: true
+            maxLength: 2048
+            example: '{"type": "MERCHANT_ID","account": "190001001","name": "示例商户全称","relation_type": "STORE_OWNER"}'
+            x-json:
+              type: object
+              required:
+                - type
+                - account
+                - description
+              properties:
+                type:
+                  type: string
+                  description: 分账接收方类型
+                  enum:
+                    - MERCHANT_ID
+                    - PERSONAL_OPENID
+                    - PERSONAL_SUB_OPENID
+                account:
+                  type: string
+                  description: 分账接收方账号
+                  example: '190001001'
+                name:
+                  type: string
+                  description: 分账个人接收方姓名
+                  example: 示例商户全称
+                relation_type:
+                  type: string
+                  description: 与分账方的关系类型
+                  enum:
+                    - SERVICE_PROVIDER
+                    - STORE
+                    - STAFF
+                    - STORE_OWNER
+                    - PARTNER
+                    - HEADQUARTER
+                    - BRAND
+                    - DISTRIBUTOR
+                    - USER
+                    - SUPPLIER
+                    - CUSTOM
+                    - PLATFORM
+                    - OTHERS
+                custom_relation:
+                  type: string
+                  description: 自定义的分账关系
+                  example: 代理商
   responses:
     '200':
       description: ''
       schema:
-        $ref: '../../definitions/profitsharingaddreceiver.yaml#/profitsharingaddreceiver.response'
+        type: object
+        xml:
+          name: xml
+        required:
+          - return_code
+          - appid
+          - mch_id
+          - nonce_str
+          - sign
+          - result_code
+          - receiver
+        properties:
+          sub_appid:
+            type: string
+            description: 子商户公众账号ID
+            maxLength: 32
+            nullable: true
+          sub_mch_id:
+            type: string
+            description: 子商户号
+            maxLength: 32
+          return_code:
+            type: string
+            description: 返回状态码
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          return_msg:
+            type: string
+            description: 返回信息
+            maxLength: 128
+            nullable: true
+          appid:
+            type: string
+            description: 公众账号ID
+            maxLength: 32
+          mch_id:
+            type: string
+            description: 商户号
+            maxLength: 32
+          nonce_str:
+            type: string
+            description: 随机字符串
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            maxLength: 32
+          result_code:
+            type: string
+            description: 业务结果
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          err_code:
+            type: string
+            description: 错误代码
+            maxLength: 32
+            nullable: true
+          err_code_des:
+            type: string
+            description: 错误代码描述
+            maxLength: 128
+            nullable: true
+          receiver:
+            type: string
+            format: jsonObjectLike
+            description: 分账接收方
+            example: '{"type":"MERCHANT_ID","account":"190001001"}'
+            maxLength: 128
+            xml:
+              x-cdata: true
+            x-json:
+              type: object
+              required:
+                - type
+                - account
+              properties:
+                type:
+                  type: string
+                  description: 分账接收方类型
+                  enum:
+                    - MERCHANT_ID
+                    - PERSONAL_OPENID
+                    - PERSONAL_SUB_OPENID
+                account:
+                  type: string
+                  description: 分账接收方账号

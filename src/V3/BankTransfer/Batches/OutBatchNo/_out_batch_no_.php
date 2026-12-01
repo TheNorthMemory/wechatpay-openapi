@@ -16,8 +16,8 @@ interface _out_batch_no_
      * @link https://wechatpay.im/openapi/v3/bank-transfer/batches/out-batch-no/%7Bout_batch_no%7D
      */
     public function get(array $options = [
+        'out_batch_no' => 'plfk2020042013',
         'query' => [
-            'out_batch_no' => 'plfk2020042013',
             'need_query_detail' => true,
             'offset' => 0,
             'limit' => 20,
@@ -31,8 +31,8 @@ interface _out_batch_no_
      * @link https://wechatpay.im/openapi/v3/bank-transfer/batches/out-batch-no/%7Bout_batch_no%7D
      */
     public function getAsync(array $options = [
+        'out_batch_no' => 'plfk2020042013',
         'query' => [
-            'out_batch_no' => 'plfk2020042013',
             'need_query_detail' => true,
             'offset' => 0,
             'limit' => 20,

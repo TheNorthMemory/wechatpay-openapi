@@ -44,11 +44,11 @@ post:
           appid:
             type: string
             description: 公众账号AppID
-            example: 'wx233544546545989'
+            example: wx233544546545989
           send_request_no:
             type: string
             description: 发券请求单号
-            example: '34657_20250101_123456'
+            example: 34657_20250101_123456
           attach:
             type: string
             description: 自定义附加信息
@@ -130,9 +130,7 @@ post:
             enum:
               - API #品牌方自主发放，品牌方调用发券接口自行发放
               - BRAND_MANAGE #摇一摇有优惠，通过摇一摇有优惠渠道发放
-              - MERCHANT_CARD #名片优惠，通过名片优惠渠道发放
               - MEMBER #会员优惠，通过会员优惠渠道发放
-              - SMALL_ACTIVITY #小活动，通过小活动渠道发放
               - RECEIVE_COMPONENT #小程序领券组件
               - STICKER_GIFT #贴图有礼，用户参与品牌贴图有礼活动后发放
           confirm_request_no:
@@ -164,7 +162,7 @@ post:
               use_request_no:
                 type: string
                 description: 券核销请求单号
-                example: '34657_20250101_123456'
+                example: 34657_20250101_123456
               use_time:
                 type: string
                 format: rfc3339
@@ -181,7 +179,7 @@ post:
                   out_trade_no:
                     type: string
                     description: 商户订单号
-                    example: 'trade_no_20250724123456'
+                    example: trade_no_20250724123456
                   mchid:
                     type: string
                     description: 商户号
@@ -274,7 +272,6 @@ post:
                 example: SINGLE
                 enum:
                   - SINGLE
-                  - SEQUENTIAL
                   - PROGRESSIVE_BUNDLE #多次优惠，由一组批次组成，每阶梯次序对应一个批次。用户按顺序使用，每次核销后发放下一张券，直到用完为止
               single_usage_info:
                 type: object
@@ -419,9 +416,6 @@ post:
                   interval_days:
                     type: integer
                     description: 多次优惠使用间隔天数
-              show_as_exchange:
-                type: boolean
-                description: 是否展示兑换价
               available_product_no_list:
                 type: array
                 description: 可用商品编码列表
@@ -873,7 +867,7 @@ get:
       required: true
       type: string
       description: 公众账号AppID
-      example: 'wx233544546545989'
+      example: wx233544546545989
     - name: coupon_state
       in: query
       type: string
@@ -981,9 +975,7 @@ get:
                   enum:
                     - API #品牌方自主发放，品牌方调用发券接口自行发放
                     - BRAND_MANAGE #摇一摇有优惠，通过摇一摇有优惠渠道发放
-                    - MERCHANT_CARD #名片优惠，通过名片优惠渠道发放
                     - MEMBER #会员优惠，通过会员优惠渠道发放
-                    - SMALL_ACTIVITY #小活动，通过小活动渠道发放
                     - RECEIVE_COMPONENT #小程序领券组件
                     - STICKER_GIFT #贴图有礼，用户参与品牌贴图有礼活动后发放
                 confirm_request_no:
@@ -1015,7 +1007,7 @@ get:
                     use_request_no:
                       type: string
                       description: 券核销请求单号
-                      example: '34657_20250101_123456'
+                      example: 34657_20250101_123456
                     use_time:
                       type: string
                       format: rfc3339
@@ -1032,7 +1024,7 @@ get:
                         out_trade_no:
                           type: string
                           description: 商户订单号
-                          example: 'trade_no_20250724123456'
+                          example: trade_no_20250724123456
                         mchid:
                           type: string
                           description: 商户号
@@ -1125,7 +1117,6 @@ get:
                       example: SINGLE
                       enum:
                         - SINGLE
-                        - SEQUENTIAL
                         - PROGRESSIVE_BUNDLE #多次优惠，由一组批次组成，每阶梯次序对应一个批次。用户按顺序使用，每次核销后发放下一张券，直到用完为止
                     single_usage_info:
                       type: object
@@ -1270,9 +1261,6 @@ get:
                         interval_days:
                           type: integer
                           description: 多次优惠使用间隔天数
-                    show_as_exchange:
-                      type: boolean
-                      description: 是否展示兑换价
                     available_product_no_list:
                       type: array
                       description: 可用商品编码列表

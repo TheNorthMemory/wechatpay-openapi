@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2025.05.09
+  x-last-updated-at: 2025.05.29
   x-role:
     - 服务商
   tags:
@@ -140,3 +140,7 @@ get:
             type: string
             description: 卡片备注
             example: 2023年1月差旅报销
+          avail_mch_range_id:
+            type: string
+            description: 可用商户范围ID
+            example: range_12345678

@@ -41,7 +41,6 @@ interface Miniprogram
             ],],
             'time_expire' => '2018-06-08T10:34:56+08:00',
             'notify_url' => 'https://yourapp.com/notify',
-            'trade_scenario' => 'RECOMMERCE',
         ],
     ]): ResponseInterface;
 
@@ -77,7 +76,6 @@ interface Miniprogram
             ],],
             'time_expire' => '2018-06-08T10:34:56+08:00',
             'notify_url' => 'https://yourapp.com/notify',
-            'trade_scenario' => 'RECOMMERCE',
         ],
     ]): PromiseInterface;
 }

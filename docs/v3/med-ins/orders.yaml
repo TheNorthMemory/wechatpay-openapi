@@ -102,6 +102,8 @@ post:
                   - MAINLAND_TRAVEL_PERMIT_FOR_MO #澳门居民往来内地通行证
                   - MAINLAND_TRAVEL_PERMIT_FOR_HK #香港居民往来内地通行证
                   - FOREIGN_PERMANENT_RESIDENT #外国人永久居留证
+                  - RESIDENCE_PERMIT_FOR_HK_MO #港澳居民居住证
+                  - RESIDENCE_PERMIT_FOR_TW #台湾居民居住证
           pay_for_relatives:
             type: boolean
             description: 是否代亲属支付
@@ -134,6 +136,8 @@ post:
                   - MAINLAND_TRAVEL_PERMIT_FOR_MO #澳门居民往来内地通行证
                   - MAINLAND_TRAVEL_PERMIT_FOR_HK #香港居民往来内地通行证
                   - FOREIGN_PERMANENT_RESIDENT #外国人永久居留证
+                  - RESIDENCE_PERMIT_FOR_HK_MO #港澳居民居住证
+                  - RESIDENCE_PERMIT_FOR_TW #台湾居民居住证
           out_trade_no:
             type: string
             description: 从业机构订单号

@@ -28,13 +28,13 @@ post:
             type: string
             description: 主体类型
             enum:
-              - 2401 #小微商户
-              - 2500 #个人卖家
-              - 4    #个体工商户
-              - 2    #企业
-              - 3    #事业单位
-              - 2502 #政府机关
-              - 1708 #社会组织
+              - '2401'
+              - '2500'
+              - '4'
+              - '2'
+              - '3'
+              - '2502'
+              - '1708'
           finance_institution:
             type: boolean
             description: 是否金融机构
@@ -43,7 +43,19 @@ post:
             description: 营业执照/登记证书信息
             properties:
               cert_type:
-                $ref: '../../../definitions/Enumerations.yaml#/CertType'
+                type: string
+                description: 登记证书类型
+                enum:
+                  - CERTIFICATE_TYPE_2388
+                  - CERTIFICATE_TYPE_2389
+                  - CERTIFICATE_TYPE_2394
+                  - CERTIFICATE_TYPE_2395
+                  - CERTIFICATE_TYPE_2396
+                  - CERTIFICATE_TYPE_2399
+                  - CERTIFICATE_TYPE_2400
+                  - CERTIFICATE_TYPE_2520
+                  - CERTIFICATE_TYPE_2521
+                  - CERTIFICATE_TYPE_2522
               business_license_copy:
                 type: string
                 format: MediaId
@@ -68,14 +80,14 @@ post:
               business_time:
                 type: string
                 format: jsonArrayLike
-                description: 营业期限`JSON`格式字符串
+                description: '营业期限`JSON`格式字符串'
                 example: '["2014-01-01","长期"]'
                 x-json:
                   type: array
                   x-key: period
                   description: 岂止日期
                   example:
-                    - '2014-01-01'
+                    - 2014-01-01
                     - 长期
                   items:
                     type: string
@@ -84,7 +96,15 @@ post:
             description: 金融机构许可证信息
             properties:
               finance_type:
-                $ref: '../../../definitions/Enumerations.yaml#/FinanceType'
+                type: string
+                description: 金融机构类型
+                enum:
+                  - BANK_AGENT
+                  - PAYMENT_AGENT
+                  - INSURANCE
+                  - TRADE_AND_SETTLE
+                  - SMALL_LOAN
+                  - OTHER
               finance_license_pics:
                 type: array
                 description: 金融机构许可证图片
@@ -93,9 +113,22 @@ post:
                   format: MediaId
                   description: 图片MediaID
           id_holder_type:
-            $ref: '../../../definitions/Enumerations.yaml#/ContactType'
+            type: string
+            description: 超级管理员类型
+            enum:
+              - LEGAL
+              - SUPER
           id_doc_type:
-            $ref: '../../../definitions/Enumerations.yaml#/IdType'
+            type: string
+            enum:
+              - IDENTIFICATION_TYPE_OVERSEA_PASSPORT
+              - IDENTIFICATION_TYPE_FOREIGN_RESIDENT
+              - IDENTIFICATION_TYPE_HONGKONG_MACAO_RESIDENT
+              - IDENTIFICATION_TYPE_TAIWAN_RESIDENT
+              - IDENTIFICATION_TYPE_MAINLAND_IDCARD #中国大陆居民-身份证
+              - IDENTIFICATION_TYPE_HONGKONG #中国香港居民--来往内地通行证
+              - IDENTIFICATION_TYPE_MACAO #中国澳门居民--来往内地通行证
+              - IDENTIFICATION_TYPE_TAIWAN #中国台湾居民--来往大陆通行证
           authorize_letter_copy:
             type: string
             format: MediaId
@@ -184,7 +217,16 @@ post:
               type: object
               properties:
                 ubo_id_doc_type:
-                  $ref: '../../../definitions/Enumerations.yaml#/IdType'
+                  type: string
+                  enum:
+                    - IDENTIFICATION_TYPE_OVERSEA_PASSPORT
+                    - IDENTIFICATION_TYPE_FOREIGN_RESIDENT
+                    - IDENTIFICATION_TYPE_HONGKONG_MACAO_RESIDENT
+                    - IDENTIFICATION_TYPE_TAIWAN_RESIDENT
+                    - IDENTIFICATION_TYPE_MAINLAND_IDCARD #中国大陆居民-身份证
+                    - IDENTIFICATION_TYPE_HONGKONG #中国香港居民--来往内地通行证
+                    - IDENTIFICATION_TYPE_MACAO #中国澳门居民--来往内地通行证
+                    - IDENTIFICATION_TYPE_TAIWAN #中国台湾居民--来往大陆通行证
                 ubo_id_doc_copy:
                   type: string
                   format: MediaId
@@ -225,8 +267,8 @@ post:
                 description: 账户类型
                 example: '75'
                 enum:
-                  - 74 #对私账户
-                  - 75 #对公账户
+                  - '74'
+                  - '75'
               account_bank:
                 type: string
                 description: 开户银行
@@ -261,15 +303,24 @@ post:
                 description: 超级管理员类型
                 example: '65'
                 enum:
-                  - 65 #经营者/法人
-                  - 66 #经办人
+                  - '65'
+                  - '66'
               contact_name:
                 type: string
                 format: base64
                 description: 超级管理员姓名
                 example: pVd1HJ6zyvPedzGaV+X3IdGdbDnuC4Eelw/wDa4SzfeespQO/0kjiwfqdfg==
               contact_id_doc_type:
-                $ref: '../../../definitions/Enumerations.yaml#/IdType'
+                type: string
+                enum:
+                  - IDENTIFICATION_TYPE_OVERSEA_PASSPORT
+                  - IDENTIFICATION_TYPE_FOREIGN_RESIDENT
+                  - IDENTIFICATION_TYPE_HONGKONG_MACAO_RESIDENT
+                  - IDENTIFICATION_TYPE_TAIWAN_RESIDENT
+                  - IDENTIFICATION_TYPE_MAINLAND_IDCARD #中国大陆居民-身份证
+                  - IDENTIFICATION_TYPE_HONGKONG #中国香港居民--来往内地通行证
+                  - IDENTIFICATION_TYPE_MACAO #中国澳门居民--来往内地通行证
+                  - IDENTIFICATION_TYPE_TAIWAN #中国台湾居民--来往大陆通行证
               contact_id_card_number:
                 type: string
                 format: base64
@@ -307,7 +358,7 @@ post:
               store_url:
                 type: string
                 description: 店铺链接
-                example: http://www.qq.com
+                example: 'http://www.qq.com'
               store_qr_code:
                 type: string
                 description: 店铺二维码
@@ -353,7 +404,7 @@ post:
             format: MediaId
             description: 法人影印件信息辅助填写的平台声明
   responses:
-    '200':
+    "200":
       schema:
         type: object
         required:

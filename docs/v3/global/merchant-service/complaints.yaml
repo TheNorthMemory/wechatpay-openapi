@@ -141,7 +141,7 @@ get:
                       settlement_refunded_amount:
                         type: string
                         description: 结算币种累计已退款金额
-                        example: 0
+                        example: '0'
                       settlement_currency:
                         type: string
                         description: 结算币种

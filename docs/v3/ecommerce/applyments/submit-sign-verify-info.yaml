@@ -23,7 +23,7 @@ post:
           out_request_no:
             type: string
             description: 业务申请编号
-            example: '1900013511_10000'
+            example: 1900013511_10000
           applyment_id:
             type: integer
             description: 微信支付申请单号

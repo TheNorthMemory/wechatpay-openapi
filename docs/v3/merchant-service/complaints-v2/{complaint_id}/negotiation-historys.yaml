@@ -209,7 +209,6 @@ get:
                                     required:
                                       - appid
                                       - path
-                                      - text
                                     properties:
                                       appid:
                                         type: string
@@ -219,10 +218,6 @@ get:
                                         type: string
                                         description: 跳转小程序页面PATH
                                         example: example_path
-                                      text:
-                                        type: string
-                                        description: 跳转小程序页面名称
-                                        example: example_text
                                   message_info:
                                     type: object
                                     description: 回复消息内容
@@ -293,7 +288,6 @@ get:
                                           required:
                                             - appid
                                             - path
-                                            - text
                                           properties:
                                             appid:
                                               type: string
@@ -303,10 +297,6 @@ get:
                                               type: string
                                               description: 跳转小程序页面PATH
                                               example: example_path
-                                            text:
-                                              type: string
-                                              description: 跳转小程序页面名称
-                                              example: example_text
                                         message_info:
                                           type: object
                                           description: 回复消息内容
@@ -355,7 +345,6 @@ get:
                                     required:
                                       - appid
                                       - path
-                                      - text
                                     properties:
                                       appid:
                                         type: string
@@ -365,10 +354,6 @@ get:
                                         type: string
                                         description: 跳转小程序页面PATH
                                         example: example_path
-                                      text:
-                                        type: string
-                                        description: 跳转小程序页面名称
-                                        example: example_text
                                   message_info:
                                     type: object
                                     description: 回复消息内容
@@ -435,7 +420,6 @@ get:
                                           required:
                                             - appid
                                             - path
-                                            - text
                                           properties:
                                             appid:
                                               type: string
@@ -445,10 +429,6 @@ get:
                                               type: string
                                               description: 跳转小程序页面PATH
                                               example: example_path
-                                            text:
-                                              type: string
-                                              description: 跳转小程序页面名称
-                                              example: example_text
                                         message_info:
                                           type: object
                                           description: 回复消息内容
@@ -467,18 +447,6 @@ get:
                                           type: string
                                           description: 动作id
                                           example: example_action_id
-                                    invalid_info:
-                                      type: object
-                                      description: 失效配置
-                                      properties:
-                                        expired_time:
-                                          type: string
-                                          format: rfc3339
-                                          description: 过期时间
-                                          example: '2015-05-20T13:29:35+08:00'
-                                        multi_clickable:
-                                          type: boolean
-                                          description: 是否可以多次点击
                               button_layout:
                                 type: string
                                 description: 按钮布局方式
@@ -530,6 +498,7 @@ get:
           limit:
             type: integer
             description: 分页大小
+            example: 50
           offset:
             type: integer
             description: 分页开始位置

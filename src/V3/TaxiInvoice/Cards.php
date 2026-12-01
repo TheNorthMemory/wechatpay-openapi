@@ -18,12 +18,9 @@ interface Cards
     public function post(array $options = [
         'json' => [
             'company_mchid' => '1900000109',
-            'trade_number' => '10001071012021110600437180176110',
             'appid' => 'wxb1170446a4c0a5a2',
             'openid' => 'oUypO5aQ1oOCaSiNZUpT5kxxJHuc',
             'region_id' => 310100,
-            'driver_license' => '6298416',
-            'plate_number' => '浙AD12345',
             'fapiao_card_information' => [
                 'fapiao_media_id' => 'ASNFZ4mrze/+3LqYdlQyEA==',
                 'fapiao_number' => '12897794',
@@ -84,12 +81,9 @@ interface Cards
     public function postAsync(array $options = [
         'json' => [
             'company_mchid' => '1900000109',
-            'trade_number' => '10001071012021110600437180176110',
             'appid' => 'wxb1170446a4c0a5a2',
             'openid' => 'oUypO5aQ1oOCaSiNZUpT5kxxJHuc',
             'region_id' => 310100,
-            'driver_license' => '6298416',
-            'plate_number' => '浙AD12345',
             'fapiao_card_information' => [
                 'fapiao_media_id' => 'ASNFZ4mrze/+3LqYdlQyEA==',
                 'fapiao_number' => '12897794',

@@ -117,7 +117,7 @@ interface Serviceorder
     public function get(array $options = [
         'query' => [
             'out_order_no' => '1234323JKHDFE1243252',
-            'query_id' => '',
+            'query_id' => '15646546545165651651',
             'service_id' => '2002000000000558128851361561536',
             'appid' => 'wxd678efh567hg6787',
         ],
@@ -131,7 +131,7 @@ interface Serviceorder
     public function getAsync(array $options = [
         'query' => [
             'out_order_no' => '1234323JKHDFE1243252',
-            'query_id' => '',
+            'query_id' => '15646546545165651651',
             'service_id' => '2002000000000558128851361561536',
             'appid' => 'wxd678efh567hg6787',
         ],

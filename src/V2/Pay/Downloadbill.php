@@ -21,6 +21,9 @@ interface Downloadbill
             'bill_date' => '20140603',
             'bill_type' => 'ALL',
             'tar_type' => 'GZIP',
+            'sign_type' => 'HMAC-SHA256',
+            'sub_appid' => 'wx8888888888888888',
+            'sub_mch_id' => '1900000109',
         ],
     ]): ResponseInterface;
 
@@ -36,6 +39,9 @@ interface Downloadbill
             'bill_date' => '20140603',
             'bill_type' => 'ALL',
             'tar_type' => 'GZIP',
+            'sign_type' => 'HMAC-SHA256',
+            'sub_appid' => 'wx8888888888888888',
+            'sub_mch_id' => '1900000109',
         ],
     ]): PromiseInterface;
 }

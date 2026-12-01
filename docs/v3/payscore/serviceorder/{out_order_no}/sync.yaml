@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2024.06.18
+  x-last-updated-at: 2024.12.10
   x-role:
     - 普通商户
   tags:
@@ -183,27 +183,19 @@ post:
                 description: 收款明细列表
                 items:
                   type: object
-                  properties:
-                    amount:
-                      type: number
-                      description: 单笔收款金额
-                      example: 10000
-                    paid_type:
-                      type: string
-                      description: 收款成功渠道
-                      example: NEWTON
-                    paid_time:
-                      type: string
-                      description: 收款成功时间
-                      example: '20091225091210'
-                    transaction_id:
-                      type: string
-                      description: 微信支付交易单号
-                      example: '15646546545165651651'
-              bank_type:
+                  properties: {}
+              amount:
+                type: integer
+                description: 单笔收款金额
+              paid_type:
                 type: string
-                description: 收款银行
-                example: example_bank_type
+                description: 收款成功渠道
+              paid_time:
+                type: string
+                description: 收款成功时间
+              transaction_id:
+                type: string
+                description: 微信支付交易单号
           time_range:
             type: object
             description: 服务时间

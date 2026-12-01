@@ -1,10 +1,11 @@
 get:
-  x-last-updated-at: 2023.06.27
-  x-role: [电商平台]
+  x-last-updated-at: 2025.07.17
+  x-role:
+    - 电商平台
   tags:
     - 收付通∙进件
   summary: 通过业务申请编号查询申请状态
-  description: 电商平台通过查询申请状态API查询二级商户入驻申请结果。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/applyments/chapter3_2.shtml) [官方文档](https://pay.weixin.qq.com/docs/partner/apis/ecommerce-merchant-application/applyment/get-state-by-out-request-no.html)
+  description: '电商平台通过查询申请状态API查询二级商户入驻申请结果。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/applyments/chapter3_2.shtml) [官方文档](https://pay.weixin.qq.com/docs/partner/apis/ecommerce-merchant-application/applyment/get-state-by-out-request-no.html)'
   parameters:
     - name: out_request_no
       in: path
@@ -13,7 +14,7 @@ get:
       description: 业务申请编号
       example: APPLYMENT_00000000001
   responses:
-    '200':
+    "200":
       schema:
         type: object
         required:
@@ -25,8 +26,14 @@ get:
           applyment_state:
             type: string
             description: 申请状态
-            example: FINISH
-            $ref: '../../../../definitions/Enumerations.yaml#EcommerceApplymentState'
+            enum:
+              - CHECKING
+              - ACCOUNT_NEED_VERIFY
+              - AUDITING
+              - REJECTED
+              - NEED_SIGN
+              - FINISH
+              - FROZEN
           applyment_state_desc:
             type: string
             description: 申请状态描述

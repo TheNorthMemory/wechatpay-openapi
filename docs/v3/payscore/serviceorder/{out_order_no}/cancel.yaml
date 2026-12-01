@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2024.06.18
+  x-last-updated-at: 2025.02.13
   x-role:
     - 普通商户
   tags:
@@ -11,6 +11,7 @@ post:
       in: path
       type: string
       description: 商户服务订单号
+      example: '2304203423948239423'
       required: true
     - name: _
       in: body

@@ -30,10 +30,10 @@ get:
       required: true
       type: string
       description: 平台产品ID
-      example: 2
+      example: '2'
       enum:
-       - 2
-       - 11
+       - '2'
+       - '11'
   responses:
     '200':
       schema:

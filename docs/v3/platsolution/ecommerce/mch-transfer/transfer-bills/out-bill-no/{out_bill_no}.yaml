@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2025.01.21
+  x-last-updated-at: 2025.03.21
   x-role:
     - 服务商
   tag:
@@ -67,9 +67,9 @@ get:
                     type: object
                     description: 转账接收方商户信息
                     properties:
-                      mch_id:
+                      mchid:
                         type: string
-                        description: 商户号
+                        description: 商户号，接收方类型为MERCHANT时，接收方账号为商户号
                         example: '1900001108'
           out_bill_no:
             type: string

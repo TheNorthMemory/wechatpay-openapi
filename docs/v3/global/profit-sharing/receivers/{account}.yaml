@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2022.08.04
+  x-last-updated-at: 2025.01.07
   x-role:
     - 直连模式
     - 机构模式
@@ -13,11 +13,6 @@ get:
       type: string
       description: 子商户号
       example: '1900000109'
-    - name: transaction_id
-      in: query
-      type: string
-      description: 微信订单号
-      example: '4208450740201411110007820472'
     - name: appid
       in: query
       type: string
@@ -97,13 +92,18 @@ get:
             type: integer
             description: 分账接收方预计分账比例
             example: 2000
-          file_id:
-            type: string
-            description: 微信文件标识ID
-            example: de851a06-5a38-9d31-a102-275a17c477de
           state:
             type: string
             description: 接收方关系状态
+            example: AUDIT_FAILED
+            enum:
+              - INIT
+              - EFFECTIVE
+              - AUDIT_FAILED
           fail_reason:
             type: string
             description: 接收关系添加失败原因
+            example: PARTNERSHIP_NOT_SUPPORTED
+            enum:
+              - PARTNERSHIP_NOT_SUPPORTED
+              - DEFAULT_ERROR

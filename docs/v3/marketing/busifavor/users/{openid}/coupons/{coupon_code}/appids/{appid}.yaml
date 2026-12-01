@@ -3,9 +3,9 @@ get:
   x-role:
     - 直连商户
   tags:
-    -  运营工具∙商家券
+    - 运营工具∙商家券
   summary: 查询用户单张券详情API
-  description: 服务商可通过该接口查询微信用户卡包中某一张商家券的详情信息。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/marketing/busifavor/chapter3_5.shtml)
+  description: '服务商可通过该接口查询微信用户卡包中某一张商家券的详情信息。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/marketing/busifavor/chapter3_5.shtml)'
   parameters:
     - name: coupon_code
       in: path
@@ -23,99 +23,381 @@ get:
       required: true
       description: 用户标识
   responses:
-    200:
+    "200":
       schema:
-        allOf:
-          - $ref: '../../../../../../../../definitions/BusiFavorCouponStock.yaml#/CouponBase'
-          - type: object
+        type: object
+        required:
+          - stock_name
+          - belong_merchant
+          - goods_name
+          - stock_type
+          - coupon_use_rule
+          - display_pattern_info
+          - send_request_no
+          - available_start_time
+          - expire_time
+          - receive_time
+        properties:
+          stock_name:
+            type: string
+            maxLength: 24
+            description: 商家券批次名称
+            example: 商家券
+          belong_merchant:
+            type: string
+            maxLength: 15
+            minLength: 8
+            description: 批次归属商户号
+            example: '100000222'
+          comment:
+            type: string
+            maxLength: 20
+            description: 批次备注
+            example: xxx可用
+          goods_name:
+            type: string
+            maxLength: 15
+            description: 适用商品范围
+            example: xxx商品可用
+          stock_type:
+            type: string
+            maxLength: 32
+            description: 批次类型(NORMAL：固定面额满减券批次 DISCOUNT：折扣券批次 EXCHANGE：换购券批次)
+            enum:
+              - NORMAL
+              - DISCOUNT
+              - EXCHANGE
+          coupon_use_rule:
+            type: object
+            required:
+              - coupon_available_time
+              - use_method
             properties:
-              coupon_code:
+              coupon_available_time:
+                type: object
+                properties:
+                  available_begin_time:
+                    type: string
+                    format: rfc3339
+                    description: 开始时间
+                    example: '2015-05-20T13:29:35+08:00'
+                  available_end_time:
+                    type: string
+                    format: rfc3339
+                    description: 结束时间
+                    example: '2015-05-20T13:29:35+08:00'
+                  available_day_after_receive:
+                    type: integer
+                    minimum: 1
+                    maximum: 365
+                    description: 领取后N天内有效
+                    example: 3
+                  available_week:
+                    type: object
+                    description: 固定周期有效时间段
+                    properties:
+                      week_day:
+                        type: array
+                        description: 可用星期数
+                        items:
+                          type: integer
+                      available_day_time:
+                        type: array
+                        description: 当天可用时间段
+                        items:
+                          type: object
+                          properties:
+                            begin_time:
+                              type: integer
+                              description: 当天可用开始时间
+                              example: 3600
+                            end_time:
+                              type: integer
+                              description: 当天可用结束时间
+                              example: 86399
+                  irregulary_avaliable_time:
+                    type: array
+                    description: 无规律的有效时间段
+                    items:
+                      type: object
+                      properties:
+                        begin_time:
+                          type: string
+                          format: rfc3339
+                          description: 开始时间
+                          example: '2015-05-20T13:29:35+08:00'
+                        end_time:
+                          type: string
+                          format: rfc3339
+                          description: 结束时间
+                          example: '2015-05-20T13:29:35+08:00'
+                  wait_days_after_receive:
+                    type: integer
+                    description: 领取后N天开始生效
+                    example: 7
+                  available_second_after_receive:
+                    type: integer
+                    description: 领取后N秒内有效
+                    example: 3600
+                description: 券可核销时间
+              fixed_normal_coupon:
+                type: object
+                properties:
+                  discount_amount:
+                    type: integer
+                    minimum: 1
+                    maximum: 10000000
+                    description: 优惠金额
+                    example: 5
+                  transaction_minimum:
+                    type: integer
+                    minimum: 1
+                    maximum: 10000000
+                    description: 消费门槛
+                    example: 100
+                description: 固定面额满减券使用规则
+              discount_coupon:
+                type: object
+                properties:
+                  discount_percent:
+                    type: integer
+                    minimum: 1
+                    maximum: 100
+                    description: 折扣比例
+                    example: 88
+                  transaction_minimum:
+                    type: integer
+                    minimum: 1
+                    maximum: 10000000
+                    description: 消费门槛
+                    example: 100
+                description: 折扣券使用规则
+              exchange_coupon:
+                type: object
+                properties:
+                  exchange_price:
+                    type: integer
+                    minimum: 1
+                    maximum: 10000000
+                    description: 单品换购价
+                    example: 100
+                  transaction_minimum:
+                    type: integer
+                    minimum: 1
+                    maximum: 10000000
+                    description: 消费门槛
+                    example: 100
+                description: 换购券使用规则
+              use_method:
                 type: string
-                description: 券code
-                example: '123446565767'
-              coupon_state:
-                allOf:
-                  - $ref: '../../../../../../../../definitions/Enumerations.yaml#/CouponState'
-                  - enum:
-                    - PENDING_REDEEM
-                    - REDEEM_CONFIRMING
-                    - REDEEM_FAILED
-                    - REDEEM_EXPIRED
-                example: SENDED
-              stock_id:
+                description: 核销方式(OFF_LINE：线下滴码 MINI_PROGRAMS：线上小程序 PAYMENT_CODE：微信支付付款码 SELF_CONSUME：用户自助)
+                enum:
+                  - OFF_LINE
+                  - MINI_PROGRAMS
+                  - PAYMENT_CODE
+                  - SELF_CONSUME
+              mini_programs_appid:
                 type: string
-                description: 批次号
-                example: '1002323'
-              transferable:
-                type: boolean
-                description: 是否允许转赠
-              shareable:
-                type: boolean
-                description: 是否允许分享链接
-          - type: object
-            required: [send_request_no, available_start_time, expire_time, receive_time]
+                description: 小程序appid
+                example: wx23232232323
+              mini_programs_path:
+                type: string
+                description: 小程序path
+                example: /path/index/index
+            description: 核销规则
+          custom_entrance:
+            type: object
             properties:
-              send_request_no:
+              mini_programs_info:
+                type: object
+                required:
+                  - mini_programs_appid
+                  - mini_programs_path
+                  - entrance_words
+                properties:
+                  mini_programs_appid:
+                    type: string
+                    description: 商家小程序appid
+                    example: wx234545656765876
+                  mini_programs_path:
+                    type: string
+                    description: 商家小程序path
+                    example: /path/index/index
+                  entrance_words:
+                    type: string
+                    description: 入口文案
+                    example: 欢迎选购
+                  guiding_words:
+                    type: string
+                    description: 引导文案
+                    example: 获取更多优惠
+                description: 小程序入口
+              appid:
                 type: string
-                description: 发券请求单号
-                example: MCHSEND202003101234
-              use_request_no:
+                description: 商户公众号appid
+                example: wx324345hgfhfghfg
+              hall_id:
                 type: string
-                description: 核销请求单号
-                example: MCHUSE202003101234
-              available_start_time:
+                description: '更多优惠入口；[营销馆创建地址](https://pay.weixin.qq.com/index.php/xphp/cfav_market/hall#/pages/list/list)'
+                example: '233455656'
+              store_id:
                 type: string
-                format: rfc3339
-                description: 券可使用开始时间
-                example: '2019-12-30T13:29:35+08:00'
-              expire_time:
+                description: 可用门店id
+                example: '233554655'
+              code_display_mode:
                 type: string
-                format: rfc3339
-                description: 券过期时间
-                example: '2019-12-31T13:29:35+08:00'
-              receive_time:
+                description: code展示模式
+                enum:
+                  - BARCODE
+                  - QRCODE
+                  - NOT_SHOW
+            description: 自定义入口
+          display_pattern_info:
+            type: object
+            properties:
+              description:
                 type: string
-                format: rfc3339
-                description: 券领券时间
-                example: '2019-12-30T13:29:35+08:00'
-              use_time:
+                description: 使用须知
+                example: xxx门店可用
+              merchant_logo_url:
                 type: string
-                format: rfc3339
-                description: 券核销时间
-                example: '2019-12-31T13:29:35+08:00'
-              associate_out_trade_no:
+                format: MediaUrl
+                description: 商户logo
+                example: https://xxx
+              merchant_name:
                 type: string
-                description: 关联的商户订单号
-                example: '2000-01-01T00:00:00+08:00'
-              return_request_no:
+                description: 商户名称
+                example: 微信支付
+              background_color:
                 type: string
-                description: 回退请求单号
-                example: MCHRETURN202003101234
-              return_time:
+                description: 背景颜色
+                enum:
+                  - Color010
+                  - Color020
+                  - Color030
+                  - Color040
+                  - Color050
+                  - Color060
+                  - Color070
+                  - Color080
+                  - Color090
+                  - Color100
+              coupon_image_url:
                 type: string
-                description: 券回退时间
-                example: '2020-07-31T13:29:35+08:00'
-              deactivate_request_no:
-                type: string
-                description: 失效请求单号
-                example: MCHRETURN202003101234
-              deactivate_time:
-                type: string
-                description: 券失效时间
-                example: '2020-07-31T13:29:35+08:00'
-              deactivate_reason:
-                type: string
-                description: 失效原因
-                example: 此券使用时间错误
-              associate_mch_id:
-                type: string
-                description: 关联的下单商户号
-                example: '190000001'
-              associate_transaction_id:
-                type: string
-                description: 关联的微信支付订单号
-                example: '4200000001856498491'
-              associate_sub_mch_id:
-                type: string
-                description: 关联的下单子商户号
-                example: '190000002'
+                format: MediaUrl
+                description: 券详情图片
+                example: 图片cdn地址
+              finder_info:
+                type: object
+                required:
+                  - finder_id
+                  - finder_video_id
+                  - finder_video_cover_image_url
+                properties:
+                  finder_id:
+                    type: string
+                    description: 视频号ID
+                    example: sph6Rngt2T4RlUf
+                  finder_video_id:
+                    type: string
+                    description: 视频号视频ID
+                    example: sph6Rngt2T4RlUf
+                  finder_video_cover_image_url:
+                    type: string
+                    format: MediaUrl
+                    description: 视频号封面图
+                    example: 'https://wxpaylogo.qpic.cn/xxx'
+                description: 视频号相关信息
+            description: 样式信息
+          coupon_code:
+            type: string
+            description: 券code
+            example: '123446565767'
+          coupon_state:
+            type: string
+            example: SENDED
+            description: 券状态
+            enum:
+              - SENDED
+              - USED
+              - EXPIRED
+              - DELETED
+              - DEACTIVATED
+              - PENDING_REDEEM #待用户兑换，用户商品券已领取，但用户尚未点击兑换
+              - REDEEM_CONFIRMING #待商户确认兑换，用户已点击兑换，但商户尚未确认
+              - REDEEM_FAILED #兑换失败，用户商品券已领取，但用户点击兑换后兑换失败，失败原因见 `fail_code`
+              - REDEEM_EXPIRED #兑换超期，用户商品券已领取，但用户未在兑换有效期内点击兑换
+          stock_id:
+            type: string
+            description: 批次号
+            example: '1002323'
+          transferable:
+            type: boolean
+            description: 是否允许转赠
+          shareable:
+            type: boolean
+            description: 是否允许分享链接
+          send_request_no:
+            type: string
+            description: 发券请求单号
+            example: MCHSEND202003101234
+          use_request_no:
+            type: string
+            description: 核销请求单号
+            example: MCHUSE202003101234
+          available_start_time:
+            type: string
+            format: rfc3339
+            description: 券可使用开始时间
+            example: '2019-12-30T13:29:35+08:00'
+          expire_time:
+            type: string
+            format: rfc3339
+            description: 券过期时间
+            example: '2019-12-31T13:29:35+08:00'
+          receive_time:
+            type: string
+            format: rfc3339
+            description: 券领券时间
+            example: '2019-12-30T13:29:35+08:00'
+          use_time:
+            type: string
+            format: rfc3339
+            description: 券核销时间
+            example: '2019-12-31T13:29:35+08:00'
+          associate_out_trade_no:
+            type: string
+            description: 关联的商户订单号
+            example: '2000-01-01T00:00:00+08:00'
+          return_request_no:
+            type: string
+            description: 回退请求单号
+            example: MCHRETURN202003101234
+          return_time:
+            type: string
+            description: 券回退时间
+            example: '2020-07-31T13:29:35+08:00'
+          deactivate_request_no:
+            type: string
+            description: 失效请求单号
+            example: MCHRETURN202003101234
+          deactivate_time:
+            type: string
+            description: 券失效时间
+            example: '2020-07-31T13:29:35+08:00'
+          deactivate_reason:
+            type: string
+            description: 失效原因
+            example: 此券使用时间错误
+          associate_mch_id:
+            type: string
+            description: 关联的下单商户号
+            example: '190000001'
+          associate_transaction_id:
+            type: string
+            description: 关联的微信支付订单号
+            example: '4200000001856498491'
+          associate_sub_mch_id:
+            type: string
+            description: 关联的下单子商户号
+            example: '190000002'

@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2021.07.21
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
   tags:
@@ -124,6 +124,18 @@ get:
                   type: string
                   description: 商家核身单号
                   example: mcdhehfgisdhfjghed39384564i83
+                authenticate_failed_reason:
+                  type: string
+                  description: 核身失败原因
+                  example: 人脸验证未通过
+                authenticate_type:
+                  type: string
+                  description: 核身类型
+                  enum:
+                    - NORMAL #普通核身类型，可用于用户注册认证等
+                    - SIGN_IN #签到打卡类型，需要传项目信息
+                    - INSURANCE #投保类型
+                    - CONTRACT #签约类型
           total_count:
             type: integer
             description: 总记录条数

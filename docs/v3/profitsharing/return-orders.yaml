@@ -30,6 +30,7 @@ post:
           out_order_no:
             type: string
             description: 商户分账单号
+            example: P20150806125346
           out_return_no:
             type: string
             description: 商户回退单号

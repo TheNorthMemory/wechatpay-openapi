@@ -35,7 +35,6 @@ interface DepositAfterSalesCompensationBills
             'transfer_remark' => '直播违规扣罚',
             'transfer_scene_id' => '1001',
             'user_recv_perception' => '退货运费补偿',
-            'sub_appid' => 'wx8888888888888888',
         ],
     ]): ResponseInterface;
 
@@ -63,7 +62,6 @@ interface DepositAfterSalesCompensationBills
             'transfer_remark' => '直播违规扣罚',
             'transfer_scene_id' => '1001',
             'user_recv_perception' => '退货运费补偿',
-            'sub_appid' => 'wx8888888888888888',
         ],
     ]): PromiseInterface;
 }

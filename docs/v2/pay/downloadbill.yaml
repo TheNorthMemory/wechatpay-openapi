@@ -1,8 +1,9 @@
 post:
+  x-last-updated-at: 2025.03.21
   tags:
     - APIv2∙基础支付∙账单
   summary: 下载对账单
-  description: '商户可以通过该接口下载历史交易清单。比如掉单、系统错误等导致商户侧和微信侧数据不一致，通过对账单核对后可校正支付状态。[官方付款码文档](https://pay.weixin.qq.com/wiki/doc/api/micropay.php?chapter=9_6) [官方JSAPI文档](https://pay.weixin.qq.com/wiki/doc/api/jsapi.php?chapter=9_6) [官方NATIVE文档](https://pay.weixin.qq.com/wiki/doc/api/native.php?chapter=9_6) [官方APP文档](https://pay.weixin.qq.com/wiki/doc/api/app/app.php?chapter=9_6&index=8) [官方H5文档](https://pay.weixin.qq.com/wiki/doc/api/H5.php?chapter=9_6&index=6) [官方小程序支付文档](https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_6) [官方人脸支付文档](https://share.weiyun.com/5dxUgCw)'
+  description: 商户可以通过该接口下载历史交易清单。比如掉单、系统错误等导致商户侧和微信侧数据不一致，通过对账单核对后可校正支付状态。[官方付款码文档](https://pay.weixin.qq.com/wiki/doc/api/micropay.php?chapter=9_6) [官方JSAPI文档](https://pay.weixin.qq.com/wiki/doc/api/jsapi.php?chapter=9_6) [官方NATIVE文档](https://pay.weixin.qq.com/wiki/doc/api/native.php?chapter=9_6) [官方APP文档](https://pay.weixin.qq.com/wiki/doc/api/app/app.php?chapter=9_6&index=8) [官方H5文档](https://pay.weixin.qq.com/wiki/doc/api/H5.php?chapter=9_6&index=6) [官方小程序支付文档](https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_6) [官方人脸支付文档](https://share.weiyun.com/5dxUgCw)
   consumes:
     - application/xml
   produces:
@@ -12,9 +13,103 @@ post:
       in: body
       required: true
       schema:
-        $ref: '../../definitions/downloadbill.yaml#/downloadbill.request'
+        type: object
+        xml:
+          name: xml
+        required:
+          - appid
+          - mch_id
+          - nonce_str
+          - sign
+          - bill_date
+        properties:
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888
+            maxLength: 32
+          mch_id:
+            type: string
+            description: 商户号
+            example: '1900000109'
+            maxLength: 32
+          nonce_str:
+            type: string
+            description: 随机字符串
+            example: 5K8264ILTKCH16CQ2502SI8ZNMTM67VS
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            example: C380BEC2BFD727A4B6845133519F3AD6
+            maxLength: 32
+          bill_date:
+            type: string
+            description: 对账单日期
+            example: '20140603'
+            maxLength: 8
+          bill_type:
+            type: string
+            description: 账单类型
+            example: ALL
+            maxLength: 8
+            nullable: true
+            enum:
+              - ALL
+              - SUCCESS
+              - REFUND
+              - RECHARGE_REFUND
+          tar_type:
+            type: string
+            description: 压缩账单
+            example: GZIP
+            nullable: true
+            enum:
+              - GZIP
+          sign_type:
+            type: string
+            description: 签名类型
+            example: HMAC-SHA256
+            maxLength: 32
+          sub_appid:
+            type: string
+            description: 子商户公众账号ID
+            example: wx8888888888888888
+            maxLength: 32
+          sub_mch_id:
+            type: string
+            description: 子商户号
+            example: '1900000109'
+            maxLength: 32
   responses:
     '200':
       description: ''
       schema:
-        $ref: '../../definitions/downloadbill.yaml#/downloadbill.response'
+        type: object
+        xml:
+          name: xml
+        required:
+          - return_code
+        properties:
+          return_code:
+            type: string
+            description: 返回状态码
+            example: FAIL
+            maxLength: 16
+            enum:
+              - FAIL
+          return_msg:
+            type: string
+            description: 错误码描述
+            example: 签名失败
+            maxLength: 128
+            nullable: true
+          error_code:
+            type: string
+            description: 错误码
+            example: '20002'
+            maxLength: 16
+            nullable: true
+          err_code:
+            type: string
+            description: 错误代码

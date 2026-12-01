@@ -1,8 +1,9 @@
 post:
+  x-last-updated-at: 2025.02.20
   tags:
     - APIv2∙通用
   summary: 交易保障
-  description: '商户在调用微信支付提供的相关接口时，会得到微信支付返回的相关信息以及获得整个接口的响应时间。为提高整体的服务水平，协助商户一起提高服务质量，微信支付提供了相关接口调用耗时和返回信息的主动上报接口，微信支付可以根据商户侧上报的数据进一步优化网络部署，完善服务监控，和商户更好的协作为用户提供更好的业务体验。[官方付款码文档](https://pay.weixin.qq.com/wiki/doc/api/micropay.php?chapter=9_14&index=8) [官方JSAPI文档](https://pay.weixin.qq.com/wiki/doc/api/jsapi.php?chapter=9_8&index=9) [官方NATIVE文档](https://pay.weixin.qq.com/wiki/doc/api/native.php?chapter=9_8&index=9) [官方APP文档](https://pay.weixin.qq.com/wiki/doc/api/app/app.php?chapter=9_8&index=10) [官方H5文档](https://pay.weixin.qq.com/wiki/doc/api/H5.php?chapter=9_8&index=9) [官方小程序支付文档](https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_8&index=9)'
+  description: 商户在调用微信支付提供的相关接口时，会得到微信支付返回的相关信息以及获得整个接口的响应时间。为提高整体的服务水平，协助商户一起提高服务质量，微信支付提供了相关接口调用耗时和返回信息的主动上报接口，微信支付可以根据商户侧上报的数据进一步优化网络部署，完善服务监控，和商户更好的协作为用户提供更好的业务体验。[官方付款码文档](https://pay.weixin.qq.com/wiki/doc/api/micropay.php?chapter=9_14&index=8) [官方JSAPI文档](https://pay.weixin.qq.com/wiki/doc/api/jsapi.php?chapter=9_8&index=9) [官方NATIVE文档](https://pay.weixin.qq.com/wiki/doc/api/native.php?chapter=9_8&index=9) [官方APP文档](https://pay.weixin.qq.com/wiki/doc/api/app/app.php?chapter=9_8&index=10) [官方H5文档](https://pay.weixin.qq.com/wiki/doc/api/H5.php?chapter=9_8&index=9) [官方小程序支付文档](https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_8&index=9)
   consumes:
     - application/xml
   produces:
@@ -12,9 +13,158 @@ post:
       in: body
       required: true
       schema:
-        $ref: '../../definitions/report.yaml#/report.request'
+        type: object
+        xml:
+          name: xml
+        required:
+          - appid
+          - mch_id
+          - nonce_str
+          - sign
+          - interface_url
+          - user_ip
+          - trades
+        properties:
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888
+            maxLength: 32
+          mch_id:
+            type: string
+            description: 商户号
+            example: '1900000109'
+            maxLength: 32
+          device_info:
+            type: string
+            description: 设备号
+            example: '013467007045764'
+            maxLength: 32
+            nullable: true
+          nonce_str:
+            type: string
+            description: 随机字符串
+            example: 5K8264ILTKCH16CQ2502SI8ZNMTM67VS
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            example: C380BEC2BFD727A4B6845133519F3AD6
+            maxLength: 32
+          interface_url:
+            type: string
+            description: 接口URL
+            example: https://api.mch.weixin.qq.com/pay/batchreport/micropay/total
+            maxLength: 127
+          user_ip:
+            type: string
+            description: 访问接口IP
+            example: 8.8.8.8
+            maxLength: 16
+          trades:
+            type: string
+            format: jsonArrayLike
+            description: 上报数据包`JSON`格式字符串
+            maxLength: 1024
+            example: '[{"out_trade_no":"out_trade_no_test_1","begin_time": "20160602203256","end_time": "20160602203257","state": "OK","err_msg": ""}]'
+            x-json:
+              type: array
+              x-key: transaction
+              items:
+                type: object
+                description: 交易数据
+                required:
+                  - out_trade_no
+                  - begin_time
+                  - end_time
+                  - state
+                properties:
+                  out_trade_no:
+                    type: string
+                    description: 商户订单号
+                    example: out_trade_no_test_1
+                  begin_time:
+                    type: string
+                    description: 交易开始时间（扫码时间）
+                    example: '20160602203256'
+                  end_time:
+                    type: string
+                    description: 交易完成时间
+                    example: '20160602203257'
+                  state:
+                    type: string
+                    description: 交易结果
+                    example: OK
+                    enum:
+                      - OK
+                      - FAIL
+                      - CANCLE
+                  err_msg:
+                    type: string
+                    description: 自定义的错误描述信息
+                    example: ''
+          sign_type:
+            type: string
+            description: 签名类型
+            example: HMAC-SHA256
+            maxLength: 32
+            enum:
+              - MD5
+              - HMAC-SHA256
+          execute_time_:
+            type: integer
+            description: 接口耗时
+            example: 1000
+          out_trade_no:
+            type: string
+            description: 商户订单号
+            example: '1217752501201407033233368018'
+            maxLength: 32
+          time:
+            type: string
+            description: 商户上报时间
+            example: '20091227091010'
+            maxLength: 14
+          sub_appid:
+            type: string
+            description: 子商户公众账号ID
+            example: wx8888888888888888
+            maxLength: 32
+          sub_mch_id:
+            type: string
+            description: 子商户号
+            example: '1900000109'
+            maxLength: 32
   responses:
     '200':
       description: ''
       schema:
-        $ref: '../../definitions/report.yaml#/report.response'
+        type: object
+        xml:
+          name: xml
+        required:
+          - return_code
+          - return_msg
+          - result_code
+        properties:
+          return_code:
+            type: string
+            description: 返回状态码
+            example: SUCCESS
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          return_msg:
+            type: string
+            description: 返回信息
+            example: OK
+            maxLength: 128
+          result_code:
+            type: string
+            description: 业务结果
+            example: SUCCESS
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL

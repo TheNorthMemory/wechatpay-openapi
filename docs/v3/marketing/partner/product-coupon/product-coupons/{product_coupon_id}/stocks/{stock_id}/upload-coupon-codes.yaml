@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.08.04
+  x-last-updated-at: 2025.11.07
   x-role:
     - 服务商
   tags:
@@ -36,7 +36,7 @@ post:
           out_request_no:
             type: string
             description: 请求单号
-            example: '34657_20250101_123456'
+            example: 34657_20250101_123456
           code_list:
             type: array
             description: 券Code列表

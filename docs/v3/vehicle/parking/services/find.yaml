@@ -1,11 +1,11 @@
 get:
-  x-last-updated-at: 2021.08.06
+  x-last-updated-at: 2025.02.21
   x-role:
     - 服务商
   tags:
     - 支付分∙停车服务
   summary: 查询车牌服务开通信息API
-  description: 该接口仅支持停车场景，商户首先请求查询车牌服务开通信息接口，确认该车牌，是否被该用户开通车主服务。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3_partner/apis/chapter8_8_1.shtml)
+  description: '该接口仅支持停车场景，商户首先请求查询车牌服务开通信息接口，确认该车牌，是否被该用户开通车主服务。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3_partner/apis/chapter8_8_1.shtml)'
   parameters:
     - name: appid
       in: query
@@ -25,14 +25,19 @@ get:
       description: 车牌号
       required: true
       example: 粤B888888
-    - name: plate_color
-      in: query
-      type: string
-      description: 车牌颜色
+    - type: string
       required: true
+      name: plate_color
+      in: query
+      description: 车牌颜色
       example: BLUE
-      allOf:
-        - $ref: '../../../../definitions/Enumerations.yaml#/VehiclePlateColor'
+      enum:
+        - BLUE
+        - GREEN
+        - YELLOW
+        - BLACK
+        - WHITE
+        - LIMEGREEN
     - name: openid
       in: query
       type: string
@@ -40,7 +45,7 @@ get:
       required: true
       example: oUpF8uMuAJOM2pxb1Q
   responses:
-    '200':
+    "200":
       schema:
         type: object
         required:
@@ -54,7 +59,16 @@ get:
             description: 车牌号
             example: 粤B888888
           plate_color:
-            $ref: '../../../../definitions/Enumerations.yaml#/VehiclePlateColor'
+            type: string
+            description: 车牌颜色
+            example: BLUE
+            enum:
+              - BLUE
+              - GREEN
+              - YELLOW
+              - BLACK
+              - WHITE
+              - LIMEGREEN
           service_open_time:
             type: string
             description: 车牌服务开通时间

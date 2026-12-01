@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2023.03.14
+  x-last-updated-at: 2026.10.14
   x-role: [直连商户, 服务商, 渠道商]
   tags:
     - 运营工具∙代金券
@@ -32,7 +32,7 @@ get:
             type: string
             description: 公众账号ID
 post:
-  x-last-updated-at: 2019.09.27
+  x-last-updated-at: 2026.10.14
   x-role: [直连商户, 服务商, 渠道商]
   tags:
     - 运营工具∙代金券

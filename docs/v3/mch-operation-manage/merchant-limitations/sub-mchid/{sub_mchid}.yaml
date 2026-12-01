@@ -80,6 +80,10 @@ get:
                     - SUBMIT_ONLINE_BUSINESS_SCENARIO_INFORMATION #提交线上经营场景信息
                     - CONTACT_SERVICE_PROVIDER #联系服务商处理
                     - UPDATE_DEVICE_BUSINESS_ADDRESS #补充设备经营地址信息
+                    - CLOSE_PAYMENT_DIRECT_RECHARGE #联系服务商关闭货款直充
+                    - CONTACT_BANK_HOTLINE #联系银行客服电话
+                    - SUBMIT_DOCUMENTS_TO_BANK #前往银行小程序处理
+                    - REVOKE_CANCEL_APPLICATION #撤销注销申请单
                 recover_way_param:
                   type: string
                   description: 商户被该原因管控的解脱路径参数

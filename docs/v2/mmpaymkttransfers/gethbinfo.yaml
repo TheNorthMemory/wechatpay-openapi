@@ -1,4 +1,5 @@
 post:
+  x-last-updated-at: 2025.08.22
   x-api-cert-required: true
   tags:
     - APIv2∙资金应用∙红包

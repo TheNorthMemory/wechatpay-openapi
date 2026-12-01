@@ -17,7 +17,7 @@ interface Terminate
     public function post(array $options = [
         'json' => [
             'openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
-            'sub_openid' => '',
+            'sub_openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
             'service_id' => '500001',
             'appid' => 'wxd678efh567hg6787',
             'sub_appid' => 'wxd678efh567hg6787',
@@ -34,7 +34,7 @@ interface Terminate
     public function postAsync(array $options = [
         'json' => [
             'openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
-            'sub_openid' => '',
+            'sub_openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
             'service_id' => '500001',
             'appid' => 'wxd678efh567hg6787',
             'sub_appid' => 'wxd678efh567hg6787',

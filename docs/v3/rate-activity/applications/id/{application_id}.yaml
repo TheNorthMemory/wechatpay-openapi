@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2020.07.29
+  x-last-updated-at: 2024.11.18
   x-role:
     - 从业机构
   tags:
@@ -25,6 +25,10 @@ get:
             type: string
             description: 申请单状态
             example: APPLICATION_STATE_PASSED
+            enum:
+              - APPLICATION_STATE_AUDITING #审核中，如果查到申请单是审核中的状态，请耐心等待7个工作日，微信支付将会完成审核
+              - APPLICATION_STATE_PASSED #审核通过，如果查到申请单是审核通过状态，表示活动报名成功
+              - APPLICATION_STATE_REJECTED #审核驳回，如果查到申请单是审核驳回状态，请按照驳回原因修改申请资料，重新提交申请
           sub_mchid:
             type: string
             description: 从业机构特约商户号
@@ -42,7 +46,7 @@ get:
             description: 活动审核通过时间
             example: '2015-05-20T13:29:35+08:00'
 patch:
-  x-last-updated-at: 2020.07.29
+  x-last-updated-at: 2024.11.18
   x-role:
     - 从业机构
   tags:

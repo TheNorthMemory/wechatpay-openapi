@@ -1,10 +1,11 @@
 post:
-  x-last-updated-at: 2022.05.13
-  x-role: [普通服务商]
+  x-last-updated-at: 2025.03.26
+  x-role:
+    - 普通服务商
   tags:
-    -  服务商∙进件
+    - 服务商∙进件
   summary: 提交申请单API
-  description: 普通服务商（银行、支付机构、电商平台不可用）使用该接口提交商家资料，帮助商家入驻成为微信支付的特约商户。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3_partner/apis/chapter11_1_1.shtml)
+  description: '普通服务商（银行、支付机构、电商平台不可用）使用该接口提交商家资料，帮助商家入驻成为微信支付的特约商户。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3_partner/apis/chapter11_1_1.shtml)'
   parameters:
     - $ref: '../../../definitions/Parameters.yaml#/HTTP_WECHATPAY_SERIAL'
     - in: body
@@ -23,20 +24,43 @@ post:
           business_code:
             type: string
             description: 业务申请编号
+            example: 1900013511_10000
           contact_info:
             type: object
             description: 超级管理员信息
-            required: [contact_type, contact_name, mobile_phone, contact_email]
-            x-is-sensitive: [contact_name, contact_id_number, openid, mobile_phone, contact_email]
+            required:
+              - contact_type
+              - contact_name
+              - mobile_phone
+              - contact_email
+            x-is-sensitive:
+              - contact_name
+              - contact_id_number
+              - openid
+              - mobile_phone
+              - contact_email
             properties:
               contact_type:
-                $ref: '../../../definitions/Enumerations.yaml#ContactType'
+                type: string
+                description: 超级管理员类型
+                enum:
+                  - LEGAL
+                  - SUPER
               contact_name:
                 type: string
                 format: base64
                 description: 超级管理员姓名
               contact_id_doc_type:
-                $ref: '../../../definitions/Enumerations.yaml#IdType'
+                type: string
+                enum:
+                  - IDENTIFICATION_TYPE_IDCARD
+                  - IDENTIFICATION_TYPE_OVERSEA_PASSPORT
+                  - IDENTIFICATION_TYPE_HONGKONG_PASSPORT
+                  - IDENTIFICATION_TYPE_MACAO_PASSPORT
+                  - IDENTIFICATION_TYPE_TAIWAN_PASSPORT
+                  - IDENTIFICATION_TYPE_FOREIGN_RESIDENT
+                  - IDENTIFICATION_TYPE_HONGKONG_MACAO_RESIDENT
+                  - IDENTIFICATION_TYPE_TAIWAN_RESIDENT
               contact_id_number:
                 type: string
                 format: base64
@@ -45,23 +69,29 @@ post:
                 type: string
                 format: MediaId
                 description: 超级管理员证件正面照片
+                example: jTpGmxUXqRTvDujqhThn4ReFxikqJ5YW6zFQ
               contact_id_doc_copy_back:
                 type: string
                 format: MediaId
                 description: 超级管理员证件反面照片
+                example: jTpGmxUX3FBWVQ5NJTZvvDujqhThn4ReFxikqJ5YW6zFQ
               contact_period_begin:
                 type: string
                 description: 超级管理员证件有效期开始时间
+                example: '2019-06-06'
               contact_period_end:
                 type: string
                 description: 超级管理员证件有效期结束时间
+                example: '2026-06-06'
               business_authorization_letter:
                 type: string
                 format: MediaId
                 description: 业务办理授权函
+                example: 47ZC6GC-vnrbEny_Ie_An5-tCpqxucuxi-vByf3Gjm7KEIUv0OF4wFNIO4kqg05InE4d2I6_H7I4
               openid:
                 type: string
                 description: 超级管理员微信openid
+                example: pVd1HJ6zyvPedzGaV+X3qtmrq9bb9tP
               mobile_phone:
                 type: string
                 format: base64
@@ -73,10 +103,22 @@ post:
           subject_info:
             type: object
             description: 主体资料
-            required: [subject_type, business_license_info, certificate_info, identity_info]
+            required:
+              - subject_type
+              - business_license_info
+              - certificate_info
+              - identity_info
             properties:
               subject_type:
-                $ref: '../../../definitions/Enumerations.yaml#SubjectType'
+                type: string
+                description: 主体类型
+                enum:
+                  - SUBJECT_TYPE_INDIVIDUAL
+                  - SUBJECT_TYPE_ENTERPRISE
+                  - SUBJECT_TYPE_INSTITUTIONS
+                  - SUBJECT_TYPE_OTHERS
+                  - SUBJECT_TYPE_MICRO
+                  - SUBJECT_TYPE_GOVERNMENT
               finance_institution:
                 type: boolean
                 description: 是否是金融机构
@@ -174,90 +216,122 @@ post:
               business_license_info:
                 type: object
                 description: 营业执照
-                required: [license_copy, license_number, merchant_name, legal_person]
+                required:
+                  - license_copy
+                  - license_number
+                  - merchant_name
+                  - legal_person
                 properties:
                   license_copy:
                     type: string
                     format: MediaId
                     description: 营业执照照片
+                    example: 47ZC6GC-vnrbEny__Ie_An5-tCpqxucuxi-vByf3Gjm7KE53JXvGy9tqZm2XAUf-4KGprrKhpVBDIUv0OF4wFNIO4kqg05InE4d2I6_H7I4
                   license_number:
                     type: string
                     description: 注册号/统一社会信用代码
+                    example: '123456789012345678'
                   merchant_name:
                     type: string
                     description: 商户名称
+                    example: 腾讯科技有限公司
                   legal_person:
                     type: string
                     description: 个体户经营者/法人姓名
+                    example: 张三
                   license_address:
                     type: string
                     description: 注册地址
+                    example: 广东省深圳市南山区xx路xx号
                   period_begin:
                     type: string
                     format: date
                     description: 有效期限开始日期
+                    example: '2019-08-01'
                   period_end:
                     type: string
                     description: 有效期限结束日期
+                    example: '2029-08-01'
               certificate_info:
                 type: object
                 description: 登记证书
-                required: [cert_copy, cert_type, cert_number, merchant_name, company_address, legal_person, period_begin, period_end]
+                required:
+                  - cert_copy
+                  - cert_type
+                  - cert_number
+                  - merchant_name
+                  - company_address
+                  - legal_person
+                  - period_begin
+                  - period_end
                 properties:
                   cert_copy:
                     type: string
                     format: MediaId
                     description: 登记证书照片
+                    example: 0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo
                   cert_type:
-                    $ref: '../../../definitions/Enumerations.yaml#CertType'
+                    type: string
+                    description: 登记证书类型
+                    enum:
+                      - CERTIFICATE_TYPE_2388
+                      - CERTIFICATE_TYPE_2389
+                      - CERTIFICATE_TYPE_2390
+                      - CERTIFICATE_TYPE_2391
+                      - CERTIFICATE_TYPE_2392
+                      - CERTIFICATE_TYPE_2393
+                      - CERTIFICATE_TYPE_2394
+                      - CERTIFICATE_TYPE_2395
+                      - CERTIFICATE_TYPE_2396
+                      - CERTIFICATE_TYPE_2399
+                      - CERTIFICATE_TYPE_2400
+                      - CERTIFICATE_TYPE_2520
+                      - CERTIFICATE_TYPE_2521
+                      - CERTIFICATE_TYPE_2522
                   cert_number:
                     type: string
                     description: 证书号
+                    example: '111111111111'
                   merchant_name:
                     type: string
                     description: 商户名称
+                    example: xx公益团体
                   company_address:
                     type: string
                     description: 注册地址
+                    example: 广东省深圳市南山区xx路xx号
                   legal_person:
                     type: string
                     description: 法人姓名
+                    example: 李四
                   period_begin:
                     type: string
                     format: date
                     description: 有效期限开始日期
+                    example: '2019-08-01'
                   period_end:
                     type: string
                     description: 有效期限结束日期
-              organization_info:
-                type: object
-                description: 组织机构代码证信息
-                required: [organization_copy, organization_code, org_period_begin, org_period_end]
-                properties:
-                  organization_copy:
-                    type: string
-                    format: MediaId
-                    description: 组织机构代码证照片
-                  organization_code:
-                    type: string
-                    description: 组织机构代码
-                  org_period_begin:
-                    type: string
-                    format: date
-                    description: 组织机构代码证有效期开始日期
-                  org_period_end:
-                    type: string
-                    description: 组织机构代码证有效期结束日期
+                    example: '2019-08-01'
               certificate_letter_copy:
                 type: string
                 format: MediaId
                 description: 单位证明函照片
+                example: 47ZC6GC-vnrbEny__Ie_An5-tCpqxucuxi-vByf3Gjm7KE53JXvGy9tqZm2XAUf-4KGprrKhpVBDIUv0OF4wFNIO4kqg05InE4d2I6_H7I4
               finance_institution_info:
                 type: object
                 description: 金融机构许可证信息
                 properties:
                   finance_type:
-                    $ref: '../../../definitions/Enumerations.yaml#FinanceType'
+                    type: string
+                    description: 金融机构类型
+                    enum:
+                      - BANK_AGENT
+                      - PAYMENT_AGENT
+                      - INSURANCE
+                      - TRADE_AND_SETTLE
+                      - SMALL_LOAN
+                      - OTHER
                   finance_license_pics:
                     type: array
                     description: 金融机构许可证图片
@@ -268,30 +342,56 @@ post:
               identity_info:
                 type: object
                 description: 经营者/法人身份证件
-                required: [id_doc_type]
+                required:
+                  - id_doc_type
                 properties:
                   id_holder_type:
-                    $ref: '../../../definitions/Enumerations.yaml#ContactType'
+                    type: string
+                    description: 超级管理员类型
+                    enum:
+                      - LEGAL
+                      - SUPER
                   id_doc_type:
-                    $ref: '../../../definitions/Enumerations.yaml#IdType'
+                    type: string
+                    enum:
+                      - IDENTIFICATION_TYPE_IDCARD
+                      - IDENTIFICATION_TYPE_OVERSEA_PASSPORT
+                      - IDENTIFICATION_TYPE_HONGKONG_PASSPORT
+                      - IDENTIFICATION_TYPE_MACAO_PASSPORT
+                      - IDENTIFICATION_TYPE_TAIWAN_PASSPORT
+                      - IDENTIFICATION_TYPE_FOREIGN_RESIDENT
+                      - IDENTIFICATION_TYPE_HONGKONG_MACAO_RESIDENT
+                      - IDENTIFICATION_TYPE_TAIWAN_RESIDENT
                   authorize_letter_copy:
                     type: string
                     format: MediaId
                     description: 法定代表人说明函
+                    example: 47ZC6GC-vnrbEny_Ie_An5-tCpqxucuxi-vByf3Gjm7KEIUv0OF4wFNIO4kqg05InE4d2I6_H7I4
                   id_card_info:
                     type: object
                     description: 经营者/法人身份证信息
-                    required: [id_card_copy, id_card_national, id_card_name, id_card_number, card_period_begin, card_period_end]
-                    x-is-sensitive: [id_card_name, id_card_number, id_card_address]
+                    required:
+                      - id_card_copy
+                      - id_card_national
+                      - id_card_name
+                      - id_card_number
+                      - card_period_begin
+                      - card_period_end
+                    x-is-sensitive:
+                      - id_card_name
+                      - id_card_number
+                      - id_card_address
                     properties:
                       id_card_copy:
                         type: string
                         format: MediaId
                         description: 身份证人像面照片
+                        example: jTpGmxUX3FBWVQ5NJTZvlKX_gdU4cRz7z5NxpnFuAxhBTEO_PvWkfSCJ3zVIn001D8daLC-ehEuo0BJqRTvDujqhThn4ReFxikqJ5YW6zFQ
                       id_card_national:
                         type: string
                         format: MediaId
                         description: 身份证国徽面照片
+                        example: 47ZC6GC-vnrbEny__Ie_An5-tCpqxucuxi-vByf3Gjm7KE53JXvGy9tqZm2XAUf-4KGprrKhpVBDIUv0OF4wFNIO4kqg05InE4d2I6_H7I4
                       id_card_name:
                         type: string
                         format: base64
@@ -308,22 +408,32 @@ post:
                         type: string
                         format: date
                         description: 身份证有效期开始时间
+                        example: '2026-06-06'
                       card_period_end:
                         type: string
                         description: 身份证有效期结束时间
+                        example: '2026-06-06'
                   id_doc_info:
                     type: object
                     description: 经营者/法人其他类型证件信息
-                    required: [id_doc_copy, id_doc_national, id_doc_name, id_doc_number, doc_period_begin, doc_period_end]
+                    required:
+                      - id_doc_copy
+                      - id_doc_national
+                      - id_doc_name
+                      - id_doc_number
+                      - doc_period_begin
+                      - doc_period_end
                     properties:
                       id_doc_copy:
                         type: string
                         format: MediaId
                         description: 证件正面照片
+                        example: jTpGmxUX3FBWVQ5NJTZvlKX_gdU4cRz7z5NxpnFuAxhBTEO_PvWkfSCJ3zVIn001D8daLC-ehEuo0BJqRTvDujqhThn4ReFxikqJ5YW6zFQ
                       id_doc_copy_back:
                         type: string
                         format: MediaId
                         description: 证件反面照片
+                        example: jTpGmxUX3FBWVQ5NJTZvvDujqhThn4ReFxikqJ5YW6zFQ
                       id_doc_name:
                         type: string
                         format: base64
@@ -340,9 +450,11 @@ post:
                         type: string
                         format: date
                         description: 证件有效期开始时间
+                        example: '2019-06-06'
                       doc_period_end:
                         type: string
                         description: 证件有效期结束时间
+                        example: '2026-06-06'
                   owner:
                     type: boolean
                     description: 经营者/法人是否为受益人
@@ -351,19 +463,42 @@ post:
                 description: 最终受益人信息列表
                 items:
                   type: object
-                  required: [ubo_id_doc_type, ubo_id_doc_copy, ubo_id_doc_copy_back, id_doc_copy, ubo_id_doc_name, ubo_id_doc_number, ubo_id_doc_address, ubo_period_begin, ubo_period_end]
-                  x-is-sensitive: [ubo_id_doc_name, ubo_id_doc_number, ubo_id_doc_address]
+                  required:
+                    - ubo_id_doc_type
+                    - ubo_id_doc_copy
+                    - ubo_id_doc_copy_back
+                    - id_doc_copy
+                    - ubo_id_doc_name
+                    - ubo_id_doc_number
+                    - ubo_id_doc_address
+                    - ubo_period_begin
+                    - ubo_period_end
+                  x-is-sensitive:
+                    - ubo_id_doc_name
+                    - ubo_id_doc_number
+                    - ubo_id_doc_address
                   properties:
                     ubo_id_doc_type:
-                      $ref: '../../../definitions/Enumerations.yaml#IdType'
+                      type: string
+                      enum:
+                        - IDENTIFICATION_TYPE_IDCARD
+                        - IDENTIFICATION_TYPE_OVERSEA_PASSPORT
+                        - IDENTIFICATION_TYPE_HONGKONG_PASSPORT
+                        - IDENTIFICATION_TYPE_MACAO_PASSPORT
+                        - IDENTIFICATION_TYPE_TAIWAN_PASSPORT
+                        - IDENTIFICATION_TYPE_FOREIGN_RESIDENT
+                        - IDENTIFICATION_TYPE_HONGKONG_MACAO_RESIDENT
+                        - IDENTIFICATION_TYPE_TAIWAN_RESIDENT
                     ubo_id_doc_copy:
                       type: string
                       format: MediaId
                       description: 身份证人像面照片
+                      example: jTpGmxUXqRTvDujqhThn4ReFxikqJ5YW6zFQ
                     ubo_id_doc_copy_back:
                       type: string
                       format: MediaId
                       description: 身份证国徽面照片
+                      example: jTpGmxUX3FBWVQ5NJTZvvDujqhThn4ReFxikqJ5YW6zFQ
                     ubo_id_doc_name:
                       type: string
                       format: base64
@@ -380,43 +515,67 @@ post:
                       type: string
                       format: date
                       description: 证件有效期开始时间
+                      example: '2019-06-06'
                     ubo_period_end:
                       type: string
                       description: 证件有效期结束时间
+                      example: '2026-06-06'
           business_info:
             type: object
             description: 经营资料
-            required: [merchant_shortname, service_phone, sales_info]
+            required:
+              - merchant_shortname
+              - service_phone
+              - sales_info
             properties:
               merchant_shortname:
                 type: string
                 description: 商户简称
+                example: 张三餐饮店
               service_phone:
                 type: string
                 description: 客服电话
+                example: 0758XXXXX
               sales_info:
                 type: object
                 description: 经营场景
-                required: [sales_scenes_type]
+                required:
+                  - sales_scenes_type
                 properties:
                   sales_scenes_type:
                     type: array
                     items:
-                      $ref: '../../../definitions/Enumerations.yaml#SalesScenesType'
+                      type: string
+                      description: 经营场景类型
+                      enum:
+                        - SALES_SCENES_STORE
+                        - SALES_SCENES_MP
+                        - SALES_SCENES_MINI_PROGRAM
+                        - SALES_SCENES_WEB
+                        - SALES_SCENES_APP
+                        - SALES_SCENES_WEWORK
                   biz_store_info:
                     type: object
                     description: 线下场所场景
-                    required: [biz_store_name, biz_address_code, biz_store_address, store_entrance_pic, indoor_pic]
+                    required:
+                      - biz_store_name
+                      - biz_address_code
+                      - biz_store_address
+                      - store_entrance_pic
+                      - indoor_pic
                     properties:
                       biz_store_name:
                         type: string
                         description: 线下场所名称
+                        example: 大郎烧饼
                       biz_address_code:
                         type: string
                         description: 线下场所省市编码
+                        example: '440305'
                       biz_store_address:
                         type: string
                         description: 线下场所地址
+                        example: 南山区xx大厦x层xxxx室
                       store_entrance_pic:
                         type: array
                         items:
@@ -432,6 +591,7 @@ post:
                       biz_sub_appid:
                         type: string
                         description: 线下场所对应的商家AppID
+                        example: wx1234567890123456
                   mp_info:
                     type: object
                     description: 公众号场景
@@ -439,9 +599,11 @@ post:
                       mp_appid:
                         type: string
                         description: 服务商公众号AppID
+                        example: wx1234567890123456
                       mp_sub_appid:
                         type: string
                         description: 商家公众号AppID
+                        example: wx1234567890123456
                       mp_pics:
                         type: array
                         items:
@@ -455,9 +617,11 @@ post:
                       mini_program_appid:
                         type: string
                         description: 服务商小程序APPID
+                        example: wx1234567890123456
                       mini_program_sub_appid:
                         type: string
                         description: 商家小程序APPID
+                        example: wx1234567890123456
                       mini_program_pics:
                         type: array
                         items:
@@ -471,9 +635,11 @@ post:
                       app_appid:
                         type: string
                         description: 服务商应用APPID
+                        example: wx1234567890123456
                       app_sub_appid:
                         type: string
                         description: 商家应用APPID
+                        example: wx1234567890123456
                       app_pics:
                         type: array
                         items:
@@ -487,13 +653,16 @@ post:
                       domain:
                         type: string
                         description: 互联网网站域名
+                        example: http://www.qq.com
                       web_authorisation:
                         type: string
                         format: MediaId
                         description: 网站授权函
+                        example: 47ZC6GC-vnrbEny__Ie_An5-tCpqxucuxi-vByf3Gjm7KE53JXvGy9tqZm2XAUf-4KGprrKhpVBDIUv0OF4wFNIO4kqg05InE4d2I6_H7I4
                       web_appid:
                         type: string
                         description: 互联网网站对应的商家APPID
+                        example: wx1234567890123456
                   wework_info:
                     type: object
                     description: 企业微信场景
@@ -501,6 +670,7 @@ post:
                       sub_corp_id:
                         type: string
                         description: 商家企业微信CorpID
+                        example: wx1234567890123456
                       wework_pics:
                         type: array
                         items:
@@ -514,9 +684,11 @@ post:
               settlement_id:
                 type: string
                 description: 入驻结算规则ID
+                example: '719'
               qualification_type:
                 type: string
                 description: 所属行业
+                example: 餐饮
               qualifications:
                 type: array
                 description: 特殊资质图片
@@ -527,15 +699,19 @@ post:
               activities_id:
                 type: string
                 description: 优惠费率活动ID
+                example: '716'
               activities_rate:
                 type: string
                 description: 优惠费率活动值
+                example: '0.6'
               debit_activities_rate:
                 type: string
                 description: 非信用卡活动费率值
+                example: '0.54'
               credit_activities_rate:
                 type: string
                 description: 信用卡活动费率值
+                example: '0.54'
               activities_additions:
                 type: array
                 description: 优惠费率活动补充材料
@@ -544,17 +720,48 @@ post:
                   format: MediaId
                   description: 图片MediaID
           bank_account_info:
-            allOf:
-              - type: object
-                description: 结算银行账户
-                required: [bank_account_type, account_name]
-                properties:
-                  bank_account_type:
-                    $ref: '../../../definitions/Enumerations.yaml#BankAccountType'
-                  account_name:
-                    type: string
-                    description: 开户名称
-              - $ref: '../../../definitions/Applyment.yaml#BankAccountBase'
+            type: object
+            required:
+              - bank_account_type
+              - account_name
+              - account_bank
+              - bank_address_code
+            properties:
+              bank_account_type:
+                type: string
+                description: 账户类型
+                enum:
+                  - BANK_ACCOUNT_TYPE_CORPORATE
+                  - BANK_ACCOUNT_TYPE_PERSONAL
+              account_name:
+                type: string
+                format: base64
+                description: 开户名称
+              account_bank:
+                type: string
+                description: 开户银行
+                example: 工商银行
+              bank_address_code:
+                type: string
+                description: 开户银行省市编码
+                example: '110000'
+              bank_name:
+                type: string
+                description: 开户银行全称（含支行）
+                example: 施秉县农村信用合作联社城关信用社
+              bank_branch_id:
+                type: string
+                description: 开户银行联行号
+                example: '402713354941'
+              account_number:
+                type: string
+                format: base64
+                description: 银行账号
+                example: ciphertext
+            description: 结算银行账户
+            x-is-sensitive:
+              - account_name
+              - account_number
           addition_info:
             type: object
             description: 补充材料
@@ -562,10 +769,12 @@ post:
               legal_person_commitment:
                 type: string
                 description: 法人开户承诺函
+                example: 47ZC6GC-vnrbEny__Ie_An5-tCpqxucuxi-vByf3Gjm7KE53JXvGy9tqZm2XAUf-4KGprrKhpVBDIUv0OF4wFNIO4kqg05InE4d2I6_H7I4
               legal_person_video:
                 type: string
                 format: MediaId
                 description: 法人开户意愿视频
+                example: 47ZC6GC-vnrbEny__Ie_An5-tCpqxucuxi-vByf3Gjm7KE53JXvGy9tqZm2XAUf-4KGprrKhpVBDIUv0OF4wFNIO4kqg05InE4d2I6_H7I4
               business_addition_pics:
                 type: array
                 description: 补充材料
@@ -576,12 +785,14 @@ post:
               business_addition_msg:
                 type: string
                 description: 补充说明
+                example: 特殊情况，说明原因
   responses:
-    200:
+    "200":
       schema:
         allOf:
           - type: object
-            required: [applyment_id]
+            required:
+              - applyment_id
             properties:
               applyment_id:
                 type: number

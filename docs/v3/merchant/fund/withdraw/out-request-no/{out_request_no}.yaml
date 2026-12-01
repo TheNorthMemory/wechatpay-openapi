@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2020.09.28
+  x-last-updated-at: 2024.12.19
   x-role: [电商平台]
   tags:
     - 收付通∙提现
@@ -28,6 +28,8 @@ get:
           - bank_memo
           - account_type
           - solution
+          - account_number
+          - account_bank
         properties:
           status:
             type: string
@@ -84,3 +86,15 @@ get:
             type: string
             description: 提现失败解决方案
             example: 请修改结算银行卡信息
+          account_number:
+            type: string
+            description: 入账银行账号后四位
+            example: '1178'
+          account_bank:
+            type: string
+            description: 入账银行
+            example: 招商银行
+          bank_name:
+            type: string
+            description: 入账银行全称（含支行）
+            example: 中国工商银行股份有限公司深圳软件园支行

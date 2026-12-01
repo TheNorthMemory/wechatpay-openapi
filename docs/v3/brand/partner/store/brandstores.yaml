@@ -66,7 +66,7 @@ post:
               service_phone:
                 type: string
                 description: 门店服务电话
-                example: '0755-86013388'
+                example: 0755-86013388
               business_hours:
                 type: string
                 description: 门店经营时间
@@ -152,7 +152,7 @@ post:
               service_phone:
                 type: string
                 description: 门店服务电话
-                example: '0755-86013388'
+                example: 0755-86013388
               business_hours:
                 type: string
                 description: 门店经营时间
@@ -322,7 +322,7 @@ get:
                     service_phone:
                       type: string
                       description: 门店服务电话
-                      example: '0755-86013388'
+                      example: 0755-86013388
                     business_hours:
                       type: string
                       description: 门店经营时间

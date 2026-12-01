@@ -13,7 +13,7 @@ get:
       in: path
       type: string
       description: 媒体文件ID
-      example: 'xxxxx'
+      example: xxxxx
     - name: complaint_id
       in: query
       type: string

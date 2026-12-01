@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2023.01.13
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
   tags:
@@ -52,6 +52,10 @@ get:
             type: string
             description: 司机类别
             example: MAIN
+            enum:
+              - MAIN #主班司机，一般是出租车的承包人
+              - DEPUTY #副班司机
+              - FLEXIBLE #机动司机
           driver_photo:
             type: object
             description: 司机照片
@@ -60,6 +64,9 @@ get:
                 type: string
                 description: 照片类型
                 example: PHOTO_URL
+                enum:
+                  - PHOTO_URL #图片URL
+                  - PHOTO_DATA #图片数据流，经过Base64编码
               photo_digest:
                 type: object
                 description: 司机照片摘要
@@ -68,6 +75,8 @@ get:
                     type: string
                     description: 哈希类型
                     example: MD5
+                    enum:
+                      - MD5 #MD5算法
                   hash_value:
                     type: string
                     description: 哈希值
@@ -88,3 +97,6 @@ get:
             type: string
             description: 司机状态
             example: ACTIVE
+            enum:
+              - ACTIVE #表示司机在职
+              - INACTIVE #表示司机已离职

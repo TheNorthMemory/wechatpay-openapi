@@ -90,3 +90,7 @@ post:
                   type: string
                   description: 投诉单状态
                   example: '2020-12-01T16:18:12+08:00'
+                sp_mchid:
+                  type: string
+                  description: 服务商商户号
+                  example: '1900000109'

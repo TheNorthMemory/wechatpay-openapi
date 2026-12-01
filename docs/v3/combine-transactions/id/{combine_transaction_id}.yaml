@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2024.10.22
+  x-last-updated-at: 2026.04.24
   x-role:
     - 电商平台
     - 服务商
@@ -137,9 +137,3 @@ get:
                       type: number
                       description: 结算汇率
                       example: 650000000
-          trade_scenario:
-            type: string
-            description: 交易场景
-            example: RECOMMERCE
-            enum:
-              - RECOMMERCE

@@ -80,3 +80,11 @@ get:
             maxLength: 256
             description: 原因
             example: "进场时延过高"
+          code:
+            type: string
+            description: 响应码
+            example: PARAM_ERROR
+          message:
+            type: string
+            description: 返回信息
+            example: 参数错误

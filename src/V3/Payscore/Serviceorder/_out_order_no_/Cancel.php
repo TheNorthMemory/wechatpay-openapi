@@ -15,7 +15,7 @@ interface Cancel
      * @link https://wechatpay.im/openapi/v3/payscore/serviceorder/%7Bout_order_no%7D/cancel
      */
     public function post(array $options = [
-        'out_order_no' => '',
+        'out_order_no' => '2304203423948239423',
         'json' => [
             'appid' => 'wxd678efh567hg6787',
             'service_id' => '500001',
@@ -29,7 +29,7 @@ interface Cancel
      * @link https://wechatpay.im/openapi/v3/payscore/serviceorder/%7Bout_order_no%7D/cancel
      */
     public function postAsync(array $options = [
-        'out_order_no' => '',
+        'out_order_no' => '2304203423948239423',
         'json' => [
             'appid' => 'wxd678efh567hg6787',
             'service_id' => '500001',

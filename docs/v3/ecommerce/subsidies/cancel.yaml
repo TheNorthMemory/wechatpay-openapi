@@ -1,10 +1,11 @@
 post:
-  x-last-updated-at: 2020.09.15
-  x-role: [电商平台]
+  x-last-updated-at: 2024.10.24
+  x-role:
+    - 电商平台
   tags:
     - 收付通∙补差
   summary: 取消补差API
-  description: 对带有补差标识的订单，如果不需要补差，可在发起发起分账前，可调用这个接口进行取消补差。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/subsidies/chapter3_3.shtml)
+  description: '对带有补差标识的订单，如果不需要补差，可在发起发起分账前，可调用这个接口进行取消补差。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/subsidies/chapter3_3.shtml)'
   parameters:
     - name: _
       in: body
@@ -29,7 +30,7 @@ post:
             description: 取消补差描述
             example: 订单退款
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:
@@ -48,9 +49,10 @@ post:
             example: '4208450740201411110007820472'
           result:
             type: string
-            description: 取消补差结果
-            example: SUCCESS
-            $ref: '../../../definitions/Enumerations.yaml#SubsidyCancelState'
+            description: 补差单状态
+            enum:
+              - SUCCESS
+              - FAIL
           description:
             type: string
             description: 取消补差描述

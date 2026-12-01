@@ -1,8 +1,9 @@
 post:
+  x-last-updated-at: 2024.11.13
   tags:
     - APIv2∙资金应用∙分账
   summary: 查询最大分账比例API
-  description: '服务商可以查询子商户设置的允许服务商分账的最大比例。[官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation_sl.php?chapter=25_11&index=8)'
+  description: 服务商可以查询子商户设置的允许服务商分账的最大比例。[官方文档](https://pay.weixin.qq.com/wiki/doc/api/allocation_sl.php?chapter=25_11&index=8)
   consumes:
     - application/xml
   produces:
@@ -57,44 +58,65 @@ post:
     '200':
       description: ''
       schema:
-        allOf:
-          - $ref: '../../definitions/wxpay.service.yaml#/general.response'
-          - type: object
-            xml:
-              name: xml
-            required:
-              - mch_id
-              - max_ratio
-              - nonce_str
-              - sign
-            properties:
-              mch_id:
-                type: string
-                description: 商户号
-                example: '1900000100'
-                maxLength: 32
-              sub_mch_id:
-                type: string
-                description: 子商户号
-                example: '1900000109'
-                maxLength: 32
-              brand_mch_id:
-                type: string
-                description: 品牌主商户号
-                example: '1900000108'
-                nullable: true
-                maxLength: 32
-              max_ratio:
-                type: integer
-                description: 最大分账比例
-                example: '2000'
-              nonce_str:
-                type: string
-                description: 随机字符串
-                example: 5K8264ILTKCH16CQ2502SI8ZNMTM67VS
-                maxLength: 32
-              sign:
-                type: string
-                description: 签名
-                example: C380BEC2BFD727A4B6845133519F3AD6C380BEC2BFD727A4B6845133519F3AD6
-                maxLength: 64
+        type: object
+        xml:
+          name: xml
+        required:
+          - return_code
+          - mch_id
+          - max_ratio
+          - nonce_str
+          - sign
+        properties:
+          return_code:
+            type: string
+            description: 返回状态码
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          return_msg:
+            type: string
+            description: 返回信息
+            maxLength: 128
+            nullable: true
+          mch_id:
+            type: string
+            description: 商户号
+            example: '1900000100'
+            maxLength: 32
+          sub_mch_id:
+            type: string
+            description: 子商户号
+            example: '1900000109'
+            maxLength: 32
+          brand_mch_id:
+            type: string
+            description: 品牌主商户号
+            example: '1900000108'
+            nullable: true
+            maxLength: 32
+          max_ratio:
+            type: integer
+            description: 最大分账比例
+            example: '2000'
+          nonce_str:
+            type: string
+            description: 随机字符串
+            example: 5K8264ILTKCH16CQ2502SI8ZNMTM67VS
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            example: C380BEC2BFD727A4B6845133519F3AD6C380BEC2BFD727A4B6845133519F3AD6
+            maxLength: 64
+          err_code:
+            type: string
+            description: 错误代码
+            example: SYSTEMERROR
+            maxLength: 32
+          err_msg:
+            type: string
+            description: 返回信息
+            example: 参数格式校验错误
+            maxLength: 256

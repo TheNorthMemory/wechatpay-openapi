@@ -1,11 +1,11 @@
 patch:
-  x-last-updated-at: 2020.08.27
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
   tags:
     - 经营工具∙点金计划
   summary: 开通广告展示API
-  description: 此接口为特约商户的点金计划页面开通广告展示功能，可同时配置同业过滤标签，防止特约商户支付后出现同行业的广告内容。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3_partner/apis/chapter8_5_4.shtml)
+  description: '此接口为特约商户的点金计划页面开通广告展示功能，可同时配置同业过滤标签，防止特约商户支付后出现同行业的广告内容。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3_partner/apis/chapter8_5_4.shtml)'
   parameters:
     - name: _
       in: body
@@ -23,11 +23,49 @@ patch:
             type: array
             description: 同业过滤标签值
             items:
-              $ref: '../../../definitions/Enumerations.yaml#/GoldPlanAdvertisingIndustry'
+              type: string
+              description: 子商户同业过滤的同业过滤标签值
+              enum:
+                - E_COMMERCE
+                - LOVE_MARRIAGE
+                - POTOGRAPHY
+                - EDUCATION
+                - FINANCE
+                - TOURISM
+                - SKINCARE
+                - FOOD
+                - SPORT
+                - JEWELRY_WATCH
+                - HEALTHCARE
+                - BUSSINESS
+                - PARENTING
+                - CATERING
+                - RETAIL
+                - SERVICES
+                - LAW
+                - ESTATE
+                - TRANSPORTATION
+                - ENERGY_SAVING
+                - SECURITY
+                - BUILDING_MATERIAL
+                - COMMUNICATION
+                - MERCHANDISE
+                - ASSOCIATION
+                - COMMUNITY
+                - ONLINE_AVR
+                - WE_MEDIA
+                - CAR
+                - SOFTWARE
+                - GAME
+                - CLOTHING
+                - INDUSTY
+                - AGRICULTURE
+                - PUBLISHING_MEDIA
+                - HOME_DIGITAL
             example:
               - SOFTWARE
               - SECURITY
               - LOVE_MARRIAGE
   responses:
-    '204':
+    "204":
       schema: {}

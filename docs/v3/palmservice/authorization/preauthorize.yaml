@@ -22,10 +22,6 @@ post:
             type: string
             description: 预授权会话ID
             example: '181167098309019291163'
-          organization_id:
-            type: string
-            description: 机构ID
-            example: '1004'
   responses:
     '200':
       schema:

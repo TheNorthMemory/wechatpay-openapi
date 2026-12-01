@@ -20,7 +20,7 @@ get:
       required: true
       type: string
       description: 修改结算账户申请单号
-      example: '102329389XXXX'
+      example: 102329389XXXX
     - name: account_number_rule
       in: query
       type: string

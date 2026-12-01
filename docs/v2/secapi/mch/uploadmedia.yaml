@@ -1,9 +1,10 @@
 post:
+  x-last-updated-at: 2025.02.20
   x-api-cert-required: true
   tags:
     - APIv2∙通用
   summary: 图片上传API
-  description: '服务商操作员调用 API 接口，上传证件照片。支持 jpeg、jpg、bmp、png 格式，图片大小不超过2M。通过 POST 表单来调用该接口，表单媒体文件 id 为 media，需有 filename、filelength、content-type 等信息。[官方文档](https://pay.weixin.qq.com/wiki/doc/api/xiaowei.php?chapter=19_9)'
+  description: 服务商操作员调用 API 接口，上传证件照片。支持 jpeg、jpg、bmp、png 格式，图片大小不超过2M。通过 POST 表单来调用该接口，表单媒体文件 id 为 media，需有 filename、filelength、content-type 等信息。[官方文档](https://pay.weixin.qq.com/wiki/doc/api/xiaowei.php?chapter=19_9)
   consumes:
     - multipart/form-data
   produces:
@@ -38,22 +39,72 @@ post:
       description: 签名方式
       required: true
       maxLength: 10
-      enum: [HMAC-SHA256,MD5]
+      enum:
+        - HMAC-SHA256
+        - MD5
       default: MD5
   responses:
     '200':
       description: ''
       schema:
-        allOf:
-          - $ref: '../../../definitions/wxpay.service.yaml#/general.response'
-          - $ref: '../../../definitions/wxpay.service.yaml#/general.response.success'
-          - type: object
-            xml:
-              name: xml
-            required:
-              - media_id
-            properties:
-              media_id:
-                type: string
-                description: 媒体标识Id,微信返回的媒体文件标识Id
-                maxLength: 256
+        type: object
+        xml:
+          name: xml
+        required:
+          - return_code
+          - appid
+          - mch_id
+          - nonce_str
+          - sign
+          - result_code
+          - media_id
+        properties:
+          return_code:
+            type: string
+            description: 返回状态码
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          return_msg:
+            type: string
+            description: 返回信息
+            maxLength: 128
+            nullable: true
+          appid:
+            type: string
+            description: 公众账号ID
+            maxLength: 32
+          mch_id:
+            type: string
+            description: 商户号
+            maxLength: 32
+          nonce_str:
+            type: string
+            description: 随机字符串
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            maxLength: 32
+          result_code:
+            type: string
+            description: 业务结果
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          err_code:
+            type: string
+            description: 错误代码
+            maxLength: 32
+            nullable: true
+          err_code_des:
+            type: string
+            description: 错误代码描述
+            maxLength: 128
+            nullable: true
+          media_id:
+            type: string
+            description: 媒体标识Id,微信返回的媒体文件标识Id
+            maxLength: 256

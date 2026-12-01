@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2026.03.02
+  x-last-updated-at: 2026.04.17
   x-role:
     - 普通商户
     - 从业机构（银行）
@@ -105,6 +105,15 @@ get:
               - CASH_ONLY #只向微信支付下单，没有向医保局下单。
               - INSURANCE_ONLY #只向医保局下单，没有向微信支付下单。
               - CASH_AND_INSURANCE #向医保局下单，也向微信支付下单。
+              - med_ins_gov_fee #、 `med_ins_self_fee`、 `med_ins_other_fee`、 `med_ins_cash_fee` 之和一定为0。
+              - wechat_pay_cash_fee #一定不为0。
+              - cash_add_detail #可以不为0， `cash_add_detail` 可以不为0。
+              - med_ins_gov_fee #、 `med_ins_self_fee`、 `med_ins_other_fee`、 `med_ins_cash_fee` 之和可以为0。
+              - wechat_pay_cash_fee #一定为0。
+              - cash_add_detail #可以不为0， `cash_add_detail` 可以不为0。
+              - med_ins_gov_fee #、 `med_ins_self_fee`、 `med_ins_other_fee`、 `med_ins_cash_fee` 之和一定不为0。
+              - wechat_pay_cash_fee #一定不为0。
+              - cash_add_detail #可以不为0， `cash_add_detail` 可以不为0。
           order_type:
             type: string
             description: 订单类型

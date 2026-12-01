@@ -46,6 +46,8 @@ post:
           - date
           - type
           - download_url
+          - hash_type
+          - hash_value
         properties:
           sp_mchid:
             type: string
@@ -69,3 +71,11 @@ post:
             type: string
             description: 账单下载地址
             example: 'https://api.mch.weixin.qq.com/v3/billdownload/file?token=xxx'
+          hash_type:
+            type: string
+            description: 哈希类型
+            example: SHA1
+          hash_value:
+            type: string
+            description: 哈希值
+            example: 79bb0f45fc4c42234a918000b2668d689e2bde04

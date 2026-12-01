@@ -34,7 +34,6 @@ interface Jsapi
             'time_expire' => '2018-06-08T10:34:56+08:00',
             'notify_url' => 'https://www.weixin.qq.com/wxpay/pay.php',
             'goods_tag' => 'WXG',
-            'limit_pay' => ['no_balance'],
             'support_fapiao' => true,
             'detail' => [
                 'cost_price' => 608800,
@@ -66,15 +65,6 @@ interface Jsapi
                     'name' => '6B46824C852FA29AAC3DCE6BFD852E27',
                     'is_encrypted' => true,
                 ],
-            ],
-            'subsidy_info' => [
-                'subsidy_detail' => [[
-                    'subsidy_period_type' => 'PERIOD',
-                    'subsidy_plan' => [[
-                        'subsidy_installment_num' => 3,
-                        'subsidy_percent' => 100,
-                    ],],
-                ],],
             ],
         ],
         'headers' => [
@@ -107,7 +97,6 @@ interface Jsapi
             'time_expire' => '2018-06-08T10:34:56+08:00',
             'notify_url' => 'https://www.weixin.qq.com/wxpay/pay.php',
             'goods_tag' => 'WXG',
-            'limit_pay' => ['no_balance'],
             'support_fapiao' => true,
             'detail' => [
                 'cost_price' => 608800,
@@ -139,15 +128,6 @@ interface Jsapi
                     'name' => '6B46824C852FA29AAC3DCE6BFD852E27',
                     'is_encrypted' => true,
                 ],
-            ],
-            'subsidy_info' => [
-                'subsidy_detail' => [[
-                    'subsidy_period_type' => 'PERIOD',
-                    'subsidy_plan' => [[
-                        'subsidy_installment_num' => 3,
-                        'subsidy_percent' => 100,
-                    ],],
-                ],],
             ],
         ],
         'headers' => [

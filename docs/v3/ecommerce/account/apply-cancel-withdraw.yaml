@@ -87,9 +87,8 @@ post:
                   id_doc_type:
                     type: string
                     description: 证件类型
-                    example: IDENTIFICATION_TYPE_IDCARD
+                    example: IDENTIFICATION_TYPE_ID_CARD
                     enum:
-                      - IDENTIFICATION_TYPE_IDCARD #中国大陆居民-身份证
                       - IDENTIFICATION_TYPE_OVERSEA_PASSPORT #其他国家或地区居民-护照
                       - IDENTIFICATION_TYPE_HONGKONG_PASSPORT #中国香港居民-来往内地通行证
                       - IDENTIFICATION_TYPE_MACAO_PASSPORT #中国澳门居民-来往内地通行证

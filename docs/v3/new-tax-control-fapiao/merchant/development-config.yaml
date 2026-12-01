@@ -1,5 +1,5 @@
 patch:
-  x-last-updated-at: 2025.09.03
+  x-last-updated-at: 2025.12.03
   x-role:
     - 直连商户
     - 服务商
@@ -51,7 +51,7 @@ patch:
             description: 商户是否支持开电子专票
             example: false
 get:
-  x-last-updated-at: 2023.10.12
+  x-last-updated-at: 2025.09.26
   x-role:
     - 直连商户
     - 服务商

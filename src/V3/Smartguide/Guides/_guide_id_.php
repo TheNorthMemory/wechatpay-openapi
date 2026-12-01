@@ -21,8 +21,8 @@ interface _guide_id_
             'sub_mchid' => '1234567890',
             'name' => '',
             'mobile' => '',
-            'qr_code' => '',
-            'avatar' => '',
+            'qr_code' => 'https://open.work.weixin.qq.com/wwopen/userQRCode?vcode=xxx',
+            'avatar' => 'http://wx.qlogo.cn/mmopen/ajNVdqHZLLA3WJ6DSZUfiakYe37PKnQhBIeOQBO4czqrnZDS79FH5Wm5m4X69TBicnHFlhiafvDwklOpZeXYQQ2icg/0',
             'group_qrcode' => 'https://work.weixin.qq.com/xxxxxxx',
         ],
         'headers' => [
@@ -41,8 +41,8 @@ interface _guide_id_
             'sub_mchid' => '1234567890',
             'name' => '',
             'mobile' => '',
-            'qr_code' => '',
-            'avatar' => '',
+            'qr_code' => 'https://open.work.weixin.qq.com/wwopen/userQRCode?vcode=xxx',
+            'avatar' => 'http://wx.qlogo.cn/mmopen/ajNVdqHZLLA3WJ6DSZUfiakYe37PKnQhBIeOQBO4czqrnZDS79FH5Wm5m4X69TBicnHFlhiafvDwklOpZeXYQQ2icg/0',
             'group_qrcode' => 'https://work.weixin.qq.com/xxxxxxx',
         ],
         'headers' => [

@@ -10,6 +10,6 @@ get:
       in: path
       type: string
       description: 媒体文件ID
-      example: 'xxxxx'
+      example: xxxxx
   responses:
     '200': {}

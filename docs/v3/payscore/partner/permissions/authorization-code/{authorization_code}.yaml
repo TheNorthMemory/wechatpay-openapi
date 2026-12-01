@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2024.06.18
+  x-last-updated-at: 2025.02.25
   x-role:
     - 服务商
   tags:
@@ -87,11 +87,3 @@ get:
             type: string
             description: 子商户公众号下的用户标识
             example: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
-          user_risk_level:
-            type: number
-            description: 用户分层
-            example: 1
-          risk_level_version:
-            type: number
-            description: 分层版本
-            example: 1

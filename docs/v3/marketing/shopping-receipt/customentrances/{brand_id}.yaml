@@ -5,7 +5,7 @@ get:
   tags:
     - 经营工具∙电子小票
   summary: 查询自定义入口
-  description: '该接口为电子小票自定义入口查询接口，商家可以通过该接口查询品牌的自定义入口展示内容。'
+  description: 该接口为电子小票自定义入口查询接口，商家可以通过该接口查询品牌的自定义入口展示内容。
   parameters:
     - name: brand_id
       in: path
@@ -101,7 +101,7 @@ patch:
   tags:
     - 经营工具∙电子小票
   summary: 更新自定义入口
-  description: '该接口为电子小票自定义入口更新接口，商家可以通过该接口为品牌更新自定义入口展示内容。'
+  description: 该接口为电子小票自定义入口更新接口，商家可以通过该接口为品牌更新自定义入口展示内容。
   parameters:
     - name: brand_id
       in: path

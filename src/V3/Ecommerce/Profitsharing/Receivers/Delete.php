@@ -17,7 +17,7 @@ interface Delete
     public function post(array $options = [
         'json' => [
             'appid' => 'wx8888888888888888',
-            'type' => 'MERCHANT_ID',
+            'type' => 'MERCHANT_ID | PERSONAL_OPENID',
             'account' => '190001001',
         ],
     ]): ResponseInterface;
@@ -30,7 +30,7 @@ interface Delete
     public function postAsync(array $options = [
         'json' => [
             'appid' => 'wx8888888888888888',
-            'type' => 'MERCHANT_ID',
+            'type' => 'MERCHANT_ID | PERSONAL_OPENID',
             'account' => '190001001',
         ],
     ]): PromiseInterface;

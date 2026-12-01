@@ -64,7 +64,7 @@ get:
             type: string
             format: base64
             description: 额度台账号
-            example: '8609cb22e1774a50a930e414cc71eca06121bcd266335cda230d24a7886a8d9f'
+            example: 8609cb22e1774a50a930e414cc71eca06121bcd266335cda230d24a7886a8d9f
           merchant_type:
             type: string
             description: 主体类型
@@ -83,12 +83,12 @@ get:
             type: string
             format: base64
             description: 主体证件登记名称
-            example: '江西米高文化传媒有限测试公司'
+            example: 江西米高文化传媒有限测试公司
           merchant_id_no:
             type: string
             format: base64
             description: 主体证件号码
-            example: '91360735MA35RDY220'
+            example: 91360735MA35RDY220
           effective_date:
             type: string
             description: 主体证件有效期起始日
@@ -100,15 +100,15 @@ get:
           merchant_img_front_id:
             type: string
             description: 主体证件正面影像ID
-            example: '25102811A94212141615335094943740'
+            example: 25102811A94212141615335094943740
           register_address:
             type: string
             description: 主体注册地址
-            example: '江西省赣州市石城县琴江镇东南路山河馨城7-401室'
+            example: 江西省赣州市石城县琴江镇东南路山河馨城7-401室
           business_scope:
             type: string
             description: 主体经营范围
-            example: '食品销售（仅销售预包装食品）；保健食品（预包装）销售'
+            example: 食品销售（仅销售预包装食品）；保健食品（预包装）销售
           legal_representative:
             type: object
             required:
@@ -132,7 +132,7 @@ get:
                 type: string
                 format: base64
                 description: 法定代表人姓名
-                example: '张三'
+                example: 张三
               legal_representative_id_no:
                 type: string
                 format: base64
@@ -149,16 +149,16 @@ get:
               legal_representative_img_front_id:
                 type: string
                 description: 法定代表人证件正面影像ID
-                example: '25102811A94212141615335094943741'
+                example: 25102811A94212141615335094943741
               legal_representative_img_back_id:
                 type: string
                 description: 法定代表人证件反面影像ID
-                example: '25102811A94212141615335094943742'
+                example: 25102811A94212141615335094943742
               legal_representative_address:
                 type: string
                 format: base64
                 description: 法定代表人居住地址
-                example: '江西省赣州市石城县琴江镇东南路山河馨城7-401室'
+                example: 江西省赣州市石城县琴江镇东南路山河馨城7-401室
               legal_representative_issue_authority:
                 type: string
                 description: 法定代表人发证机关
@@ -197,7 +197,7 @@ get:
                   type: string
                   format: base64
                   description: 受益所有人姓名
-                  example: '李四'
+                  example: 李四
                 beneficial_owner_id_no:
                   type: string
                   format: base64
@@ -214,16 +214,16 @@ get:
                 beneficial_owner_img_front_id:
                   type: string
                   description: 受益所有人证件正面影像ID
-                  example: '25102811A94212141615335094943741'
+                  example: 25102811A94212141615335094943741
                 beneficial_owner_img_back_id:
                   type: string
                   description: 受益所有人证件反面影像ID
-                  example: '25102811A94212141615335094943741'
+                  example: 25102811A94212141615335094943741
                 beneficial_owner_address:
                   type: string
                   format: base64
                   description: 受益所有人居住地址
-                  example: '江西省赣州市石城县琴江镇东南路山河馨城7-401室'
+                  example: 江西省赣州市石城县琴江镇东南路山河馨城7-401室
           card_no:
             type: string
             format: base64

@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2024.06.18
+  x-last-updated-at: 2024.10.29
   x-role:
     - 普通商户
   tags:
@@ -193,9 +193,11 @@ post:
                   appid:
                     type: string
                     description: 小程序跳转AppID
+                    example: wxd678efh567hg6787
                   path:
                     type: string
                     description: 小程序跳转path
+                    example: /page/order/orderid=PO213412451223
               goods:
                 type: array
                 description: 商品列表
@@ -402,6 +404,8 @@ post:
                     type: string
                     description: 跳转链接类型
                     example: JUMP_LINK_MINI_PROGRAM
+                    enum:
+                      - JUMP_LINK_MINI_PROGRAM #跳转类型为小程序，跳转AppID和path必填
                   appid:
                     type: string
                     description: 小程序跳转AppID

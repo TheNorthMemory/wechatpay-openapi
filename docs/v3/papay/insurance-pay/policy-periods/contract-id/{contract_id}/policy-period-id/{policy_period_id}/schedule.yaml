@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2023.09.14
+  x-last-updated-at: 2024.11.18
   x-role:
     - 普通商户
   tags:
@@ -63,6 +63,11 @@ post:
             type: string
             description: 当前扣费周期的状态
             example: NO_SCHEDULED
+            enum:
+              - NO_SCHEDULED #未进行预约
+              - SCHEDULED #已预约成功，未发起扣费或已发起扣费但扣费失败。
+              - PAID #已发起扣费且扣费成功
+              - EXPIRED #超过预计扣费时间且没有扣费成功。此时商户无法再进行预约或扣费。
           deduct_start_date:
             type: string
             description: 可扣费开始日期
@@ -85,6 +90,8 @@ post:
                 type: string
                 description: 货币类型
                 example: CNY
+                enum:
+                  - CNY #预计扣费货币类型-人民币
           deduct_amount:
             type: object
             description: 实际扣费金额
@@ -99,6 +106,8 @@ post:
                 type: string
                 description: 货币类型
                 example: CNY
+                enum:
+                  - CNY #预计扣费货币类型-人民币
           deduct_date:
             type: string
             description: 实际扣费的日期

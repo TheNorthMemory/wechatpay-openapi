@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2022.11.09
+  x-last-updated-at: 2025.04.22
   x-role:
     - 从业机构
   tags:
@@ -124,16 +124,9 @@ post:
                 type: string
                 description: 服务结束地点
                 example: 嗨客时尚主题展餐厅
-          profit_sharing:
-            type: boolean
-            description: 微信支付服务分账标记
           complete_time:
             type: string
             description: 完结服务时间
             example: '2019-11-11T16:24:05+08:00'
-          goods_tag:
-            type: string
-            description: 订单优惠标记
-            example: goods_tag
   responses:
     '204': {}

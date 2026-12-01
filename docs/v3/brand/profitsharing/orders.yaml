@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.08.21
+  x-last-updated-at: 2025.09.29
   x-role:
     - 服务商
   tags:
@@ -188,7 +188,7 @@ post:
               - PROCESSING
               - FINISHED
 get:
-  x-last-updated-at: 2025.08.21
+  x-last-updated-at: 2025.09.29
   x-role:
     - 服务商
   tags:

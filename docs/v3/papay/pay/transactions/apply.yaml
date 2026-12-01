@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2023.10.12
+  x-last-updated-at: 2025.03.12
   x-role:
     - 普通商户
   tags:
@@ -90,3 +90,5 @@ post:
                 type: string
                 description: 货币类型
                 example: CNY
+                enum:
+                  - CNY #预计扣费货币类型-人民币

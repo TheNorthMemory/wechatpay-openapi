@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2020.04.28
+  x-last-updated-at: 2024.11.18
   x-role: [服务商, 直连商户]
   tags:
     - 经营工具∙支付即服务
@@ -10,6 +10,7 @@ post:
       in: path
       type: string
       description: 服务人员ID
+      example: LLA3WJ6DSZUfiaZDS79FH5Wm5m4X69TBic
       required: true
     - name: _
       in: body

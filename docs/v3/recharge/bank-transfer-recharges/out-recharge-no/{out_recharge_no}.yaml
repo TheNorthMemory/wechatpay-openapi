@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2024.09.19
+  x-last-updated-at: 2025.02.11
   x-role:
     - 普通商户
   tags:
@@ -60,6 +60,7 @@ get:
             example: ECOMMERCE_BANK_TRANSFER
             enum:
               - ECOMMERCE_BANK_TRANSFER
+              - NORMAL_BANK_TRANSFER #银行转账充值
           recharge_state_desc:
             type: string
             description: 充值状态描述

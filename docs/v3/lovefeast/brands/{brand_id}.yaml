@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2023.07.04
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
     - 微信平台商户
@@ -26,7 +26,9 @@ get:
             type: number
             format: integer
             description: 捐赠数量
+            example: 25000
           consume_count:
             type: number
             format: integer
             description: 供餐数量
+            example: 1250

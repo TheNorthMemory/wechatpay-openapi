@@ -11,6 +11,7 @@ post:
       in: path
       type: string
       description: 商户服务订单号
+      example: 1234323JKHDFE1243252
       required: true
     - name: _
       in: body

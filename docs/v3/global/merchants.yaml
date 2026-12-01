@@ -7,7 +7,11 @@ post:
   summary: 子商户进件（融合钱包）
   description: 机构提交子商户资料，微信支付系统会为每个子商户创建子商户号。
   parameters:
-    - $ref: '../../definitions/Parameters.yaml#/HTTP_IDEMPOTENCY_KEY'
+    - in: header
+      name: 'Idempotency-Key'
+      description: 由商户侧生成的唯一key，用来标识多次重试是否为同一请求
+      example: 'GzPCeo963zXKcO2hDVD8AjXIpgrj'
+      maxLength: 64
     - $ref: '../../definitions/Parameters.yaml#/HTTP_WECHATPAY_SERIAL'
     - name: _
       in: body
@@ -68,7 +72,7 @@ post:
                 type: string
                 format: base64
                 description: 联系人邮箱
-                example: test@test.com
+                example: 'test@test.com'
           business_category:
             type: integer
             description: 类目
@@ -121,11 +125,11 @@ post:
               app_download:
                 type: string
                 description: APP下载链接
-                example: https://download.qq.com
+                example: 'https://download.qq.com'
               website:
                 type: string
                 description: 业务网站
-                example: https://www.qq.com
+                example: 'https://www.qq.com'
               office_account:
                 type: string
                 description: 公众号
@@ -137,11 +141,11 @@ post:
               store_address:
                 type: string
                 description: 门店地址
-                example: 10F World Finance Centre (South Office), 11 Canton Road, Tsim Sha Tsui, Hong Kong
+                example: '10F World Finance Centre (South Office), 11 Canton Road, Tsim Sha Tsui, Hong Kong'
               store_photos:
                 type: string
                 format: jsonArrayLike
-                description: 门店照片`JSON`格式字符串
+                description: '门店照片`JSON`格式字符串'
                 example: '["Media_id1","Media_id2","Media_id3"]'
                 x-json:
                   type: array
@@ -192,7 +196,7 @@ post:
                 type: string
                 nullable: true
                 description: H5经营网址
-                example: https://qq.com
+                example: 'https://qq.com'
               domains:
                 type: array
                 description: 拉起H5支付的域名，不超过5个
@@ -206,7 +210,7 @@ post:
             description: 附加信息
             example: '555588889999'
   responses:
-    '200':
+    "200":
       schema:
         type: object
         required:
@@ -221,8 +225,8 @@ post:
             description: 验证状态
             example: Under Review
             enum:
-              - Under Review #审核中
-              - Approved #已批准
+              - Under Review
+              - Approved
           description:
             type: string
             description: 验证状态描述
@@ -232,9 +236,9 @@ post:
             description: H5支付权限状态
             example: APPROVED
             enum:
-              - APPROVED #已有H5权限
-              - UNAUTHORIZED #未获得H5权限，也未申请过H5权限
-              - UNDER_REVIEW #H5权限申请当前在审核中
-              - REJECTED #H5权限申请被驳回
-              - UNDER_PUNISHMENT #曾经申请并获得H5权限，但当前权限被处罚，请联系BD处理；
-              - APPLICATION_FAILED #H5权限申请单创建失败
+              - APPROVED
+              - UNAUTHORIZED
+              - UNDER_REVIEW
+              - REJECTED
+              - UNDER_PUNISHMENT
+              - APPLICATION_FAILED

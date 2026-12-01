@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2024.07.11
+  x-last-updated-at: 2024.11.04
   x-role:
     - 电商平台
   tags:
@@ -76,7 +76,7 @@ post:
             description: 垫付回补完成时间
             example: '2018-06-08T10:34:56+08:00'
 get:
-  x-last-updated-at: 2024.07.11
+  x-last-updated-at: 2024.11.04
   x-role:
     - 电商平台
   tags:

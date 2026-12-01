@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.06.26
+  x-last-updated-at: 2026.04.24
   x-role:
     - 电商平台
   tags:
@@ -67,7 +67,7 @@ post:
           product_name:
             type: string
             description: 产品名称
-            example: 'C2C'
+            example: C2C
             enum:
               - C2C
           receipt_id:

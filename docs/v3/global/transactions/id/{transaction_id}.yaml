@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2022.08.04
+  x-last-updated-at: 2026.11.27
   x-role:
     - 直连模式
     - 机构模式
@@ -110,6 +110,14 @@ get:
             type: string
             description: 交易状态
             example: SUCCESS
+            enum:
+              - SUCCESS #支付成功
+              - REFUND #转入退款
+              - NOTPAY #未支付
+              - CLOSED #已关闭
+              - REVOKED #已撤销（刷卡支付）
+              - USERPAYING #用户支付中
+              - PAYERROR #支付失败(其他原因，如银行返回失败)
           trade_state_desc:
             type: string
             description: 交易状态描述
@@ -191,6 +199,9 @@ get:
                   type: string
                   description: 优惠范围
                   example: SINGLE
+                  enum:
+                    - GLOBAL #全场代金券
+                    - SINGLE #单品优惠
                 type:
                   type: string
                   description: 优惠类型
@@ -210,7 +221,7 @@ get:
                   type: string
                   description: 活动ID
                   example: '931386'
-                wxpay_contribute_amount:
+                wechatpay_contribute_amount:
                   type: integer
                   description: 微信出资
                   example: 0

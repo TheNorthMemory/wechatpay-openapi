@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2024.06.18
+  x-last-updated-at: 2025.02.25
   x-role:
     - 服务商
   tags:
@@ -42,18 +42,10 @@ post:
             required:
               - paid_time
             properties:
-              seq:
-                type: integer
-                description: 收款序号
-                example: 1
               paid_time:
                 type: string
                 description: 收款成功时间
                 example: '20091225091210'
-              paid_amount:
-                type: integer
-                description: 收款金额
-                example: 1
   responses:
     '204':
       schema: {}

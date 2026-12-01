@@ -36,7 +36,7 @@ get:
           block_reason:
             type: string
             description: 拦截原因
-            example: '涉嫌信用卡套现'
+            example: 涉嫌信用卡套现
           number_of_block:
             type: string
             description: 拦截笔数

@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2024.11.19
+  x-last-updated-at: 2026.04.24
   x-role:
     - 电商平台
   summary: 个人收款-查询批量结算信息

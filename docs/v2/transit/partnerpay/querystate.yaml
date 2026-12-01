@@ -1,4 +1,5 @@
 post:
+  x-last-updated-at: 2024.12.30
   tags:
     - APIv2∙乘车码代扣
   summary: 查询用户状态接口

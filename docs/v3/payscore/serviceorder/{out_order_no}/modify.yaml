@@ -285,10 +285,118 @@ post:
                       type: string
                       description: 微信支付交易单号
                       example: '15646546545165651651'
-              bank_type:
+                    promotion_detail:
+                      type: array
+                      description: 优惠功能
+                      items:
+                        type: object
+                        properties:
+                          coupon_id:
+                            type: string
+                            description: 券ID
+                          name:
+                            type: string
+                            description: 优惠名称
+                          scope:
+                            type: string
+                            description: 优惠范围
+                          type:
+                            type: string
+                            description: 优惠类型
+                          amount:
+                            type: integer
+                            description: 优惠券面额
+                          stock_id:
+                            type: string
+                            description: 活动ID
+                          wechatpay_contribute:
+                            type: integer
+                            description: 微信出资
+                          merchant_contribute:
+                            type: integer
+                            description: 商户出资
+                          other_contribute:
+                            type: integer
+                            description: 其他出资
+                          currency:
+                            type: string
+                            description: 优惠币种
+                          goods_detail:
+                            type: array
+                            description: 单品列表
+                            items:
+                              type: object
+                              properties: {}
+                          quantity:
+                            type: integer
+                            description: 商品数量
+                          unit_price:
+                            type: integer
+                            description: 商品价格
+                          discount_amount:
+                            type: integer
+                            description: 商品优惠金额
+                          goods_remark:
+                            type: string
+                            description: 商品备注
+              amount:
+                type: integer
+                description: 单笔收款金额
+              paid_type:
                 type: string
-                description: 收款银行
-                example: example_bank_type
+                description: 收款成功渠道
+              paid_time:
+                type: string
+                description: 收款成功时间
+              transaction_id:
+                type: string
+                description: 微信支付交易单号
+              promotion_detail:
+                type: array
+                description: 优惠功能
+                items:
+                  type: string
+              name:
+                type: string
+                description: 优惠名称
+              scope:
+                type: string
+                description: 优惠范围
+              type:
+                type: string
+                description: 优惠类型
+              stock_id:
+                type: string
+                description: 活动ID
+              wechatpay_contribute:
+                type: integer
+                description: 微信出资
+              merchant_contribute:
+                type: integer
+                description: 商户出资
+              other_contribute:
+                type: integer
+                description: 其他出资
+              currency:
+                type: string
+                description: 优惠币种
+              goods_detail:
+                type: array
+                description: 单品列表
+                items:
+                  type: string
+              quantity:
+                type: integer
+                description: 商品数量
+              unit_price:
+                type: integer
+                description: 商品价格
+              discount_amount:
+                type: integer
+                description: 商品优惠金额
+              goods_remark:
+                type: string
+                description: 商品备注
           time_range:
             type: object
             description: 服务时间

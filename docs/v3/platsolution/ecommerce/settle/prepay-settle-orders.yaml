@@ -13,7 +13,6 @@ post:
       schema:
         type: object
         required:
-          - appid
           - out_settle_batch_no
           - individual_auth_id
           - notify_url
@@ -21,10 +20,6 @@ post:
           - trade_scenario
           - settle_info_list
         properties:
-          appid:
-            type: string
-            description: 发起方AppID
-            example: WXA12368855126622
           out_settle_batch_no:
             type: string
             description: 商户结算批次单号

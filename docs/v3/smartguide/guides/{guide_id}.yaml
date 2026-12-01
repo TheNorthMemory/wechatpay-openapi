@@ -36,10 +36,12 @@ patch:
             type: string
             format: url
             description: 员工个人二维码
+            example: https://open.work.weixin.qq.com/wwopen/userQRCode?vcode=xxx
           avatar:
             type: string
             format: url
             description: 头像URL
+            example: http://wx.qlogo.cn/mmopen/ajNVdqHZLLA3WJ6DSZUfiakYe37PKnQhBIeOQBO4czqrnZDS79FH5Wm5m4X69TBicnHFlhiafvDwklOpZeXYQQ2icg/0
           group_qrcode:
             type: string
             description: 群二维码URL

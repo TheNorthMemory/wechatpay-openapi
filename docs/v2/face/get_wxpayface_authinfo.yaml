@@ -1,4 +1,5 @@
 post:
+  x-last-updated-at: 2022.12.09
   x-base-uri: https://payapp.weixin.qq.com/
   tags:
     - APIv2∙人脸支付

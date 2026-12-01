@@ -17,7 +17,7 @@ interface Settlementquery
     public function post(array $options = [
         'xml' => [
             'appid' => 'wxd678efh567hg6787',
-            'mchid' => '1900000109',
+            'mch_id' => '1900000109',
             'sub_mch_id' => '1230000109',
             'usetag' => '1',
             'offset' => '0',
@@ -36,7 +36,7 @@ interface Settlementquery
     public function postAsync(array $options = [
         'xml' => [
             'appid' => 'wxd678efh567hg6787',
-            'mchid' => '1900000109',
+            'mch_id' => '1900000109',
             'sub_mch_id' => '1230000109',
             'usetag' => '1',
             'offset' => '0',

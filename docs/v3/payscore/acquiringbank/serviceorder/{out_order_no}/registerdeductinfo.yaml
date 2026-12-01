@@ -56,3 +56,4 @@ post:
           description:
             type: string
             description: 商品或支付单简要描述
+            example: QQ充电宝服务

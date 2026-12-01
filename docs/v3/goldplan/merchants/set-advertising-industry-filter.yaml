@@ -1,12 +1,12 @@
 post:
-  x-last-updated-at: 2020.07.28
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
     - 渠道商
   tags:
     - 经营工具∙点金计划
   summary: 同业过滤标签管理API
-  description: 服务商使用此接口为特约商户配置同业过滤标签，防止特约商户支付后出现同行业的广告内容。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/goldplan/chapter3_3.shtml)
+  description: '服务商使用此接口为特约商户配置同业过滤标签，防止特约商户支付后出现同行业的广告内容。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/goldplan/chapter3_3.shtml)'
   parameters:
     - name: _
       in: body
@@ -24,10 +24,48 @@ post:
             type: array
             description: 同业过滤标签值
             items:
-              $ref: '../../../definitions/Enumerations.yaml#/GoldPlanAdvertisingIndustry'
+              type: string
+              description: 子商户同业过滤的同业过滤标签值
+              enum:
+                - E_COMMERCE
+                - LOVE_MARRIAGE
+                - POTOGRAPHY
+                - EDUCATION
+                - FINANCE
+                - TOURISM
+                - SKINCARE
+                - FOOD
+                - SPORT
+                - JEWELRY_WATCH
+                - HEALTHCARE
+                - BUSSINESS
+                - PARENTING
+                - CATERING
+                - RETAIL
+                - SERVICES
+                - LAW
+                - ESTATE
+                - TRANSPORTATION
+                - ENERGY_SAVING
+                - SECURITY
+                - BUILDING_MATERIAL
+                - COMMUNICATION
+                - MERCHANDISE
+                - ASSOCIATION
+                - COMMUNITY
+                - ONLINE_AVR
+                - WE_MEDIA
+                - CAR
+                - SOFTWARE
+                - GAME
+                - CLOTHING
+                - INDUSTY
+                - AGRICULTURE
+                - PUBLISHING_MEDIA
+                - HOME_DIGITAL
             example:
               - SOFTWARE
               - SECURITY
               - LOVE_MARRIAGE
   responses:
-    204: {}
+    "204": {}

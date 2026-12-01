@@ -17,10 +17,8 @@ interface ModifySettlement
     public function post(array $options = [
         'sub_mchid' => '1900006491',
         'json' => [
-            'modify_mode' => 'MODIFY_MODE_ASYNC',
             'account_type' => 'ACCOUNT_TYPE_BUSINESS',
             'account_bank' => '工商银行',
-            'bank_address_code' => '110000',
             'bank_name' => '中国工商银行股份有限公司北京市分行营业部',
             'bank_branch_id' => '402713354941',
             'account_number' => 'ciphertext',
@@ -39,10 +37,8 @@ interface ModifySettlement
     public function postAsync(array $options = [
         'sub_mchid' => '1900006491',
         'json' => [
-            'modify_mode' => 'MODIFY_MODE_ASYNC',
             'account_type' => 'ACCOUNT_TYPE_BUSINESS',
             'account_bank' => '工商银行',
-            'bank_address_code' => '110000',
             'bank_name' => '中国工商银行股份有限公司北京市分行营业部',
             'bank_branch_id' => '402713354941',
             'account_number' => 'ciphertext',

@@ -93,3 +93,7 @@ post:
             type: string
             description: 充值链接
             example: https://www.payapp.qq.com/plat/recharge.html
+          package_info:
+            type: string
+            description: 跳转充值到商户账户页面的package信息
+            example: affffddafdfafddffda==

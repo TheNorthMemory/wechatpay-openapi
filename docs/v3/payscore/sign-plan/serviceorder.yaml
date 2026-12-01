@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2023.10.13
+  x-last-updated-at: 2024.09.02
   x-role:
     - 普通商户
   tags:
@@ -129,10 +129,19 @@ post:
             type: string
             description: 服务订单状态
             example: CREATED
+            enum:
+              - CREATED #商户已创建服务订单
+              - DOING #服务订单进行中
+              - DONE #服务订单完成
+              - REVOKED #商户取消服务订单
+              - EXPIRED #服务订单已失效
           state_description:
             type: string
             description: 订单状态说明
             example: USER_CONFIRM
+            enum:
+              - USER_CONFIRM #用户确认
+              - MERCHANT_COMPLETE #商户完结
           post_payments:
             type: array
             description: 后付费项目

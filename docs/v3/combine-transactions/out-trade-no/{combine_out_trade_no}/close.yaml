@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.09.02
+  x-last-updated-at: 2026.04.24
   x-role:
     - 电商平台
     - 服务商
@@ -15,6 +15,7 @@ post:
       type: string
       required: true
       description: 合单商户订单号
+      example: '1217752501201407033233368018'
     - name: _
       in: body
       required: true

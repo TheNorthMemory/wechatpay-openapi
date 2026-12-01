@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2024.07.16
+  x-last-updated-at: 2024.11.01
   x-role:
     - 服务商
   tags:
@@ -75,6 +75,8 @@ post:
             type: string
             description: 授权场景, 与输入中一致
             example: TRANSACTION
+            enum:
+              - TRANSACTION #微信支付交易中授权场景
           transaction_permissions_token:
             type: string
             description: 微信支付交易中授权token

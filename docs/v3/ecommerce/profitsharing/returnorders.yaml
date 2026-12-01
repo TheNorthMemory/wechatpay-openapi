@@ -5,7 +5,7 @@ post:
   tags:
     - 收付通∙分账
   summary: 请求分账回退API
-  description: 订单已经分账，在退款时，可以先调此接口，将已分账的资金从分账接收方的账户回退给分账方，再发起退款。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/profitsharing/chapter3_3.shtml)
+  description: '订单已经分账，在退款时，可以先调此接口，将已分账的资金从分账接收方的账户回退给分账方，再发起退款。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/profitsharing/chapter3_3.shtml)'
   parameters:
     - name: _
       in: body
@@ -52,7 +52,7 @@ post:
             description: 微信订单号
             example: '4208450740201411110007820472'
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:
@@ -98,13 +98,16 @@ post:
           result:
             type: string
             description: 回退结果
-            example: SUCCESS
-            $ref: '../../../definitions/Enumerations.yaml#ProfitSharingReturnResult'
+            enum:
+              - PROCESSING
+              - SUCCESS
+              - FAIL
           fail_reason:
             type: string
-            description: 失败原因
-            example: TIME_OUT_CLOSED
-            $ref: '../../../definitions/Enumerations.yaml#ProfitSharingReturnFailReason'
+            description: 回退失败的原因
+            enum:
+              - ACCOUNT_ABNORMAL
+              - TIME_OUT_CLOSED
           finish_time:
             type: string
             format: rfc3339
@@ -121,7 +124,7 @@ get:
   tags:
     - 收付通∙分账
   summary: 查询分账回退结果API
-  description: 商户需要核实回退结果，可调用此接口查询回退结果;如果分账回退接口返回状态为处理中，可调用此接口查询回退结果。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/profitsharing/chapter3_4.shtml)
+  description: '商户需要核实回退结果，可调用此接口查询回退结果;如果分账回退接口返回状态为处理中，可调用此接口查询回退结果。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/profitsharing/chapter3_4.shtml)'
   parameters:
     - name: sub_mchid
       in: query
@@ -148,7 +151,7 @@ get:
       description: 商户回退单号
       example: R20190516001
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:
@@ -194,13 +197,16 @@ get:
           result:
             type: string
             description: 回退结果
-            example: SUCCESS
-            $ref: '../../../definitions/Enumerations.yaml#ProfitSharingReturnResult'
+            enum:
+              - PROCESSING
+              - SUCCESS
+              - FAIL
           fail_reason:
             type: string
-            description: 失败原因
-            example: TIME_OUT_CLOSED
-            $ref: '../../../definitions/Enumerations.yaml#ProfitSharingReturnFailReason'
+            description: 回退失败的原因
+            enum:
+              - ACCOUNT_ABNORMAL
+              - TIME_OUT_CLOSED
           finish_time:
             type: string
             format: rfc3339

@@ -5,7 +5,7 @@ post:
   tags:
     - 收付通∙补差
   summary: 请求补差回退API
-  description: 订单发送退款的时候，可以对补贴成功的补差单发起回退。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/subsidies/chapter3_2.shtml)
+  description: '订单发送退款的时候，可以对补贴成功的补差单发起回退。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/subsidies/chapter3_2.shtml)'
   parameters:
     - name: _
       in: body
@@ -65,7 +65,7 @@ post:
                   description: 出资金额
                   example: 10
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:
@@ -109,9 +109,11 @@ post:
             example: 测试备注
           result:
             type: string
-            description: 补差回退结果
-            example: SUCCESS
-            $ref: '../../../definitions/Enumerations.yaml#SubsidyState'
+            description: 补差单状态
+            enum:
+              - SUCCESS
+              - FAIL
+              - REFUND
           success_time:
             type: string
             format: rfc3339
@@ -131,8 +133,8 @@ post:
                   type: string
                   description: 出资账户类型
                   enum:
-                    - AVAILABLE #可用余额
-                    - UNAVAILABLE #不可用余额
+                    - AVAILABLE
+                    - UNAVAILABLE
                 amount:
                   type: integer
                   description: 出资金额

@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2022.11.09
+  x-last-updated-at: 2025.04.22
   x-role:
     - 从业机构
   tags:
@@ -62,6 +62,7 @@ get:
           sub_openid:
             type: string
             description: 子商户公众号下的用户标识
+            example: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
           authorization_code:
             type: string
             description: 授权协议号
@@ -94,3 +95,7 @@ get:
             type: string
             description: 渠道商商户号
             example: '1230000109'
+          user_label:
+            type: string
+            description: 用户标签
+            example: A

@@ -40,10 +40,8 @@ interface Native
                 ],
                 'sub_appid' => 'wxd678efh567hg6999',
             ],],
-            'time_start' => '2019-12-31T15:59:60+08:00',
             'time_expire' => '2019-12-31T15:59:60+08:00',
             'notify_url' => 'https://yourapp.com/notify',
-            'limit_pay' => ['no_balance'],
             'combine_payer_info' => [
                 'openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
                 'sub_openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
@@ -90,10 +88,8 @@ interface Native
                 ],
                 'sub_appid' => 'wxd678efh567hg6999',
             ],],
-            'time_start' => '2019-12-31T15:59:60+08:00',
             'time_expire' => '2019-12-31T15:59:60+08:00',
             'notify_url' => 'https://yourapp.com/notify',
-            'limit_pay' => ['no_balance'],
             'combine_payer_info' => [
                 'openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
                 'sub_openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',

@@ -18,7 +18,7 @@ interface Branches
         'bank_alias_code' => '1000006247',
         'query' => [
             'city_code' => 536,
-            'offset' => 0,
+            'offset' => 100,
             'limit' => 200,
         ],
     ]): ResponseInterface;
@@ -32,7 +32,7 @@ interface Branches
         'bank_alias_code' => '1000006247',
         'query' => [
             'city_code' => 536,
-            'offset' => 0,
+            'offset' => 100,
             'limit' => 200,
         ],
     ]): PromiseInterface;

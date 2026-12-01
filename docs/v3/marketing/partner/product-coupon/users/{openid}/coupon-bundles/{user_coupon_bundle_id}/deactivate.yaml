@@ -47,11 +47,11 @@ post:
           appid:
             type: string
             description: 公众账号AppID
-            example: 'wx233544546545989'
+            example: wx233544546545989
           out_request_no:
             type: string
             description: 失效请求单号
-            example: '34657_20250101_123456'
+            example: 34657_20250101_123456
           deactivate_reason:
             type: string
             description: 失效原因
@@ -128,9 +128,7 @@ post:
                   enum:
                     - API
                     - BRAND_MANAGE
-                    - MERCHANT_CARD
                     - MEMBER
-                    - SMALL_ACTIVITY
                     - RECEIVE_COMPONENT
                     - STICKER_GIFT
                 confirm_request_no:
@@ -162,7 +160,7 @@ post:
                     use_request_no:
                       type: string
                       description: 券核销请求单号
-                      example: '34657_20250101_123456'
+                      example: 34657_20250101_123456
                     use_time:
                       type: string
                       format: rfc3339
@@ -179,7 +177,7 @@ post:
                         out_trade_no:
                           type: string
                           description: 商户订单号
-                          example: 'trade_no_20250724123456'
+                          example: trade_no_20250724123456
                         mchid:
                           type: string
                           description: 商户号
@@ -450,9 +448,6 @@ post:
                       type: string
                       description: 失效原因
                       example: 商品已下架
-                    show_as_exchange:
-                      type: boolean
-                      description: 是否展示兑换价
                     available_product_no_list:
                       type: array
                       description: 可用商品编码列表

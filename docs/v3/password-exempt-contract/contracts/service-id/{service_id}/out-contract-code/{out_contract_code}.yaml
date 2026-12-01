@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2024.11.04
+  x-last-updated-at: 2024.11.18
   x-role:
     - 普通商户
   tags:
@@ -73,6 +73,9 @@ get:
             type: string
             description: 委托代扣协议状态
             example: SIGNED
+            enum:
+              - SIGNED #签约生效中。
+              - TERMINATED #生效的签约协议已被解约。
           contract_signed_time:
             type: string
             format: rfc3339
@@ -88,6 +91,12 @@ get:
                 type: string
                 description: 协议解约方式
                 example: USER_TERMINATE
+                enum:
+                  - USER_TERMINATE #用户发起的解约
+                  - MCH_API_TERMINATE #商户通过API发起的解约
+                  - WEPAY_WEB_TERMINATE #商户在商户平台发起的解约
+                  - CUSTOM_SERVICE_TERMINATE #用户联系微信支付客服发起的解约
+                  - SYSTEM_TERMINATE #微信支付系统主动发起的解约
               contract_terminated_time:
                 type: string
                 format: rfc3339

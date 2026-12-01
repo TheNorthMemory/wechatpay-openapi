@@ -1,84 +1,294 @@
 post:
   x-last-updated-at: 2020.04.23
-  x-role: [服务商, 直连商户]
+  x-role:
+    - 服务商
+    - 直连商户
   tags:
     - 支付分∙免确认模式
   summary: 创单结单合并API
-  description: 该接口适用于无需微信支付分做订单风控判断的业务场景，在服务完成后，通过该接口对用户进行免密代扣。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/payscore/chapter3_9.shtml)
+  description: '该接口适用于无需微信支付分做订单风控判断的业务场景，在服务完成后，通过该接口对用户进行免密代扣。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/payscore/chapter3_9.shtml)'
   parameters:
     - name: _
       in: body
       required: true
       schema:
-        allOf:
-          - $ref: '../../../definitions/PayScore.yaml#Order'
-          - type: object
+        type: object
+        required:
+          - out_order_no
+          - appid
+          - service_id
+          - time_range
+        properties:
+          out_order_no:
+            type: string
+            description: 商户服务订单号
+            example: 1234323JKHDFE1243252
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wxd678efh567hg6787
+          service_id:
+            type: string
+            description: 服务ID
+            example: '500001'
+          post_payments:
+            type: array
+            description: 后付费项目
+            items:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 付费项目名称
+                  maxLength: 20
+                  example: '就餐费用, 服务费'
+                amount:
+                  type: integer
+                  description: 金额
+                  example: 40000
+                description:
+                  type: string
+                  description: 计费说明
+                  example: 就餐人均100元，服务费：100/小时
+                count:
+                  type: integer
+                  description: 付费数量
+                  example: 4
+              description: 后付费项目
+          post_discounts:
+            type: array
+            description: 后付费商户优惠
+            items:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 优惠名称
+                  maxLength: 20
+                  example: 满20减1元
+                description:
+                  type: string
+                  description: 优惠说明
+                  example: 不与其他优惠叠加
+                amount:
+                  type: integer
+                  description: 优惠金额
+                  example: 100
+                count:
+                  type: integer
+                  description: 优惠数量
+                  example: 2
+              description: 后付费商户优惠
+          time_range:
+            type: object
             properties:
-              service_introduction:
+              start_time:
                 type: string
-                description: 服务信息
-                example: 某某酒店
-              attach:
+                pattern: '/\d{8}|\d{14}|OnAccept/'
+                description: 服务开始时间
+                example: '20091225091010'
+              start_time_remark:
                 type: string
-                description: 商户数据包
-                example: Easdfowealsdkjfnlaksjdlfkwqoi&wl3l2sald
-              notify_url:
+                maxLength: 20
+                description: 服务开始时间备注
+                example: 开始租借时间
+              end_time:
                 type: string
-                description: 商户回调地址
-                example: https://api.test.com
-              openid:
+                pattern: '/\d{8}|\d{14}/'
+                description: 服务结束时间
+                example: '20091225121010'
+              end_time_remark:
                 type: string
-                description: 用户标识
-                example: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
-              total_amount:
-                type: integer
-                description: 总金额
-                example: 50000
-              profit_sharing:
-                type: boolean
-                description: 微信支付服务分账标记
-                default: false
-              goods_tag:
+                maxLength: 50
+                description: 服务结束时间备注
+                example: 租借结束时间
+            description: 服务时间段
+          location:
+            type: object
+            properties:
+              start_location:
                 type: string
-                description: 订单优惠标记
+                description: 服务开始地点
+                example: 嗨客时尚主题展餐厅
+              end_location:
+                type: string
+                description: 服务结束地点
+                example: 嗨客时尚主题展餐厅
+            description: 服务位置
+          service_introduction:
+            type: string
+            description: 服务信息
+            example: 某某酒店
+          attach:
+            type: string
+            description: 商户数据包
+            example: 'Easdfowealsdkjfnlaksjdlfkwqoi&wl3l2sald'
+          notify_url:
+            type: string
+            description: 商户回调地址
+            example: 'https://api.test.com'
+          openid:
+            type: string
+            description: 用户标识
+            example: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
+          total_amount:
+            type: integer
+            description: 总金额
+            example: 50000
+          profit_sharing:
+            type: boolean
+            description: 微信支付服务分账标记
+            default: false
+          goods_tag:
+            type: string
+            description: 订单优惠标记
   responses:
-    200:
+    "200":
       schema:
-        allOf:
-          - $ref: '../../../definitions/PayScore.yaml#Order'
-          - type: object
-            required:
-              - service_introduction
-              - mchid
-              - order_id
-              - state
-              - state_description
+        type: object
+        required:
+          - out_order_no
+          - appid
+          - service_id
+          - time_range
+          - service_introduction
+          - mchid
+          - order_id
+          - state
+          - state_description
+        properties:
+          out_order_no:
+            type: string
+            description: 商户服务订单号
+            example: 1234323JKHDFE1243252
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wxd678efh567hg6787
+          service_id:
+            type: string
+            description: 服务ID
+            example: '500001'
+          post_payments:
+            type: array
+            description: 后付费项目
+            items:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 付费项目名称
+                  maxLength: 20
+                  example: '就餐费用, 服务费'
+                amount:
+                  type: integer
+                  description: 金额
+                  example: 40000
+                description:
+                  type: string
+                  description: 计费说明
+                  example: 就餐人均100元，服务费：100/小时
+                count:
+                  type: integer
+                  description: 付费数量
+                  example: 4
+              description: 后付费项目
+          post_discounts:
+            type: array
+            description: 后付费商户优惠
+            items:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 优惠名称
+                  maxLength: 20
+                  example: 满20减1元
+                description:
+                  type: string
+                  description: 优惠说明
+                  example: 不与其他优惠叠加
+                amount:
+                  type: integer
+                  description: 优惠金额
+                  example: 100
+                count:
+                  type: integer
+                  description: 优惠数量
+                  example: 2
+              description: 后付费商户优惠
+          time_range:
+            type: object
             properties:
-              service_introduction:
+              start_time:
                 type: string
-                description: 服务信息
-                example: 某某酒店
-              mchid:
+                pattern: '/\d{8}|\d{14}|OnAccept/'
+                description: 服务开始时间
+                example: '20091225091010'
+              start_time_remark:
                 type: string
-                description: 商户号
-                example: '1230000109'
-              order_id:
+                maxLength: 20
+                description: 服务开始时间备注
+                example: 开始租借时间
+              end_time:
                 type: string
-                description: 微信支付服务订单号
-                example: '15646546545165651651'
-              state:
-                $ref: '../../../definitions/Enumerations.yaml#PayScoreState'
-              state_description:
-                $ref: '../../../definitions/Enumerations.yaml#PayScoreStateDescription'
-              attach:
+                pattern: '/\d{8}|\d{14}/'
+                description: 服务结束时间
+                example: '20091225121010'
+              end_time_remark:
                 type: string
-                description: 商户数据包
-                example: Easdfowealsdkjfnlaksjdlfkwqoi&wl3l2sald
-              notify_url:
+                maxLength: 50
+                description: 服务结束时间备注
+                example: 租借结束时间
+            description: 服务时间段
+          location:
+            type: object
+            properties:
+              start_location:
                 type: string
-                description: 商户回调地址
-                example: https://api.test.com
-              total_amount:
-                type: integer
-                description: 总金额
-                example: 50000
+                description: 服务开始地点
+                example: 嗨客时尚主题展餐厅
+              end_location:
+                type: string
+                description: 服务结束地点
+                example: 嗨客时尚主题展餐厅
+            description: 服务位置
+          service_introduction:
+            type: string
+            description: 服务信息
+            example: 某某酒店
+          mchid:
+            type: string
+            description: 商户号
+            example: '1230000109'
+          order_id:
+            type: string
+            description: 微信支付服务订单号
+            example: '15646546545165651651'
+          state:
+            type: string
+            description: 服务订单状态
+            enum:
+              - CREATED
+              - DOING
+              - DONE
+              - REVOKED
+              - EXPIRED
+          state_description:
+            type: string
+            description: 订单状态说明
+            enum:
+              - USER_CONFIRM
+              - MCH_COMPLETE
+          attach:
+            type: string
+            description: 商户数据包
+            example: 'Easdfowealsdkjfnlaksjdlfkwqoi&wl3l2sald'
+          notify_url:
+            type: string
+            description: 商户回调地址
+            example: 'https://api.test.com'
+          total_amount:
+            type: integer
+            description: 总金额
+            example: 50000

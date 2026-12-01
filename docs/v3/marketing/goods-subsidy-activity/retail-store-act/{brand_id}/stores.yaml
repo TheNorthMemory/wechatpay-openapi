@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2023.07.28
+  x-last-updated-at: 2024.11.18
   x-role:
     - 普通商户
     - 服务商
@@ -72,7 +72,7 @@ post:
                   description: 门店名称
                   example: 幸福小店
 delete:
-  x-last-updated-at: 2023.07.28
+  x-last-updated-at: 2024.11.18
   x-role:
     - 普通商户
     - 服务商
@@ -145,7 +145,7 @@ delete:
                   description: 门店名称
                   example: 幸福小店
 get:
-  x-last-updated-at: 2023.07.28
+  x-last-updated-at: 2024.11.18
   x-role:
     - 普通商户
     - 服务商

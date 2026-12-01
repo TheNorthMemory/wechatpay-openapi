@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2021.07.21
+  x-last-updated-at: 2024.11.28
   x-role:
     - 服务商
   tags:
@@ -78,6 +78,47 @@ get:
             type: string
             description: 明细失败原因
             example: ACCOUNT_FROZEN
+            enum:
+              - ACCOUNT_FROZEN #该用户账户被冻结
+              - REAL_NAME_CHECK_FAIL #收款人未实名认证，需要用户完成微信实名认证
+              - NAME_NOT_CORRECT #收款人姓名校验不通过，请核实信息
+              - OPENID_INVALID #Openid格式错误或者不属于商家公众账号
+              - TRANSFER_QUOTA_EXCEED #超过用户单笔收款额度，核实产品设置是否准确
+              - DAY_RECEIVED_QUOTA_EXCEED #超过用户单日收款额度，核实产品设置是否准确
+              - MONTH_RECEIVED_QUOTA_EXCEED #超过用户单月收款额度，核实产品设置是否准确
+              - DAY_RECEIVED_COUNT_EXCEED #超过用户单日收款次数，核实产品设置是否准确
+              - PRODUCT_AUTH_CHECK_FAIL #未开通该权限或权限被冻结，请核实产品权限状态
+              - OVERDUE_CLOSE #超过系统重试期，系统自动关闭
+              - ID_CARD_NOT_CORRECT #收款人身份证校验不通过，请核实信息
+              - ACCOUNT_NOT_EXIST #该用户账户不存在
+              - TRANSFER_RISK #该笔转账可能存在风险，已被微信拦截
+              - PAYROLL_CARD_ALREADY_LOGOUT #该用户的务工卡已经注销
+              - PAYROLL_CARD_ALREADY_FROZEN #该用户的务工卡已经被冻结
+              - PAYROLL_CARD_UNAUTHORIZED #该用户的务工卡未授权该商户
+              - PAYROLL_CARD_USER_NOT_OPEN #该用户没有开通务工卡
+              - PAYROLL_CARD_NAME_CARD_NOT_MATCH #务工卡实名和用户实名不一致
+              - PAYROLL_CARD_ID_CARD_NOT_MATCH #务工卡身份证和用户身份证不一致
+              - PAYROLL_CARD_BANKCARD_UNBUNDLING #务工卡所选银行卡已解绑
+              - BANK_CARD_COLLECTIONS_ABOVE_QUOTA #银行卡属二/三类卡，达到收款限额无法入账
+              - BANK_CARD_ACCOUNT_ABNORMAL #银行卡已被销户、冻结、作废、挂失等致无法入账
+              - BANK_CARD_STATUS_ABNORMAL #银行卡状态异常，无法入账
+              - BANK_CARD_BANK_INFO_WRONG #登记的银行名称或分支行信息有误
+              - BANK_CARD_CARD_INFO_WRONG #银行卡户名或卡号有误
+              - OTHER_FAIL_REASON_TYPE #其它失败原因
+              - REALNAME_ACCOUNT_RECEIVED_QUOTA_EXCEED #请引导用户在微信支付查看详情
+              - RECEIVE_ACCOUNT_NOT_PERMMIT #请在产品设置中调整，添加该用户为收款人
+              - PAYEE_ACCOUNT_ABNORMAL #请联系用户完善其在微信支付的身份信息以继续收款
+              - PAYER_ACCOUNT_ABNORMAL #可前往商户平台获取解除功能限制指引
+              - TRANSFER_REMARK_SET_FAIL #转账备注设置失败，请调整后重新再试
+              - TRANSFER_SCENE_INVALID #该转账场景暂不可用，请确认转账场景ID是否正确
+              - TRANSFER_SCENE_UNAVAILABLE #你尚未获取该转账场景，请确认转账场景ID是否正确
+              - RECEIVE_ACCOUNT_NOT_CONFIGURE #请前往商户平台-商家转账到零钱-前往功能-转账场景中添加
+              - BLOCK_B2C_USERLIMITAMOUNT_BSRULE_MONTH #超出用户单月转账收款20w限额，本月不支持继续向该用户付款
+              - BLOCK_B2C_USERLIMITAMOUNT_MONTH #用户账户存在风险收款受限，本月不支持继续向该用户付款
+              - MERCHANT_REJECT #商户员工（转账验密人）已驳回转账
+              - MERCHANT_NOT_CONFIRM #商户员工（转账验密人）超时未验密
+              - BANK_CARD_PARAM_ERROR #用户收款卡错误，请核实信息
+              - BANK_CARD_TYPE_NOT_SUPPORTED #用户收款卡类型非储值卡，不支持转账
           openid:
             type: string
             description: 收款用户openid
@@ -98,6 +139,9 @@ get:
             type: string
             description: 收款账户类型
             example: BANK_ACCOUNT
+            enum:
+              - WECHATPAY_ACCOUNT #微信支付零钱账户
+              - BANK_ACCOUNT #银行卡账户
           bank_name:
             type: string
             description: 银行名称
@@ -106,3 +150,7 @@ get:
             type: string
             description: 银行卡尾号
             example: '1234'
+          total_amount:
+            type: integer
+            description: 转账金额
+            example: 200000

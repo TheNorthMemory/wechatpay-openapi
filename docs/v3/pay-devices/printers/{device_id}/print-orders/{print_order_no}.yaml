@@ -19,7 +19,7 @@ get:
       type: string
       description: 打印单号
       required: true
-      example: 'wx8888888888888888'
+      example: wx8888888888888888
   responses:
     '200':
       schema:
@@ -28,7 +28,7 @@ get:
           print_order_no:
             type: string
             description: 打印单号
-            example: 'wx8888888888888888'
+            example: wx8888888888888888
           template_id:
             type: string
             description: 模板ID

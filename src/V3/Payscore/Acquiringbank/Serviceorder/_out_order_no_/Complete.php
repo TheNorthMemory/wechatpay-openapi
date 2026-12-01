@@ -43,9 +43,7 @@ interface Complete
                 'start_location' => '嗨客时尚主题展餐厅',
                 'end_location' => '嗨客时尚主题展餐厅',
             ],
-            'profit_sharing' => true,
             'complete_time' => '2019-11-11T16:24:05+08:00',
-            'goods_tag' => 'goods_tag',
         ],
     ]): ResponseInterface;
 
@@ -83,9 +81,7 @@ interface Complete
                 'start_location' => '嗨客时尚主题展餐厅',
                 'end_location' => '嗨客时尚主题展餐厅',
             ],
-            'profit_sharing' => true,
             'complete_time' => '2019-11-11T16:24:05+08:00',
-            'goods_tag' => 'goods_tag',
         ],
     ]): PromiseInterface;
 }

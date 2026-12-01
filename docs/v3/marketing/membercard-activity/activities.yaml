@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2024.09.29
+  x-last-updated-at: 2025.03.07
   x-role:
     - 直连商户
     - 服务商
@@ -455,6 +455,12 @@ post:
                         type: array
                         description: 支付场景列表
                         example: APP
+                        enum:
+                          - APP #APP支付场景
+                          - MICROPAY #付款码支付
+                          - PAP #委托代扣
+                          - MINIPROGRAM #小程序支付
+                          - FACEPAY #刷脸支付
                   limit_bank:
                     type: string
                     description: 指定银行的简称
@@ -490,7 +496,7 @@ post:
                     description: 跳转按钮文案
                     example: 点击
 get:
-  x-last-updated-at: 2024.09.29
+  x-last-updated-at: 2024.11.18
   x-role:
     - 直连商户
     - 服务商
@@ -750,6 +756,12 @@ get:
                               type: array
                               description: 支付场景列表
                               example: APP
+                              enum:
+                                - APP #APP支付场景
+                                - MICROPAY #付款码支付
+                                - PAP #委托代扣
+                                - MINIPROGRAM #小程序支付
+                                - FACEPAY #刷脸支付
                         limit_bank:
                           type: string
                           description: 指定银行的简称

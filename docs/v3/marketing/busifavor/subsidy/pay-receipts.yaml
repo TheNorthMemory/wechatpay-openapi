@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2021.04.13
+  x-last-updated-at: 2026.01.12
   x-role:
     - 直连商户
   tags:
@@ -136,7 +136,7 @@ post:
             description: 补差付款发起时间
             example: '2021-01-20T10:29:35+08:00'
 get:
-  x-last-updated-at: 2021.04.13
+  x-last-updated-at: 2026.01.13
   x-role:
     - 直连商户
   tags:

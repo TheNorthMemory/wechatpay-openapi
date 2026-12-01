@@ -30,6 +30,7 @@ interface Multiprofitsharing
                 'description' => '分到商户',
                 'name' => '分到个人',
             ],]),
+            'brand_mch_id' => '1900000108',
         ],
         'security' => true,
     ]): ResponseInterface;
@@ -55,6 +56,7 @@ interface Multiprofitsharing
                 'description' => '分到商户',
                 'name' => '分到个人',
             ],]),
+            'brand_mch_id' => '1900000108',
         ],
         'security' => true,
     ]): PromiseInterface;

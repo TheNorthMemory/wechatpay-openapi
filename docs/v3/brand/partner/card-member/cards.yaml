@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.06.22
+  x-last-updated-at: 2026.11.11
   x-role:
     - 服务商
   tags:
@@ -512,7 +512,7 @@ post:
             type: boolean
             description: 是否为付费会员
 get:
-  x-last-updated-at: 2025.06.22
+  x-last-updated-at: 2026.11.11
   x-role:
     - 服务商
   tags:

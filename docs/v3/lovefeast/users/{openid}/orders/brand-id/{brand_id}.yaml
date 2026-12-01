@@ -13,7 +13,7 @@ get:
       required: true
       type: string
       description: 用户在商户AppID下的唯一标识
-      example: 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o'
+      example: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
     - name: brand_id
       in: path
       required: true

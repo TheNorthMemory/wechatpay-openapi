@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2025.01.07
+  x-last-updated-at: 2025.04.01
   x-role:
     - 直连模式
     - 机构模式
@@ -44,7 +44,7 @@ get:
           type: string
           format: int32
           description: 应答时间戳
-          example: 12345678999
+          example: '12345678999'
         Wechatpay-Statement-Sha1:
           type: string
           description: SHA1值

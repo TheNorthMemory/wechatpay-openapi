@@ -13,41 +13,218 @@ post:
       in: body
       required: true
       schema:
-        allOf:
-          - $ref: '../../../definitions/PayGiftActivity.yaml#ActivityBase'
-          - type: object
+        type: object
+        required:
+          - activity_base_info
+          - award_send_rule
+        properties:
+          activity_base_info:
+            type: object
+            required:
+              - activity_name
+              - activity_second_title
+              - merchant_logo_url
+              - out_request_no
+              - delivery_purpose
             properties:
-              award_send_rule:
-                allOf:
-                  - $ref: '../../../definitions/PayGiftActivity.yaml#FullSendRuleBase'
-                  - type: object
-                    description: 活动奖品发放规则
-                    properties:
-                      merchant_id_list:
-                        type: array
-                        description: 发券商户号列表
-                        items:
-                          type: string
-              advanced_setting:
+              activity_name:
+                type: string
+                description: 活动名称
+                example: 良品铺子回馈活动
+              activity_second_title:
+                type: string
+                description: 活动副标题
+                example: 海飞丝的券
+              merchant_logo_url:
+                type: string
+                description: 商户logo
+                example: https://tool.oschina.net/regex.jpg
+              background_color:
+                type: string
+                description: 背景颜色
+                enum:
+                  - Color010
+                  - Color020
+                  - Color030
+                  - Color040
+                  - Color050
+                  - Color060
+                  - Color070
+                  - Color080
+                  - Color090
+                  - Color100
+              begin_time:
+                type: string
+                format: rfc3339
+                description: 活动开始时间
+                example: '2015-05-20T13:29:35.120+08:00'
+              end_time:
+                type: string
+                format: rfc3339
+                description: 活动结束时间
+                example: '2015-05-20T13:29:35.120+08:00'
+              available_periods:
                 type: object
                 properties:
-                  payment_method_information:
-                    type: object
-                    description: 支付方式信息
-                    properties:
-                      payment_method:
-                        type: string
-                        description: 支付方式
-                        example: CFT
-                        enum:
-                          - CFT
-                          - SPECIFIC_BANK_CARD
-                      bank_abbreviation:
-                        type: string
-                        description: 银行简称
-                        example: AHRCUB_CREDIT
+                  available_time:
+                    type: array
+                    description: 可用时间
+                    items:
+                      type: object
+                      properties:
+                        begin_time:
+                          type: string
+                          format: rfc3339
+                          description: 可用开始时间
+                          example: '2015-05-20T00:00:00.000+08:00'
+                        end_time:
+                          type: string
+                          format: rfc3339
+                          description: 可用结束时间
+                          example: '2015-05-20T23:59:59.000+08:00'
+                  available_day_time:
+                    type: array
+                    description: 每日可用时间
+                    items:
+                      type: object
+                      properties:
+                        begin_day_time:
+                          type: string
+                          pattern: '/[0-9]{6}/'
+                          description: 每日可用开始时间
+                          example: '110000'
+                        end_day_time:
+                          type: string
+                          pattern: '/[0-9]{6}/'
+                          description: 每日可用结束时间
+                          example: '135959'
+                description: 可用时间段
+              out_request_no:
+                type: string
+                pattern: '/[a-zA-Z0-9\|\*_-]{1,128}/'
+                description: 商户请求单号
+                example: 100002322019090134234sfdf
+              delivery_purpose:
+                type: string
+                description: 投放目的
+                enum:
+                  - OFF_LINE_PAY
+                  - JUMP_MINI_APP
+              mini_programs_appid:
+                type: string
+                description: 商家小程序appid
+                example: wx23232232323
+              mini_programs_path:
+                type: string
+                description: 商家小程序path
+                example: /path/index/index
+            description: 活动基本信息
+          advanced_setting:
+            type: object
+            properties:
+              payment_method_information:
+                type: object
+                properties:
+                  payment_method:
+                    type: string
+                    description: 支付方式
+                    example: CFT
+                    enum:
+                      - CFT
+                      - SPECIFIC_BANK_CARD
+                  bank_abbreviation:
+                    type: string
+                    description: 银行简称
+                    example: AHRCUB_CREDIT
+                description: 支付方式信息
+              delivery_user_category:
+                type: string
+                description: 投放用户类别
+                enum:
+                  - DELIVERY_ALL_PERSON #所有用户
+                  - DELIVERY_MEMBER_PERSON #会员用户
+              merchant_member_appid:
+                type: string
+                description: 商家会员appid
+                example: '34567890'
+              payment_mode:
+                type: object
+                description: 支付模式
+                properties:
+                  payment_scene_list:
+                    type: array
+                    description: 支付场景列表
+                    items:
+                      type: string
+                      enum:
+                        - APP_SCENE #app场景
+                        - SWING_CARD_SCENE #刷卡
+                        - NO_SECRET_SCENE #免密支付
+                        - MINIAPP_SCENE #小程序
+                        - FACE_PAY_SCENE #人脸支付
+                        - OTHER_SCENE #其他支付场景
+              goods_tags:
+                type: array
+                description: 订单优惠标记
+                items:
+                  type: string
+          award_send_rule:
+            type: object
+            required:
+              - award_type
+              - merchant_option
+              - transaction_amount_minimum
+              - send_content
+            properties:
+              award_type:
+                type: string
+                description: 奖品类型
+                enum:
+                  - BUSIFAVOR
+              merchant_option:
+                type: string
+                description: 发券商户号选项
+                enum:
+                  - IN_SEVICE_COUPON_MERCHANT
+                  - MANUAL_INPUT_MERCHANT
+              transaction_amount_minimum:
+                type: integer
+                description: 消费金额门槛
+                example: 100
+              send_content:
+                type: string
+                description: 发放内容
+                enum:
+                  - SINGLE_COUPON
+                  - GIFT_PACKAGE
+              award_list:
+                type: array
+                description: 奖品基本信息列表
+                items:
+                  type: object
+                  properties:
+                    stock_id:
+                      type: string
+                      description: 代金券批次Id
+                      example: '98065001'
+                    original_image_url:
+                      type: string
+                      format: MediaUrl
+                      description: 奖品原始图（大图）
+                      example: https://tool.oschina.net/regex.jpg
+                    thumbnail_url:
+                      type: string
+                      format: MediaUrl
+                      description: 奖品缩略图（小图）
+                      example: https://tool.oschina.net/regex.jpg
+              merchant_id_list:
+                type: array
+                description: 发券商户号列表
+                items:
+                  type: string
+            description: 阶梯送发放规则
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:

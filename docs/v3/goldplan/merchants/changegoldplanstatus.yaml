@@ -6,7 +6,7 @@ post:
   tags:
     - 经营工具∙点金计划
   summary: 点金计划管理API
-  description: 用于服务商/服务商为特约商户开通或关闭点金计划。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/goldplan/chapter3_1.shtml)
+  description: '用于服务商/服务商为特约商户开通或关闭点金计划。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/goldplan/chapter3_1.shtml)'
   parameters:
     - name: _
       in: body
@@ -22,7 +22,11 @@ post:
             description: 子商户ID
             example: '1234567890'
           operation_type:
-            $ref: '../../../definitions/Enumerations.yaml#OperationType'
+            type: string
+            description: 操作类型
+            enum:
+              - OPEN
+              - CLOSE
           operation_pay_scene:
             type: string
             description: 支付场景
@@ -31,7 +35,7 @@ post:
               - JSAPI
               - MINIPROGRAM
   responses:
-    '200':
+    "200":
       schema:
         type: object
         required:

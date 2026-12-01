@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2021.08.25
+  x-last-updated-at: 2024.11.18
   x-role:
     - 直连商户
     - 服务商
@@ -47,6 +47,10 @@ post:
             type: string
             description: 受理类型
             example: BATCH_TRANSFER
+            enum:
+              - BATCH_TRANSFER #批量转账明细电子回单
+              - TRANSFER_TO_POCKET #企业付款至零钱电子回单
+              - TRANSFER_TO_BANK #企业付款至银行卡电子回单
           out_batch_no:
             type: string
             description: 商家转账批次单号
@@ -76,7 +80,7 @@ post:
             description: 电子回单文件的下载地址
             example: https://api.mch.weixin.qq.com/v3/billdownload/file?token=xxx
 get:
-  x-last-updated-at: 2021.08.25
+  x-last-updated-at: 2024.11.18
   x-role:
     - 直连商户
     - 服务商
@@ -120,6 +124,10 @@ get:
             type: string
             description: 受理类型
             example: BATCH_TRANSFER
+            enum:
+              - BATCH_TRANSFER #批量转账明细电子回单
+              - TRANSFER_TO_POCKET #企业付款至零钱电子回单
+              - TRANSFER_TO_BANK #企业付款至银行卡电子回单
           out_batch_no:
             type: string
             description: 商家转账批次单号

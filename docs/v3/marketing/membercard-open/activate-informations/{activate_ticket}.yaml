@@ -1,12 +1,12 @@
 get:
-  x-last-updated-at: 2020.07.15
+  x-last-updated-at: 2024.11.18
   x-role:
     - 直连商户
     - 服务商
   tags:
     - 会员卡∙运营投放
   summary: 获取用户信息（跳转型激活）API
-  description: 如果商家选择跳转激活的投放方式，用户点击开卡跳转至商家H5网页/小程序时，会员组件会在跳转链接activate_url后拼接若干个参数，包括：用户的openid、加密的会员code(encrypt_code)、激活ticket(activate_ticket)。对于其中的activate_ticket，商家可调用当前api，获取用户的开卡信息。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/marketing/membercard_open/chapter4_5.shtml)
+  description: '如果商家选择跳转激活的投放方式，用户点击开卡跳转至商家H5网页/小程序时，会员组件会在跳转链接activate_url后拼接若干个参数，包括：用户的openid、加密的会员code(encrypt_code)、激活ticket(activate_ticket)。对于其中的activate_ticket，商家可调用当前api，获取用户的开卡信息。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/marketing/membercard_open/chapter4_5.shtml)'
   parameters:
     - name: activate_ticket
       in: path
@@ -15,7 +15,7 @@ get:
       description: 激活ticket
       example: abcdefg
   responses:
-    200:
+    "200":
       schema:
         type: object
         properties:
@@ -38,7 +38,16 @@ get:
                   type: object
                   properties:
                     name:
-                      $ref: '../../../../definitions/Enumerations.yaml#MemberCardUserInformationCommonField'
+                      type: string
+                      description: 平台提供的通用开卡信息字段
+                      enum:
+                        - USER_FORM_FLAG_MOBILE
+                        - USER_FORM_FLAG_SEX
+                        - USER_FORM_FLAG_NAME
+                        - USER_FORM_FLAG_BIRTHDAY
+                        - USER_FORM_FLAG_ADDRESS
+                        - USER_FORM_FLAG_EMAIL
+                        - USER_FORM_FLAG_CITY
                     value:
                       type: string
                       description: 用户开卡时填写的个人信息

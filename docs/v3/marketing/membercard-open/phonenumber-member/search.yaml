@@ -1,13 +1,14 @@
 get:
-  x-last-updated-at: 2020.07.15
+  x-last-updated-at: 2026.01.13
   x-role:
     - 直连商户
     - 服务商
   tags:
     - 会员卡
   summary: 通过加密手机号查询会员领卡状态API
-  description: 商户可查询导入成功的加密手机号是否已被用户领取。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/marketing/membercard_open/chapter4_2.shtml)
-  x-is-sensitive: [encrypted_phone_number]
+  description: '商户可查询导入成功的加密手机号是否已被用户领取。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/marketing/membercard_open/chapter4_2.shtml)'
+  x-is-sensitive:
+    - encrypted_phone_number
   parameters:
     - $ref: '../../../../definitions/Parameters.yaml#/HTTP_WECHATPAY_SERIAL'
     - name: card_id
@@ -24,14 +25,19 @@ get:
       description: 加密手机号
       example: vvysDQeEaH3I+wRh14St0abIkvQyFgh/fbWYSs2bLtG9tj+bdJn4WSCPzLyXnFbzaaKSE2j4mAFON3kzNexb/SYkHZNJAuCittaW4wpGj7U+h9A==
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:
           - receive_status
         properties:
           receive_status:
-            $ref: '../../../../definitions/Enumerations.yaml#MemberCardReceiveStatus'
+            type: string
+            description: 用户领取状态
+            enum:
+              - UNSHOWED
+              - UNRECEIVED
+              - RECEIVED
           user_card_information:
             type: object
             description: 用户会员卡信息

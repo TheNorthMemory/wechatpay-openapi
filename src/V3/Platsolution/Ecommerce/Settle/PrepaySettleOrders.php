@@ -17,7 +17,6 @@ interface PrepaySettleOrders
      */
     public function post(array $options = [
         'json' => [
-            'appid' => 'WXA12368855126622',
             'out_settle_batch_no' => '1236698745558870',
             'individual_auth_id' => '256322110225',
             'notify_url' => 'https://www.weixin.qq.com/wxpay/pay.php',
@@ -48,7 +47,6 @@ interface PrepaySettleOrders
      */
     public function postAsync(array $options = [
         'json' => [
-            'appid' => 'WXA12368855126622',
             'out_settle_batch_no' => '1236698745558870',
             'individual_auth_id' => '256322110225',
             'notify_url' => 'https://www.weixin.qq.com/wxpay/pay.php',

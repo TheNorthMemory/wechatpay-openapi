@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2022.08.04
+  x-last-updated-at: 2025.01.07
   x-role:
     - 直连模式
     - 机构模式
@@ -118,6 +118,9 @@ post:
             type: string
             description: 分账单状态
             example: FINISHED
+            enum:
+              - PROCESSING #处理中，
+              - FINISHED #分账完成，
           receivers:
             type: array
             description: 分账接收方列表
@@ -162,10 +165,24 @@ post:
                   type: string
                   description: 分账结果
                   example: SUCCESS
+                  enum:
+                    - PENDING #待分账，
+                    - SUCCESS #分账成功，
+                    - CLOSED #已关闭，
                 fail_reason:
                   type: string
                   description: 分账失败原因
                   example: ACCOUNT_ABNORMAL
+                  enum:
+                    - NO_RELATION #分账关系已解除，
+                    - SUB_MERCHANT_FRONEN #二级商户被冻结，
+                    - MCH_CONTRACT_SETTLE_OFF #商户结算合同为关闭结算状态，
+                    - MCH_CONTRACT_FROZEN #商户结算合同被冻结，
+                    - ACCOUNT_ABNORMAL #分账接收账户异常，
+                    - RECEIVER_HIGH_RISK #高风险接收方，
+                    - RECEIVER_REAL_NAME_NOT_VERIFIED #接收方未实名，
+                    - NO_AUTH #分账权限已解除，
+                    - DEFAULT_ERROR #默认错误，
                 create_time:
                   type: string
                   description: 分账创建时间
@@ -181,12 +198,19 @@ post:
                 detail_type:
                   type: string
                   description: 分账明细类型
+                  example: DISTRIBUTE_TO_OTHERS
+                  enum:
+                    - DISTRIBUTE_TO_OTHERS #分出给其他接收方，
+                    - UNFREEZE_TO_SPONSOR #解冻给出资方出境，
                 settlement_currency:
                   type: string
                   description: 出资方结算币种
+                  example: HKD
                 settlement_amount:
                   type: integer
                   description: 出资方结算金额
+                  example: 110
                 rate:
                   type: integer
                   description: 汇率值
+                  example: 81000000

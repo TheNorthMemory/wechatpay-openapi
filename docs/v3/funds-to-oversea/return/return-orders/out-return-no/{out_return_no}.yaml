@@ -29,10 +29,10 @@ get:
           - return_id
           - out_order_id
           - transaction_id
-          - refund_id
           - amount
           - state
           - create_time
+          - supplement_info
         properties:
           out_return_no:
             type: string
@@ -54,10 +54,6 @@ get:
             type: string
             description: 微信订单号
             example: '420000000000000010'
-          refund_id:
-            type: string
-            description: 微信退款单号
-            example: '5017752501201407033233368018'
           amount:
             type: integer
             description: 退回金额
@@ -84,3 +80,9 @@ get:
             type: string
             description: 失败原因
             example: RETURN_AMOUNT_NOT_ENOUGH
+            enum:
+              - RETURN_AMOUNT_NOT_ENOUGH #可退回金额不足
+          supplement_info:
+            type: string
+            description: 退回凭证补充信息
+            example: '5017752501201407033233368018'

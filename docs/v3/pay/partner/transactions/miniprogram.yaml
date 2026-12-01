@@ -156,7 +156,7 @@ post:
                   out_id:
                     type: string
                     description: 商家自定义编码
-                    example: 'example_out_id'
+                    example: example_out_id
           settle_info:
             type: object
             description: 结算信息

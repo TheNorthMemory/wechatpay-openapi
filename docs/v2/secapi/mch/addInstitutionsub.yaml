@@ -1,6 +1,6 @@
 post:
-  x-api-cert-required: true
   x-last-updated-at: 2026.01.14
+  x-api-cert-required: true
   tags:
     - 跨境∙进件
   summary: 进件子商户

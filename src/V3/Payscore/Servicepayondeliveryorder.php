@@ -56,8 +56,8 @@ interface Servicepayondeliveryorder
                 'real_merchant_appid' => 'wxd678efh567hg6787',
                 'jump_link' => [
                     'jump_link_type' => 'JUMP_LINK_MINI_PROGRAM',
-                    'appid' => '',
-                    'path' => '',
+                    'appid' => 'wxd678efh567hg6787',
+                    'path' => '/page/order/orderid=PO213412451223',
                 ],
                 'goods' => [[
                     'name' => '森海塞尔 MOMENTUM 4 无线耳机大馒头4 头戴式蓝牙音乐耳机自适应降噪',
@@ -117,8 +117,8 @@ interface Servicepayondeliveryorder
                 'real_merchant_appid' => 'wxd678efh567hg6787',
                 'jump_link' => [
                     'jump_link_type' => 'JUMP_LINK_MINI_PROGRAM',
-                    'appid' => '',
-                    'path' => '',
+                    'appid' => 'wxd678efh567hg6787',
+                    'path' => '/page/order/orderid=PO213412451223',
                 ],
                 'goods' => [[
                     'name' => '森海塞尔 MOMENTUM 4 无线耳机大馒头4 头戴式蓝牙音乐耳机自适应降噪',

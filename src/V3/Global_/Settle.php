@@ -3,6 +3,7 @@
 namespace WeChatPay\OpenAPI\V3\Global_;
 
 /**
+ * @property-read Settle\DepositOrders $depositOrders
  * @property-read Settle\Settlements $settlements
  */
 interface Settle

@@ -20,6 +20,8 @@ interface Closeorder
             'mch_id' => '1900000109',
             'out_trade_no' => '1217752501201407033233368018',
             'sign_type' => 'HMAC-SHA256',
+            'sub_appid' => 'wx8888888888888888',
+            'sub_mch_id' => '1900000109',
         ],
     ]): ResponseInterface;
 
@@ -34,6 +36,8 @@ interface Closeorder
             'mch_id' => '1900000109',
             'out_trade_no' => '1217752501201407033233368018',
             'sign_type' => 'HMAC-SHA256',
+            'sub_appid' => 'wx8888888888888888',
+            'sub_mch_id' => '1900000109',
         ],
     ]): PromiseInterface;
 }

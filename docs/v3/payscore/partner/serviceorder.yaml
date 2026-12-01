@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.09.28
+  x-last-updated-at: 2025.03.06
   x-role:
     - 服务商
   tags:
@@ -371,7 +371,7 @@ post:
             description: 跳转微信侧数据包
             example: DJIOSQPYWDxsjdldeuwhdodwxasd_dDiodnwjh9we
 get:
-  x-last-updated-at: 2024.12.06
+  x-last-updated-at: 2025.02.25
   x-role:
     - 服务商
   tags:
@@ -400,6 +400,7 @@ get:
       in: query
       type: string
       description: 回跳查询ID
+      example: '15646546545165651651'
   responses:
     '200':
       schema:
@@ -669,10 +670,6 @@ get:
                                   type: string
                                   description: 商品备注
                                   example: 商品备注信息
-              bank_type:
-                type: string
-                description: 收款银行
-                example: example_bank_type
           time_range:
             type: object
             description: 服务时间

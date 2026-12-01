@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2021.07.21
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
   tags:
@@ -38,6 +38,7 @@ get:
           - mchid
           - sub_mchid
           - authorize_state
+          - register_state
         properties:
           openid:
             type: string
@@ -67,3 +68,21 @@ get:
             type: string
             description: 取消授权时间
             example: '2015-05-20T13:29:35.120+08:00'
+          register_state:
+            type: string
+            description: 开通状态
+            enum:
+              - UNDEFINED #未定义状态
+              - UNREGISTERED #未开通
+              - REGISTERED #已开通
+              - CLOSED #已关闭
+          register_time:
+            type: string
+            format: rfc3339
+            description: 开通时间
+            example: '2015-05-20T13:29:35+08:00'
+          close_time:
+            type: string
+            format: rfc3339
+            description: 关闭时间
+            example: '2015-05-22T13:29:35+08:00'

@@ -414,3 +414,11 @@ post:
             maxLength: 64
             description: 停车场进件审核单号
             example: "PLA202604230001"
+          code:
+            type: string
+            description: 响应码
+            example: PARAM_ERROR
+          message:
+            type: string
+            description: 返回信息
+            example: 参数错误

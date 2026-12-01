@@ -82,10 +82,6 @@ post:
             type: string
             description: 用户收款感知
             example: 退货运费补偿
-          sub_appid:
-            type: string
-            description: 二级商户AppID
-            example: wx8888888888888888
   responses:
     '200':
       schema:
@@ -122,6 +118,7 @@ post:
                     enum:
                       - MERCHANT
                       - TRANSACTION_USER
+                      - WXPAY_USER #微信支付用户
                   transaction_info:
                     type: object
                     description: 转账接收方订单信息
@@ -139,6 +136,14 @@ post:
                         enum:
                           - WXPAY
                           - WXVALUE
+                  user_info:
+                    type: object
+                    description: 转账接收方用户
+                    properties:
+                      sp_openid:
+                        type: string
+                        description: 转账接收方用户openid
+                        example: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
           out_bill_no:
             type: string
             description: 商户单号
@@ -180,7 +185,7 @@ post:
             type: string
             description: 出资商户号
             example: '1900001109'
-          sub_appid:
+          sp_appid:
             type: string
-            description: 二级商户AppID
+            description: 公众账号ID
             example: wx8888888888888888

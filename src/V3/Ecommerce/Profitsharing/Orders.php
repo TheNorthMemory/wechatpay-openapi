@@ -22,7 +22,7 @@ interface Orders
             'transaction_id' => '4208450740201411110007820472',
             'out_order_no' => 'P20150806125346',
             'receivers' => [[
-                'type' => 'MERCHANT_ID',
+                'type' => 'MERCHANT_ID | PERSONAL_OPENID',
                 'receiver_account' => '1900000109',
                 'amount' => 190,
                 'description' => '分给商户1900000109',
@@ -47,7 +47,7 @@ interface Orders
             'transaction_id' => '4208450740201411110007820472',
             'out_order_no' => 'P20150806125346',
             'receivers' => [[
-                'type' => 'MERCHANT_ID',
+                'type' => 'MERCHANT_ID | PERSONAL_OPENID',
                 'receiver_account' => '1900000109',
                 'amount' => 190,
                 'description' => '分给商户1900000109',

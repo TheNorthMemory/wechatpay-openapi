@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2022.12.01
+  x-last-updated-at: 2024.11.05
   x-role:
     - 服务商
   tags:
@@ -40,6 +40,13 @@ get:
                 type: string
                 description: 申请单状态
                 example: SUBMITTED
+                enum:
+                  - SUBMITTED #等待审核
+                  - PASSED #付款执行中
+                  - PAY_SUCCEED #付款成功
+                  - REJECTED #审批驳回
+                  - PAY_FAILED #付款失败
+                  - BANK_REFUNDED #银行退票
               fail_reason:
                 type: string
                 description: 失败原因

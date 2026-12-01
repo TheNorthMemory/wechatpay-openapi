@@ -31,7 +31,7 @@ get:
           out_request_no:
             type: string
             description: 业务申请编号
-            example: '1900013511_10000'
+            example: 1900013511_10000
           merchant_code:
             type: string
             description: 微信支付商户号

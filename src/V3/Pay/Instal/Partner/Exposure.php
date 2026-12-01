@@ -24,7 +24,6 @@ interface Exposure
                 'user_id_type' => 'OPENID',
                 'sp_openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
                 'sub_openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
-                'phone_number_hash' => 'ABDEF3445546456B',
             ],
         ],
     ]): ResponseInterface;
@@ -44,7 +43,6 @@ interface Exposure
                 'user_id_type' => 'OPENID',
                 'sp_openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
                 'sub_openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
-                'phone_number_hash' => 'ABDEF3445546456B',
             ],
         ],
     ]): PromiseInterface;

@@ -34,7 +34,6 @@ interface H5
             'time_expire' => '2018-06-08T10:34:56+08:00',
             'notify_url' => 'https://www.weixin.qq.com/wxpay/pay.php',
             'goods_tag' => 'WXG',
-            'limit_pay' => ['no_balance'],
             'support_fapiao' => true,
             'detail' => [
                 'cost_price' => 608800,
@@ -48,6 +47,13 @@ interface H5
                 ],],
             ],
             'scene_info' => [
+                'h5_info' => [
+                    'type' => 'iOSAndroidWap',
+                    'app_name' => '王者荣耀',
+                    'app_url' => 'https://pay.qq.com',
+                    'bundle_id' => 'com.tencent.wzryiOS',
+                    'package_name' => 'com.tencent.tmgp.sgame',
+                ],
                 'payer_client_ip' => '14.23.150.211',
                 'device_id' => '013467007045764',
                 'store_info' => [
@@ -55,13 +61,6 @@ interface H5
                     'name' => '腾讯大厦分店',
                     'area_code' => '440305',
                     'address' => '广东省深圳市南山区科技中一道10000号',
-                ],
-                'h5_info' => [
-                    'type' => 'iOSAndroidWap',
-                    'app_name' => '王者荣耀',
-                    'app_url' => 'https://pay.qq.com',
-                    'bundle_id' => 'com.tencent.wzryiOS',
-                    'package_name' => 'com.tencent.tmgp.sgame',
                 ],
             ],
             'payer' => [
@@ -103,7 +102,6 @@ interface H5
             'time_expire' => '2018-06-08T10:34:56+08:00',
             'notify_url' => 'https://www.weixin.qq.com/wxpay/pay.php',
             'goods_tag' => 'WXG',
-            'limit_pay' => ['no_balance'],
             'support_fapiao' => true,
             'detail' => [
                 'cost_price' => 608800,
@@ -117,6 +115,13 @@ interface H5
                 ],],
             ],
             'scene_info' => [
+                'h5_info' => [
+                    'type' => 'iOSAndroidWap',
+                    'app_name' => '王者荣耀',
+                    'app_url' => 'https://pay.qq.com',
+                    'bundle_id' => 'com.tencent.wzryiOS',
+                    'package_name' => 'com.tencent.tmgp.sgame',
+                ],
                 'payer_client_ip' => '14.23.150.211',
                 'device_id' => '013467007045764',
                 'store_info' => [
@@ -124,13 +129,6 @@ interface H5
                     'name' => '腾讯大厦分店',
                     'area_code' => '440305',
                     'address' => '广东省深圳市南山区科技中一道10000号',
-                ],
-                'h5_info' => [
-                    'type' => 'iOSAndroidWap',
-                    'app_name' => '王者荣耀',
-                    'app_url' => 'https://pay.qq.com',
-                    'bundle_id' => 'com.tencent.wzryiOS',
-                    'package_name' => 'com.tencent.tmgp.sgame',
                 ],
             ],
             'payer' => [

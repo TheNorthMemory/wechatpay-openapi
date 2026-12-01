@@ -15,7 +15,7 @@ interface Close
      * @link https://wechatpay.im/openapi/v3/combine-transactions/out-trade-no/%7Bcombine_out_trade_no%7D/close
      */
     public function post(array $options = [
-        'combine_out_trade_no' => '',
+        'combine_out_trade_no' => '1217752501201407033233368018',
         'json' => [
             'combine_appid' => 'wxd678efh567hg6787',
             'sub_orders' => [[
@@ -34,7 +34,7 @@ interface Close
      * @link https://wechatpay.im/openapi/v3/combine-transactions/out-trade-no/%7Bcombine_out_trade_no%7D/close
      */
     public function postAsync(array $options = [
-        'combine_out_trade_no' => '',
+        'combine_out_trade_no' => '1217752501201407033233368018',
         'json' => [
             'combine_appid' => 'wxd678efh567hg6787',
             'sub_orders' => [[

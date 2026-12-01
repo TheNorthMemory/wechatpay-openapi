@@ -16,7 +16,7 @@ interface _refund_id_
      */
     public function get(array $options = [
         'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 跨境(香港接入)
-        'refund_id' => '',
+        'refund_id' => '1217752501201407033233368018',
         'query' => [
             'mchid' => '1900000109',
             'sub_mchid' => '1900000109',
@@ -31,7 +31,7 @@ interface _refund_id_
      */
     public function getAsync(array $options = [
         'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 跨境(香港接入)
-        'refund_id' => '',
+        'refund_id' => '1217752501201407033233368018',
         'query' => [
             'mchid' => '1900000109',
             'sub_mchid' => '1900000109',

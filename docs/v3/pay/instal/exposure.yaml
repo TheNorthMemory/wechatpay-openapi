@@ -32,17 +32,12 @@ post:
             enum:
               - UNKNOWN_USER_ID_TYPE #未知类型
               - OPENID #普通商户的OpenID
-              - PHONE_NO #手机号
               - SP_OPENID #服务商的OpenID
               - SUB_OPENID #子商户的OpenID
           openid:
             type: string
             description: 用户标识
             example: '123456789'
-          phone_number_hash:
-            type: string
-            description: 用户手机号的十六进制字符串
-            example: EF879546FFFF
   responses:
     '200':
       schema:
@@ -53,3 +48,24 @@ post:
           recommend_exposure:
             type: boolean
             description: 是否建议曝光微信分付
+          repayment_info:
+            type: array
+            description: 还款信息
+            items:
+              type: object
+              required:
+                - repayment_type
+                - exist_cash_off_coupon
+              properties:
+                repayment_type:
+                  type: string
+                  description: 还款方式
+                  enum:
+                    - REPAYMENT_DAILY #随时还
+                    - REPAYMENT_INSTALL_3 #分3期
+                    - REPAYMENT_INSTALL_6 #分6期
+                    - REPAYMENT_INSTALL_12 #分12期
+                    - REPAYMENT_INSTALL_24 #分24期
+                exist_cash_off_coupon:
+                  type: boolean
+                  description: 是否存在平台优惠

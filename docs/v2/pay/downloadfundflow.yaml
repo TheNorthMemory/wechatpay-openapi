@@ -1,9 +1,10 @@
 post:
+  x-last-updated-at: 2025.04.16
   x-api-cert-required: true
   tags:
     - APIv2∙基础支付∙账单
   summary: 下载资金账单
-  description: '商户可以通过该接口下载自2017年6月1日起 的历史资金流水账单。[官方付款码文档](https://pay.weixin.qq.com/wiki/doc/api/micropay.php?chapter=9_18&index=7) [官方JSAPI文档](https://pay.weixin.qq.com/wiki/doc/api/jsapi.php?chapter=9_18&index=7) [官方NATIVE文档](https://pay.weixin.qq.com/wiki/doc/api/native.php?chapter=9_18&index=7) [官方APP文档](https://pay.weixin.qq.com/wiki/doc/api/app/app.php?chapter=9_18&index=9) [官方H5文档](https://pay.weixin.qq.com/wiki/doc/api/H5.php?chapter=9_18&index=7) [官方小程序支付文档](https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_18&index=7)'
+  description: 商户可以通过该接口下载自2017年6月1日起 的历史资金流水账单。[官方付款码文档](https://pay.weixin.qq.com/wiki/doc/api/micropay.php?chapter=9_18&index=7) [官方JSAPI文档](https://pay.weixin.qq.com/wiki/doc/api/jsapi.php?chapter=9_18&index=7) [官方NATIVE文档](https://pay.weixin.qq.com/wiki/doc/api/native.php?chapter=9_18&index=7) [官方APP文档](https://pay.weixin.qq.com/wiki/doc/api/app/app.php?chapter=9_18&index=9) [官方H5文档](https://pay.weixin.qq.com/wiki/doc/api/H5.php?chapter=9_18&index=7) [官方小程序支付文档](https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_18&index=7)
   consumes:
     - application/xml
   produces:
@@ -13,9 +14,106 @@ post:
       in: body
       required: true
       schema:
-        $ref: '../../definitions/downloadfundflow.yaml#/downloadfundflow.request'
+        type: object
+        xml:
+          name: xml
+        required:
+          - appid
+          - mch_id
+          - nonce_str
+          - sign
+          - bill_date
+          - account_type
+        properties:
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888
+            maxLength: 32
+          mch_id:
+            type: string
+            description: 商户号
+            example: '1900000109'
+            maxLength: 32
+          nonce_str:
+            type: string
+            description: 随机字符串
+            example: 5K8264ILTKCH16CQ2502SI8ZNMTM67VS
+            maxLength: 32
+          sign:
+            type: string
+            description: 签名
+            example: C380BEC2BFD727A4B6845133519F3AD6
+            maxLength: 32
+          sign_type:
+            type: string
+            description: 签名类型
+            example: HMAC-SHA256
+            maxLength: 32
+            nullable: true
+          bill_date:
+            type: string
+            description: 资金账单日期
+            example: '20140603'
+            maxLength: 8
+          account_type:
+            type: string
+            description: 资金账户类型
+            example: Basic
+            maxLength: 8
+            enum:
+              - Basic
+              - Operation
+              - Fees
+          tar_type:
+            type: string
+            description: 压缩账单
+            example: GZIP
+            maxLength: 8
+            nullable: true
+            enum:
+              - GZIP
   responses:
     '200':
       description: ''
       schema:
-        $ref: '../../definitions/downloadfundflow.yaml#/downloadfundflow.response'
+        type: object
+        xml:
+          name: xml
+        required:
+          - return_code
+          - return_msg
+          - result_code
+          - err_code
+        properties:
+          return_code:
+            type: string
+            description: 返回状态码
+            example: SUCCESS
+            maxLength: 16
+            enum:
+              - SUCCESS
+              - FAIL
+          return_msg:
+            type: string
+            description: 返回信息
+            example: OK
+            maxLength: 128
+          result_code:
+            type: string
+            description: 业务结果
+            example: FAIL
+            maxLength: 16
+            enum:
+              - FAIL
+          err_code:
+            type: string
+            description: 错误代码
+            example: SYSTEMERROR
+            maxLength: 16
+          err_code_des:
+            type: string
+            description: 错误代码描述
+            example: 账单不存在
+            maxLength: 128
+            nullable: true

@@ -38,7 +38,6 @@ interface ResponseImmediateService
                             'mini_program_jump_info' => [
                                 'appid' => 'example_appid',
                                 'path' => 'example_path',
-                                'text' => 'example_text',
                             ],
                             'message_info' => [
                                 'content' => 'example_content',
@@ -61,7 +60,6 @@ interface ResponseImmediateService
                                 'mini_program_jump_info' => [
                                     'appid' => 'example_appid',
                                     'path' => 'example_path',
-                                    'text' => 'example_text',
                                 ],
                                 'message_info' => [
                                     'content' => 'example_content',
@@ -79,7 +77,6 @@ interface ResponseImmediateService
                             'mini_program_jump_info' => [
                                 'appid' => 'example_appid',
                                 'path' => 'example_path',
-                                'text' => 'example_text',
                             ],
                             'message_info' => [
                                 'content' => 'example_content',
@@ -101,17 +98,12 @@ interface ResponseImmediateService
                                 'mini_program_jump_info' => [
                                     'appid' => 'example_appid',
                                     'path' => 'example_path',
-                                    'text' => 'example_text',
                                 ],
                                 'message_info' => [
                                     'content' => 'example_content',
                                     'custom_data' => 'example_custom_data',
                                 ],
                                 'action_id' => 'example_action_id',
-                            ],
-                            'invalid_info' => [
-                                'expired_time' => '2015-05-20T13:29:35+08:00',
-                                'multi_clickable' => true,
                             ],
                         ],],
                         'button_layout' => 'LAYOUT_HORIZONTAL',
@@ -157,7 +149,6 @@ interface ResponseImmediateService
                             'mini_program_jump_info' => [
                                 'appid' => 'example_appid',
                                 'path' => 'example_path',
-                                'text' => 'example_text',
                             ],
                             'message_info' => [
                                 'content' => 'example_content',
@@ -180,7 +171,6 @@ interface ResponseImmediateService
                                 'mini_program_jump_info' => [
                                     'appid' => 'example_appid',
                                     'path' => 'example_path',
-                                    'text' => 'example_text',
                                 ],
                                 'message_info' => [
                                     'content' => 'example_content',
@@ -198,7 +188,6 @@ interface ResponseImmediateService
                             'mini_program_jump_info' => [
                                 'appid' => 'example_appid',
                                 'path' => 'example_path',
-                                'text' => 'example_text',
                             ],
                             'message_info' => [
                                 'content' => 'example_content',
@@ -220,17 +209,12 @@ interface ResponseImmediateService
                                 'mini_program_jump_info' => [
                                     'appid' => 'example_appid',
                                     'path' => 'example_path',
-                                    'text' => 'example_text',
                                 ],
                                 'message_info' => [
                                     'content' => 'example_content',
                                     'custom_data' => 'example_custom_data',
                                 ],
                                 'action_id' => 'example_action_id',
-                            ],
-                            'invalid_info' => [
-                                'expired_time' => '2015-05-20T13:29:35+08:00',
-                                'multi_clickable' => true,
                             ],
                         ],],
                         'button_layout' => 'LAYOUT_HORIZONTAL',

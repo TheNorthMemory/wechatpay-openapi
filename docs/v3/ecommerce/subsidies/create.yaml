@@ -5,7 +5,7 @@ post:
   tags:
     - 收付通∙补差
   summary: 请求补差API
-  description: 服务商下单的时候带上补差标识，微信订单支付成功并结算完成后，发起分账前，调用该口进行补差。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/subsidies/chapter3_1.shtml)
+  description: '服务商下单的时候带上补差标识，微信订单支付成功并结算完成后，发起分账前，调用该口进行补差。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/subsidies/chapter3_1.shtml)'
   parameters:
     - name: _
       in: body
@@ -39,7 +39,7 @@ post:
             description: 商户补差单号
             example: P20150806125347
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:
@@ -73,9 +73,11 @@ post:
             example: 10
           result:
             type: string
-            description: 补差单结果
-            example: SUCCESS
-            $ref: '../../../definitions/Enumerations.yaml#SubsidyState'
+            description: 补差单状态
+            enum:
+              - SUCCESS
+              - FAIL
+              - REFUND
           success_time:
             type: string
             format: rfc3339

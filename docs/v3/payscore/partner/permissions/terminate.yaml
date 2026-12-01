@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2024.06.18
+  x-last-updated-at: 2025.02.25
   x-role:
     - 服务商
   tags:
@@ -25,6 +25,7 @@ post:
           sub_openid:
             type: string
             description: 子商户公众号下openid
+            example: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
           service_id:
             type: string
             description: 服务ID

@@ -1,10 +1,11 @@
 post:
   x-last-updated-at: 2025.09.29
-  x-role: [电商平台]
+  x-role:
+    - 电商平台
   tags:
     - 收付通∙分账
   summary: 请求分账API
-  description: 微信订单支付成功后，由电商平台发起分账请求，将结算后的资金分给分账接收方。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/profitsharing/chapter3_1.shtml)
+  description: '微信订单支付成功后，由电商平台发起分账请求，将结算后的资金分给分账接收方。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/profitsharing/chapter3_1.shtml)'
   parameters:
     - $ref: '../../../definitions/Parameters.yaml#/HTTP_WECHATPAY_SERIAL'
     - name: _
@@ -49,8 +50,9 @@ post:
                 type:
                   type: string
                   description: 分账接收方类型
-                  example: MERCHANT_ID
-                  $ref: '../../../definitions/Enumerations.yaml#ProfitSharingReceiverType'
+                  enum:
+                    - MERCHANT_ID
+                    - PERSONAL_OPENID
                 receiver_account:
                   type: string
                   description: 分账接收方账号
@@ -72,7 +74,7 @@ post:
             type: boolean
             description: 是否分账完成
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:
@@ -99,7 +101,11 @@ post:
             description: 微信分账单号
             example: '6754760740201411110007865434'
           status:
-            $ref: '../../../definitions/Enumerations.yaml#ProfitSharingOrderState'
+            type: string
+            description: 分账单状态
+            enum:
+              - PROCESSING
+              - FINISHED
           receivers:
             type: array
             description: 分账接收方列表
@@ -124,7 +130,10 @@ post:
                 result:
                   type: string
                   description: 分账结果
-                  $ref: '../../../definitions/Enumerations.yaml#ProfitSharingResult'
+                  enum:
+                    - PENDING
+                    - SUCCESS
+                    - CLOSED
                 finish_time:
                   type: string
                   format: rfc3339
@@ -133,12 +142,16 @@ post:
                 fail_reason:
                   type: string
                   description: 分账失败原因
-                  $ref: '../../../definitions/Enumerations.yaml#ProfitSharingFailReason'
+                  enum:
+                    - ACCOUNT_ABNORMAL
+                    - NO_RELATION
+                    - RECEIVER_HIGH_RISK
                 type:
                   type: string
                   description: 分账接收方类型
-                  example: MERCHANT_ID
-                  $ref: '../../../definitions/Enumerations.yaml#ProfitSharingReceiverType'
+                  enum:
+                    - MERCHANT_ID
+                    - PERSONAL_OPENID
                 receiver_account:
                   type: string
                   description: 分账接收方账号
@@ -149,11 +162,12 @@ post:
                   example: '36011111111111111111111'
 get:
   x-last-updated-at: 2025.09.29
-  x-role: [电商平台]
+  x-role:
+    - 电商平台
   tags:
     - 收付通∙分账
   summary: 查询分账结果API
-  description: 发起分账请求后，可调用此接口查询分账结果 ;发起分账完结请求后，可调用此接口查询分账完结的结果。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/profitsharing/chapter3_2.shtml)
+  description: '发起分账请求后，可调用此接口查询分账结果 ;发起分账完结请求后，可调用此接口查询分账完结的结果。 [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/ecommerce/profitsharing/chapter3_2.shtml)'
   parameters:
     - name: sub_mchid
       in: query
@@ -174,7 +188,7 @@ get:
       description: 商户分账单号
       example: P20150806125346
   responses:
-    200:
+    "200":
       schema:
         type: object
         required:
@@ -202,7 +216,9 @@ get:
           status:
             type: string
             description: 分账单状态
-            $ref: '../../../definitions/Enumerations.yaml#ProfitSharingOrderState'
+            enum:
+              - PROCESSING
+              - FINISHED
           receivers:
             type: array
             description: 分账接收方列表
@@ -227,7 +243,10 @@ get:
                 result:
                   type: string
                   description: 分账结果
-                  $ref: '../../../definitions/Enumerations.yaml#ProfitSharingResult'
+                  enum:
+                    - PENDING
+                    - SUCCESS
+                    - CLOSED
                 finish_time:
                   type: string
                   format: rfc3339
@@ -236,12 +255,16 @@ get:
                 fail_reason:
                   type: string
                   description: 分账失败原因
-                  $ref: '../../../definitions/Enumerations.yaml#ProfitSharingFailReason'
+                  enum:
+                    - ACCOUNT_ABNORMAL
+                    - NO_RELATION
+                    - RECEIVER_HIGH_RISK
                 type:
                   type: string
                   description: 分账接收方类型
-                  example: MERCHANT_ID
-                  $ref: '../../../definitions/Enumerations.yaml#ProfitSharingReceiverType'
+                  enum:
+                    - MERCHANT_ID
+                    - PERSONAL_OPENID
                 receiver_account:
                   type: string
                   description: 分账接收方账号

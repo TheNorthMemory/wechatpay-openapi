@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2023.01.13
+  x-last-updated-at: 2024.11.18
   x-role:
     - 服务商
   tags:
@@ -42,6 +42,9 @@ get:
             type: string
             description: 企业类型
             example: CORPORATION
+            enum:
+              - CORPORATION #公司
+              - INDIVIDUAL #个体工商户
           company_name:
             type: string
             description: 公司名称
@@ -78,6 +81,9 @@ get:
             type: string
             description: 开票渠道
             example: JIAOWEI
+            enum:
+              - JIAOWEI #开票渠道
+              - NUONUO #开票渠道
           region_id:
             type: integer
             description: 行政区划代码

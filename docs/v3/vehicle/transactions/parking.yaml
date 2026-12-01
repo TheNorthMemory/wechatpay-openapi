@@ -5,7 +5,7 @@ post:
   tags:
     - 支付分∙停车服务
   summary: 扣费受理API
-  description: 商户请求扣费受理接口，会完成订单受理。微信支付进行异步扣款，支付完成后，会将订单支付结果发送给商户。 [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012534352) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012534427) [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3_partner/apis/chapter8_8_3.shtml)
+  description: '商户请求扣费受理接口，会完成订单受理。微信支付进行异步扣款，支付完成后，会将订单支付结果发送给商户。 [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012534352) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012534427) [官方文档](https://pay.weixin.qq.com/wiki/doc/apiv3_partner/apis/chapter8_8_3.shtml)'
   parameters:
     - name: _
       in: body
@@ -57,11 +57,11 @@ post:
           notify_url:
             type: string
             description: 回调通知url
-            example: https://yoursite.com/wxpay.html
+            example: 'https://yoursite.com/wxpay.html'
           profit_sharing:
             type: string
             description: 分账标识
-            example: 'Y'
+            example: Y
             enum:
               - Y
               - N
@@ -103,7 +103,16 @@ post:
                 description: 车牌号
                 example: 粤B888888
               plate_color:
-                $ref: '../../../definitions/Enumerations.yaml#/VehiclePlateColor'
+                type: string
+                description: 车牌颜色
+                example: BLUE
+                enum:
+                  - BLUE
+                  - GREEN
+                  - YELLOW
+                  - BLACK
+                  - WHITE
+                  - LIMEGREEN
               start_time:
                 type: string
                 description: 入场时间
@@ -125,7 +134,7 @@ post:
                 description: 停车场设备id
                 example: '12313'
   responses:
-    '200':
+    "200":
       schema:
         type: object
         required:
@@ -195,7 +204,7 @@ post:
           user_repaid:
             type: string
             description: 用户是否已还款
-            example: 'Y'
+            example: Y
             enum:
               - Y
               - N
@@ -231,7 +240,16 @@ post:
                 description: 车牌号
                 example: 粤B888888
               plate_color:
-                $ref: '../../../definitions/Enumerations.yaml#/VehiclePlateColor'
+                type: string
+                description: 车牌颜色
+                example: BLUE
+                enum:
+                  - BLUE
+                  - GREEN
+                  - YELLOW
+                  - BLACK
+                  - WHITE
+                  - LIMEGREEN
               start_time:
                 type: string
                 description: 入场时间

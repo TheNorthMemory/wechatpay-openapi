@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2024.11.14
+  x-last-updated-at: 2026.12.04
   tags:
     - APIv2∙资金应用∙分账
   summary: 删除分账接收方
@@ -28,6 +28,11 @@ post:
             type: string
             description: 商户号
             example: '1900000100'
+            maxLength: 32
+          brand_mch_id:
+            type: string
+            description: 品牌主商户号
+            example: '1900000109'
             maxLength: 32
           sub_mch_id:
             type: string

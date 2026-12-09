@@ -73,6 +73,16 @@ post:
                 type: string
                 description: 货币类型
                 example: CNY
+          limit_pay:
+            type: string
+            x-availability: true
+            description: 指定支付方式
+            example: no_credit
+            enum:
+              - no_balance
+              - no_credit
+              - no_debit
+              - balance_only
           scene_info:
             type: object
             description: 场景信息

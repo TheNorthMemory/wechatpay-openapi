@@ -30,6 +30,7 @@ interface Codepay
                 'total' => 100,
                 'currency' => 'CNY',
             ],
+            'limit_pay' => 'no_credit',
             'scene_info' => [
                 'device_id' => '013467007045764',
                 'device_ip' => '128.0.0.1',
@@ -76,6 +77,7 @@ interface Codepay
                 'total' => 100,
                 'currency' => 'CNY',
             ],
+            'limit_pay' => 'no_credit',
             'scene_info' => [
                 'device_id' => '013467007045764',
                 'device_ip' => '128.0.0.1',

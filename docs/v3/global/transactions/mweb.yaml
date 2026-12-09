@@ -79,8 +79,14 @@ post:
               - MWEB
           limit_pay:
             type: string
+            x-availability: true
             description: 指定支付方式
             example: no_credit
+            enum:
+              - no_balance
+              - no_credit
+              - no_debit
+              - balance_only
           time_start:
             type: string
             description: 交易起始时间

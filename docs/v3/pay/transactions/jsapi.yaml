@@ -57,6 +57,16 @@ post:
                 description: 货币类型
                 example: CNY
             description: 订单金额
+          limit_pay:
+            type: string
+            x-availability: true
+            description: 指定支付方式
+            example: no_credit
+            enum:
+              - no_balance
+              - no_credit
+              - no_debit
+              - balance_only
           time_expire:
             type: string
             format: rfc3339

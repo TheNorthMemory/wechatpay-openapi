@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.03.21
+  x-last-updated-at: 2026.12.07
   x-role:
     - 直连模式
     - 机构模式
@@ -91,6 +91,32 @@ post:
                 type: string
                 description: 商户端设备IP
                 example: 128.0.0.1
+          detail:
+            type: object
+            description: 商品信息
+            required:
+              - goods_detail
+            properties:
+              goods_detail:
+                type: array
+                description: 商品列表
+                items:
+                  type: object
+                  required:
+                    - quantity
+                  properties:
+                    goods_name:
+                      type: string
+                      description: 商品名称
+                      example: iPhone6s 16G
+                    quantity:
+                      type: integer
+                      description: 商品数量
+                      example: 1
+                    category:
+                      type: string
+                      description: 商品种类
+                      example: FOOD_BEVERAGE ; 50201700
   responses:
     '200':
       schema:
@@ -105,6 +131,7 @@ post:
           - trade_state_desc
           - payer
           - amount
+          - merchant_category_code
         properties:
           mchid:
             type: string
@@ -172,6 +199,10 @@ post:
             type: string
             description: 交易状态描述
             example: 支付失败，请重新下单支付
+          merchant_category_code:
+            type: string
+            description: MCC码
+            example: '1011'
           payer:
             type: object
             description: 支付者

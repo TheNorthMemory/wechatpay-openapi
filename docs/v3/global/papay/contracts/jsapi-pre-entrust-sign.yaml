@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.03.21
+  x-last-updated-at: 2026.10.29
   x-role:
     - 直连模式
     - 机构模式
@@ -26,10 +26,6 @@ post:
             type: string
             description: 机构appid
             example: wx8888888888888888
-          sp_mchid:
-            type: string
-            description: 机构商户号
-            example: '3200000001'
           sub_appid:
             type: string
             description: 子商户应用ID

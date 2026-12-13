@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2025.01.07
+  x-last-updated-at: 2026.12.07
   x-role:
     - 直连模式
     - 机构模式
@@ -8,18 +8,18 @@ get:
   summary: 查询订单(微信支付订单号)
   description: 该接口提供所有微信支付订单的查询，商户可以通过查询订单接口主动查询订单状态，完成下一步的业务逻辑。 [官方文档](https://pay.weixin.qq.com/wiki/doc/api_external/ch/apis/chapter5_1_8.shtml)
   parameters:
-    - name: sub_mchid
-      in: query
-      required: true
-      type: string
-      description: 子商户号
-      example: '1900000109'
     - name: transaction_id
       in: path
       required: true
       type: string
       description: 微信支付订单号
       example: '1217752501201407033233368018'
+    - name: sub_mchid
+      in: query
+      required: true
+      type: string
+      description: 子商户号
+      example: '1900000109'
   responses:
     '200':
       schema:
@@ -39,6 +39,7 @@ get:
           - trade_state_desc
           - payer
           - amount
+          - merchant_category_code
         properties:
           mchid:
             type: string
@@ -98,10 +99,21 @@ get:
             type: string
             description: 交易状态
             example: SUCCESS
+            enum:
+              - SUCCESS #支付成功
+              - REFUND #转入退款
+              - NOTPAY #未支付
+              - CLOSED #已关闭
+              - PAYERROR #支付失败
+              - USERPAYING #用户支付中
           trade_state_desc:
             type: string
             description: 交易状态描述
             example: 支付失败，请重新下单支付
+          merchant_category_code:
+            type: string
+            description: MCC码
+            example: '1011'
           payer:
             type: object
             description: 支付者
@@ -157,6 +169,18 @@ get:
                     type: integer
                     description: 汇率值
                     example: 80000000
+          scene_info:
+            type: object
+            description: 场景信息
+            properties:
+              device_id:
+                type: string
+                description: 商户端设备
+                example: '013467007045764'
+              device_ip:
+                type: string
+                description: 商户端设备IP
+                example: 128.0.0.1
           promotion_detail:
             type: array
             description: 优惠功能

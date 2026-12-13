@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.12.03
+  x-last-updated-at: 2026.12.07
   x-role:
     - 直连商户
     - 服务商
@@ -82,4 +82,8 @@ post:
           card_id:
             type: string
             description: 卡券模板id
+            example: p4gLgvn_cxVCQez17kaBJnZHPcXs
+          special_fapiao_card_id:
+            type: string
+            description: 专用发票卡券模板ID
             example: p4gLgvn_cxVCQez17kaBJnZHPcXs

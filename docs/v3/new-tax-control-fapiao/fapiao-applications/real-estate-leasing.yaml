@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2026.11.05
+  x-last-updated-at: 2026.12.02
   x-role:
     - 服务商
     - 渠道商
@@ -308,6 +308,14 @@ post:
                 type: string
                 description: 发票备注
                 example: 备注
+              subtract_tax_levy_code:
+                type: string
+                description: 减按征税代码类型
+                enum:
+                  - PERSONAL_HOUSE_RENTAL #个人出租住房
+                  - HOUSE_RENTAL #住房租赁
+                  - PRIOR_3_PERCENT_INVOICE_CORRECTION #前期已开具3%征收率的发票，发生销售折让、中止或者退回等情形需要开具3%征收率的红字发票，或者开票有误需要重新开具3%征收率的发票
+                  - WAIVE_1_PERCENT_REDUCED_RATE #因为实际经营业务需要，放弃享受减按1%征收率征收增值税政策
   responses:
     '202':
       schema: {}

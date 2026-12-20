@@ -23,6 +23,7 @@ post:
           - sub_mchid
           - post_payments
           - total_amount
+          - appid
         properties:
           service_id:
             type: string
@@ -136,5 +137,9 @@ post:
             type: string
             description: 订单优惠标记
             example: goods_tag
+          appid:
+            type: string
+            description: 公众号ID
+            example: wxd678efh567hg6787
   responses:
     '204': {}

@@ -22,6 +22,7 @@ post:
           - service_id
           - sub_mchid
           - reason
+          - appid
         properties:
           service_id:
             type: string
@@ -35,5 +36,9 @@ post:
             type: string
             description: 撤销原因
             example: 用户投诉
+          appid:
+            type: string
+            description: 公众号ID
+            example: wxd678efh567hg6787
   responses:
     '204': {}

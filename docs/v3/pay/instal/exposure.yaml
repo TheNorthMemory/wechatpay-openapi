@@ -34,10 +34,15 @@ post:
               - OPENID #普通商户的OpenID
               - SP_OPENID #服务商的OpenID
               - SUB_OPENID #子商户的OpenID
+              - OAID #开放匿名设备标识符
           openid:
             type: string
             description: 用户标识
             example: '123456789'
+          oaid:
+            type: string
+            description: 开放匿名设备标识符
+            example: 6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d
   responses:
     '200':
       schema:

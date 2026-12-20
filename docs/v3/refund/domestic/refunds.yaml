@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2026.01.09
+  x-last-updated-at: 2026.12.10
   x-role:
     - 直连商户
     - 服务商
@@ -89,12 +89,6 @@ post:
                 type: string
                 description: 退款币种
                 example: CNY
-              account:
-                type: string
-                description: 出资账户类型
-              amount:
-                type: integer
-                description: 出资金额
           goods_detail:
             type: array
             description: 退款商品
@@ -271,12 +265,6 @@ post:
                 type: number
                 description: 手续费退款金额
                 example: 100
-              account:
-                type: string
-                description: 出资账户类型
-              amount:
-                type: integer
-                description: 出资金额
           promotion_detail:
             type: array
             description: 优惠退款信息
@@ -350,18 +338,3 @@ post:
                         type: integer
                         description: 商品退货数量
                         example: 1
-                wechatpay_goods_id:
-                  type: string
-                  description: 微信侧商品编码
-                goods_name:
-                  type: string
-                  description: 商品名称
-                unit_price:
-                  type: integer
-                  description: 商品单价
-                refund_quantity:
-                  type: integer
-                  description: 商品退货数量
-                merchant_goods_id:
-                  type: string
-                  description: 商户侧商品编码

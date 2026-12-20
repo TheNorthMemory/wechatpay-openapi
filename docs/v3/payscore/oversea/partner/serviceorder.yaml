@@ -282,6 +282,10 @@ post:
                   type: integer
                   description: 优惠数量
                   example: 2
+                amount:
+                  type: integer
+                  description: 优惠金额
+                  example: 100
           risk_fund:
             type: object
             description: 订单风险金

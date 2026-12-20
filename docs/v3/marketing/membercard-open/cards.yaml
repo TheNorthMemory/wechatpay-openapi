@@ -768,27 +768,23 @@ get:
                     can_modify_after_activate:
                       type: boolean
                       description: 是否允许修改
+                    additional_statement:
+                      type: object
+                      description: 商户补充声明
+                      properties:
+                        title:
+                          type: string
+                          description: 标题
+                        url:
+                          type: string
+                          description: 跳转URL
+                        appid:
+                          type: string
+                          description: 跳转小程序AppID
+                        path:
+                          type: string
+                          description: 跳转小程序path
                   description: 开卡信息
-                additional_statement:
-                  type: object
-                  properties:
-                    title:
-                      type: string
-                      description: 标题
-                      example: xxx会员卡使用须知
-                    url:
-                      type: string
-                      description: 跳转url
-                      example: 'https://xxx.111.com'
-                    appid:
-                      type: string
-                      description: 跳转小程序appid
-                      example: wxea9c30890f48d5ae
-                    path:
-                      type: string
-                      description: 跳转小程序path
-                      example: pages/statement/statement
-                  description: 商户补充声明
                 need_dynamic_code:
                   type: boolean
                   description: 是否启用动态码

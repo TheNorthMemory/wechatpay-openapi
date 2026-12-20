@@ -183,19 +183,19 @@ post:
                 description: 收款明细列表
                 items:
                   type: object
-                  properties: {}
-              amount:
-                type: integer
-                description: 单笔收款金额
-              paid_type:
-                type: string
-                description: 收款成功渠道
-              paid_time:
-                type: string
-                description: 收款成功时间
-              transaction_id:
-                type: string
-                description: 微信支付交易单号
+                  properties:
+                    amount:
+                      type: integer
+                      description: 单笔收款金额
+                    paid_type:
+                      type: string
+                      description: 收款成功渠道
+                    paid_time:
+                      type: string
+                      description: 收款成功时间
+                    transaction_id:
+                      type: string
+                      description: 微信支付交易单号
           time_range:
             type: object
             description: 服务时间

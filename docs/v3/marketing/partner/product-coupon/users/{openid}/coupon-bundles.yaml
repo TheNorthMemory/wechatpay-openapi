@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.11.20
+  x-last-updated-at: 2026.12.18
   x-role:
     - 服务商
   tags:
@@ -62,15 +62,6 @@ post:
                   enum:
                     - MEMBER
                     - MEMBER_ACTIVITY
-              member_tag_info:
-                type: object
-                required:
-                  - member_card_id
-                description: 会员标签信息
-                properties:
-                  member_card_id:
-                    type: string
-                    description: 会员卡模板ID
   responses:
     '200':
       schema:
@@ -884,15 +875,6 @@ post:
                         enum:
                           - MEMBER
                           - MEMBER_ACTIVITY
-                    member_tag_info:
-                      type: object
-                      description: 会员标签信息
-                      required:
-                        - member_card_id
-                      properties:
-                        member_card_id:
-                          type: string
-                          description: 会员卡模板ID
                 brand_id:
                   type: string
                   description: 品牌ID

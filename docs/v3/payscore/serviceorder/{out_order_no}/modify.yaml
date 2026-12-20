@@ -326,7 +326,19 @@ post:
                             description: 单品列表
                             items:
                               type: object
-                              properties: {}
+                              properties:
+                                quantity:
+                                  type: integer
+                                  description: 商品数量
+                                unit_price:
+                                  type: integer
+                                  description: 商品价格
+                                discount_amount:
+                                  type: integer
+                                  description: 商品优惠金额
+                                goods_remark:
+                                  type: string
+                                  description: 商品备注
                           quantity:
                             type: integer
                             description: 商品数量
@@ -339,18 +351,6 @@ post:
                           goods_remark:
                             type: string
                             description: 商品备注
-              amount:
-                type: integer
-                description: 单笔收款金额
-              paid_type:
-                type: string
-                description: 收款成功渠道
-              paid_time:
-                type: string
-                description: 收款成功时间
-              transaction_id:
-                type: string
-                description: 微信支付交易单号
               promotion_detail:
                 type: array
                 description: 优惠功能
@@ -385,18 +385,6 @@ post:
                 description: 单品列表
                 items:
                   type: string
-              quantity:
-                type: integer
-                description: 商品数量
-              unit_price:
-                type: integer
-                description: 商品价格
-              discount_amount:
-                type: integer
-                description: 商品优惠金额
-              goods_remark:
-                type: string
-                description: 商品备注
           time_range:
             type: object
             description: 服务时间

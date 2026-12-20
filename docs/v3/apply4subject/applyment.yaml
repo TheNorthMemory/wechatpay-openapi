@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.01.09
+  x-last-updated-at: 2026.12.14
   x-role:
     - 从业机构
     - 渠道商
@@ -450,6 +450,15 @@ post:
                 items:
                   type: string
                   description: 待确认商户号
+              business_addition_pics:
+                type: array
+                description: 补充材料
+                items:
+                  type: string
+              business_addition_msg:
+                type: string
+                description: 补充说明
+                example: example_business_addition_msg
   responses:
     "200":
       schema:

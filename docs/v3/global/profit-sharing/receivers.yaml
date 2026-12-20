@@ -151,12 +151,18 @@ post:
             enum:
               - PARTNERSHIP_NOT_SUPPORTED #合作关系不支持，分账接收方合作关系不支持分账
               - DEFAULT_ERROR #默认错误，
+          fail_description:
+            type: string
+            description: 添加接收方失败的原因描述
+            example: 合作证书没有盖章，也不是原始版本的彩色扫描件。
           application_file_id:
             type: string
+            format: MediaId
             description: 增加分账接收方申请函文件ID
             example: de851a06-5a38-9d31-a102-275a17c477de
           partnership_file_id:
             type: string
+            format: MediaId
             description: 分账方与接收方合作关系证明文件ID
             example: de851a06-5a38-9d31-a102-275a17c477de
 delete:

@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2026.01.14
+  x-last-updated-at: 2026.12.16
   x-role:
     - 机构模式
   tags:
@@ -189,10 +189,10 @@ post:
             type: object
             description: H5申请资料
             required:
-              - h5_website_url
+              - website_url
               - domains
             properties:
-              h5_website_url:
+              website_url:
                 type: string
                 nullable: true
                 description: H5经营网址

@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.01.07
+  x-last-updated-at: 2026.12.07
   x-role:
     - 直连模式
     - 机构模式
@@ -69,7 +69,6 @@ post:
           - appid
           - mchid
           - state
-          - out_trade_no
           - transaction_id
           - modify_time
         properties:
@@ -92,10 +91,6 @@ post:
               - SUCCESS #申报成功
               - FAIL #申报失败
               - EXCEPT #海关接口异常
-          out_trade_no:
-            type: string
-            description: 商户订单号
-            example: '20150806125346'
           transaction_id:
             type: string
             description: 微信订单号

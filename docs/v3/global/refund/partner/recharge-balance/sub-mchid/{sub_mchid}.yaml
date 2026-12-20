@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2025.01.02
+  x-last-updated-at: 2026.10.29
   x-role:
     - 机构模式
   tags:
@@ -27,5 +27,5 @@ get:
             example: 888
           currency:
             type: string
-            description: 货币类型
-            example: KHD
+            description: 币种
+            example: HKD

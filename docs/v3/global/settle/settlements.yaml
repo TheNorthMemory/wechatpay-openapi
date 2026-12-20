@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2025.04.01
+  x-last-updated-at: 2026.12.07
   x-role:
     - 直连模式
     - 机构模式
@@ -86,8 +86,6 @@ get:
                     - settled
                     - unsettle
                     - currency
-                    - pay
-                    - refund
                     - net
                     - fee
                   properties:
@@ -103,14 +101,6 @@ get:
                       type: string
                       description: 结算币种
                       example: HKD
-                    pay:
-                      type: integer
-                      description: 支付金额
-                      example: 123
-                    refund:
-                      type: integer
-                      description: 退款金额
-                      example: 123
                     net:
                       type: integer
                       description: 支付净额

@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2026.11.27
+  x-last-updated-at: 2026.12.07
   x-role:
     - 直连模式
     - 机构模式
@@ -52,6 +52,7 @@ post:
           out_trade_no:
             type: string
             description: 商户订单号
+            example: '1217752501201407033233368018'
           out_refund_no:
             type: string
             description: 商户退款单号
@@ -102,6 +103,12 @@ post:
             type: string
             description: 退款通知地址
             example: https://www.weixin.qq.com/wxpay/pay.php
+          source:
+            type: string
+            description: 退款资金来源
+            enum:
+              - REFUND_SOURCE_UNSETTLED_FUNDS #未结算资金退款（默认使用未结算资金退款）
+              - REFUND_SOURCE_RECHARGE_FUNDS #可用余额退款
   responses:
     '200':
       schema:
@@ -133,6 +140,8 @@ post:
               - payer_refund
               - payer_currency
               - exchange_rate
+              - settlement_refund
+              - settlement_currency
             properties:
               refund:
                 type: integer
@@ -165,6 +174,33 @@ post:
                     type: integer
                     description: 汇率值
                     example: 8000000
+              settlement_refund:
+                type: integer
+                description: 结算币种退款金额
+                example: 888
+              settlement_currency:
+                type: string
+                description: 结算币种
+                example: HKD
+              from:
+                type: array
+                description: 退款出资来源及金额
+                items:
+                  type: object
+                  required:
+                    - fund_source
+                    - amount
+                  properties:
+                    fund_source:
+                      type: string
+                      description: 出资来源
+                      enum:
+                        - FUNDS_REFUNDABLE_BALANCE #可垫付退款余额
+                        - ORDER_REFUNDABLE_BALANCE #订单未分可退余额
+                    amount:
+                      type: integer
+                      description: 出资金额
+                      example: 888
           detail:
             type: object
             description: 优惠退款详情
@@ -203,7 +239,7 @@ post:
                 description: 货币类型
                 example: CNY
 get:
-  x-last-updated-at: 2026.11.27
+  x-last-updated-at: 2026.12.07
   x-role:
     - 直连模式
     - 机构模式
@@ -350,7 +386,6 @@ get:
                   example: REFUND_SOURCE_UNSETTLED_FUNDS
                   enum:
                     - REFUND_SOURCE_UNSETTLED_FUNDS
-                    - REFUND_SOURCE_REchARGE_FUNDS
                     - REFUND_SOURCE_RECHARGE_FUNDS #可用余额退款
                 success_time:
                   type: string
@@ -436,42 +471,43 @@ get:
                             type: integer
                             description: 出资金额
                             example: 888
-                refund_detail:
-                  type: object
+                detail:
+                  type: array
                   description: 优惠退款详情
-                  required:
+                  items:
+                    type: object
+                    required:
                     - promotion_id
                     - currency
-                  properties:
-                    promotion_id:
-                      type: string
-                      description: 券ID
-                      example: '109519'
-                    scope:
-                      type: string
-                      description: 优惠范围
-                      enum:
-                        - GLOBAL
-                        - SINGLE
-                    type:
-                      type: string
-                      description: 优惠类型
-                      example: DISCOUNT
-                      enum:
-                        - COUPON
-                        - DISCOUNT
-                    amount:
-                      type: integer
-                      description: 优惠券面额
-                      example: 5
-                    refund_amount:
-                      type: integer
-                      description: 优惠券退款额
-                      example: 5
-                    currency:
-                      type: string
-                      description: 货币类型
-                      example: CNY
+                    properties:
+                      promotion_id:
+                        type: string
+                        description: 券ID
+                        example: '109519'
+                      scope:
+                        type: string
+                        description: 优惠范围
+                        enum:
+                          - GLOBAL #全场代金券
+                          - SINGLE #单品优惠
+                      type:
+                        type: string
+                        description: 优惠类型
+                        enum:
+                          - COUPON #代金券，需要走结算资金的充值型代金券,（境外商户券币种与支付币种一致）
+                          - DISCOUNT #优惠券，不走结算资金的免充值型优惠券，（境外商户券币种与标价币种一致
+                      amount:
+                        type: integer
+                        description: 优惠券面额
+                        example: 5
+                      refund_amount:
+                        type: integer
+                        description: 优惠券退款额
+                        example: 5
+                      currency:
+                        type: string
+                        description: 货币类型
+                        example: CNY
           total_num:
             type: integer
             description: 订单总退款次数

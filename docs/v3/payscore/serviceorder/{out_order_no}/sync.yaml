@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2024.12.10
+  x-last-updated-at: 2026.12.23
   x-role:
     - 普通商户
   tags:
@@ -85,10 +85,19 @@ post:
             type: string
             description: 服务订单状态
             example: CREATED
+            enum:
+              - CREATED #商户已创建服务订单
+              - DOING #服务订单进行中
+              - DONE #服务订单完成(终态)
+              - REVOKED #商户取消服务订单(终态)
+              - EXPIRED #服务订单已失效，"商户已创建服务订单"状态超过30天未变动，则订单失效(终态)
           state_description:
             type: string
             description: 订单状态说明
             example: MCH_COMPLETE
+            enum:
+              - USER_CONFIRM #用户已确认状态，表示用户成功确认订单后所处状态
+              - MCH_COMPLETE #商户已完结状态，指商户调用完结接口成功后至扣款成功前的状态
           post_payments:
             type: array
             description: 后付费项目
@@ -140,6 +149,10 @@ post:
                 type: string
                 description: 风险名称
                 example: DEPOSIT
+                enum:
+                  - DEPOSIT #代表押金
+                  - ADVANCE #代表预付款
+                  - CASH_DEPOSIT #代表保证金
               amount:
                 type: number
                 description: 风险金额
@@ -166,6 +179,9 @@ post:
                 type: string
                 description: 收款状态
                 example: USER_PAID
+                enum:
+                  - USER_PAYING #待支付
+                  - USER_PAID #已支付
               total_amount:
                 type: number
                 description: 总收款金额
@@ -187,15 +203,22 @@ post:
                     amount:
                       type: integer
                       description: 单笔收款金额
+                      example: 10000
                     paid_type:
                       type: string
                       description: 收款成功渠道
+                      example: NEWTON
+                      enum:
+                        - NEWTON #微信支付分渠道，通过微信支付分渠道自动扣款或用户在支付分订单页主动支付后返回
+                        - MCH #商户渠道，用户通过其他渠道支付后，商户调用本接口成功后返回
                     paid_time:
                       type: string
                       description: 收款成功时间
+                      example: '20091225091210'
                     transaction_id:
                       type: string
                       description: 微信支付交易单号
+                      example: '15646546545165651651'
           time_range:
             type: object
             description: 服务时间

@@ -34,6 +34,9 @@ post:
             type: string
             description: 完成结果
             example: SUCCESS
+            enum:
+              - SUCCESS #注销并解管成功
+              - FAIL #注销并解管失败（理论上不应该返回）
           finish_time:
             type: string
             format: rfc3339

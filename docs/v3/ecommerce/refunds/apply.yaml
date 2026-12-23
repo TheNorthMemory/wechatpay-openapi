@@ -167,6 +167,9 @@ post:
                       type: string
                       description: 出资账户类型
                       example: AVAILABLE
+                      enum:
+                        - AVAILABLE #可用余额
+                        - UNAVAILABLE #不可用余额
                     amount:
                       type: number
                       description: 出资金额

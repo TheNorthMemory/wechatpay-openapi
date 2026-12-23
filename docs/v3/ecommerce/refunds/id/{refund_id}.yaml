@@ -83,6 +83,7 @@ get:
               - CLOSE
               - PROCESSING
               - ABNORMAL
+              - CLOSED #退款关闭
           amount:
             type: object
             description: 退款金额信息
@@ -183,3 +184,4 @@ get:
               - OPERATION
               - BASIC
               - ECNY_BASIC
+              - UNAVAILABLE #不可用余额

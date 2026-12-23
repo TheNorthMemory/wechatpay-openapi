@@ -188,6 +188,7 @@ post:
                       - FOREIGN_RESIDENT
                       - OVERSEA_PASSPORT
                       - PHONE_NUMBER
+                      - TAIWAN_COMPATRIOT_PERMIT #台胞证
                   number:
                     type: string
                     format: base64

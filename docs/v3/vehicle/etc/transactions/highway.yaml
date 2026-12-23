@@ -82,6 +82,9 @@ post:
                 type: string
                 description: 车辆类型
                 example: CAR
+                enum:
+                  - CAR #客车
+                  - TRUCK #货车
               entrance:
                 type: string
                 description: 入口名称
@@ -252,6 +255,9 @@ post:
                   type: string
                   description: 优惠范围
                   example: SINGLE
+                  enum:
+                    - GLOBAL #全场代金券
+                    - SINGLE #单品优惠
                 type:
                   type: string
                   description: 优惠类型

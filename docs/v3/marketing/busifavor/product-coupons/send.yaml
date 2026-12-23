@@ -46,6 +46,7 @@ post:
             enum:
               - NORMAL
               - MEMBER
+              - MEMBER_ACTIVITY #会员活动
           member_card_id:
             type: string
             description: 会员卡ID

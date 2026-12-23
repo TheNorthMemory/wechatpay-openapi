@@ -76,6 +76,9 @@ get:
             type: string
             description: 授权状态
             example: UNAVAILABLE
+            enum:
+              - AVAILABLE #用户已授权服务(用户当前授权服务)
+              - UNAVAILABLE #用户未授权服务(用户授权过服务后面解除了授权)
           notify_url:
             type: string
             description: 授权通知地址

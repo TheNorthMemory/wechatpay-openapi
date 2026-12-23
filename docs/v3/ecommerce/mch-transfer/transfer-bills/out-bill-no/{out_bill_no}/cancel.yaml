@@ -52,6 +52,9 @@ post:
             type: string
             description: 单据状态
             example: CANCELING
+            enum:
+              - CANCELING #撤销中
+              - CANCELLED #已撤销
           update_time:
             type: string
             description: 状态变更时间

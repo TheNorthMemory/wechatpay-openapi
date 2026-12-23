@@ -398,6 +398,7 @@ post:
                     - USER_FORM_FLAG_ADDRESS
                     - USER_FORM_FLAG_EMAIL
                     - USER_FORM_FLAG_CITY
+                    - USER_FORM_FLAG_IDENTITY #身份证
                 example:
                   - USER_FORM_FLAG_MOBILE
               custom_field_list:
@@ -468,9 +469,15 @@ post:
               member_price_title:
                 type: string
                 description: 会员专享价标题
+                enum:
+                  - MEMBER_PRICE #用户会员卡详情页会员优惠栏目中的会员专享价的标题显示为“会员价”
+                  - MEMBER_ACTIVITY #用户会员卡详情页会员优惠栏目中的会员专享价的标题显示为“会员活动”
               favor_module_title:
                 type: string
                 description: 会员优惠栏目名称
+                enum:
+                  - FAVOR #用户会员卡详情页优惠栏目的名称显示为“会员优惠”
+                  - VIP #用户会员卡详情页优惠栏目的名称显示为“会员专享”
             description: 会员优惠
           service_modules:
             type: array
@@ -500,7 +507,7 @@ post:
             type: boolean
             description: 是否启用动态码
 get:
-  x-last-updated-at: 2024.11.18
+  x-last-updated-at: 2026.12.23
   x-role:
     - 直连商户
     - 服务商
@@ -768,23 +775,27 @@ get:
                     can_modify_after_activate:
                       type: boolean
                       description: 是否允许修改
-                    additional_statement:
-                      type: object
-                      description: 商户补充声明
-                      properties:
-                        title:
-                          type: string
-                          description: 标题
-                        url:
-                          type: string
-                          description: 跳转URL
-                        appid:
-                          type: string
-                          description: 跳转小程序AppID
-                        path:
-                          type: string
-                          description: 跳转小程序path
                   description: 开卡信息
                 need_dynamic_code:
                   type: boolean
                   description: 是否启用动态码
+                additional_statement:
+                  type: object
+                  description: 商户补充声明
+                  properties:
+                    title:
+                      type: string
+                      description: 标题
+                      example: xxx会员卡使用须知
+                    url:
+                      type: string
+                      description: 跳转URL
+                      example: https://xxx.111.com
+                    appid:
+                      type: string
+                      description: 跳转小程序AppID
+                      example: wxea9c30890f48d5ae
+                    path:
+                      type: string
+                      description: 跳转小程序path
+                      example: pages/statement/statement

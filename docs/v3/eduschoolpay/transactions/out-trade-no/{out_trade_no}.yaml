@@ -63,6 +63,11 @@ get:
             type: string
             description: 交易状态
             example: SUCCESS
+            enum:
+              - REFUND #转入退款
+              - ACCEPTED #已受理，未支付
+              - PAY_FAIL #支付失败(其他原因，如银行返回失败)
+              - PAY_BACK #用户归还欠款（仅当本单由微信支付预先垫付资金，即 `bank_type=BPA` 时有可能发生）
           trade_state_desc:
             type: string
             description: 交易状态描述
@@ -151,6 +156,9 @@ get:
                   type: string
                   description: 优惠范围
                   example: GLOBALSINGLE
+                  enum:
+                    - GLOBAL #全场代金券
+                    - SINGLE #单品优惠
                 type:
                   type: string
                   description: 优惠类型

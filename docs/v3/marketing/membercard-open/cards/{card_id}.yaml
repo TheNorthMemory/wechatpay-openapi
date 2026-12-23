@@ -195,6 +195,7 @@ get:
                     - USER_FORM_FLAG_ADDRESS
                     - USER_FORM_FLAG_EMAIL
                     - USER_FORM_FLAG_CITY
+                    - USER_FORM_FLAG_IDENTITY #用户开卡时填写身份证
                 example:
                   - USER_FORM_FLAG_MOBILE
               custom_field_list:

@@ -26,6 +26,9 @@ post:
             type: string
             description: 激活类型
             example: AUTO_ACTIVATE
+            enum:
+              - AUTO_ACTIVATE #一键自动激活。用户点击开卡时，平台完成激活，并将用户授权的信息通过事件通知回调商家服务器
+              - JUMP_ACTIVATE #跳转激活。用户点击开卡时可跳转至商家h5/小程序，并将用户授权的信息及code加密传至商家h5/小程序，商家解密后可根据自由业务规则调用激活接口完成会员激活
           navigate_back_previous_page:
             type: boolean
             description: 设置用户在开卡完成后，是否返回拉起开卡组件的商家页面

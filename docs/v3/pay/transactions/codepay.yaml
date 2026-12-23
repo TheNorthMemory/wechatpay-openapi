@@ -261,10 +261,16 @@ post:
                   type: string
                   description: 优惠范围
                   example: GLOBAL
+                  enum:
+                    - GLOBAL #全场代金券
+                    - SINGLE #单品优惠
                 type:
                   type: string
                   description: 优惠类型
                   example: CASH
+                  enum:
+                    - CASH #充值型代金券
+                    - NOCASH #免充值型代金券
                 amount:
                   type: number
                   description: 优惠券面额

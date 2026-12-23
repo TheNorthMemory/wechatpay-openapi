@@ -146,10 +146,16 @@ get:
                   type: string
                   description: 优惠范围
                   example: SINGLE
+                  enum:
+                    - GLOBAL #全场代金
+                    - SINGLE #单品优惠
                 type:
                   type: string
                   description: 优惠类型
                   example: DISCOUNT
+                  enum:
+                    - COUPON #代金券，需要走结算资金的充值型代金券,（境外商户券币种与支付币种一致）
+                    - DISCOUNT #优惠券，不走结算资金的免充值型优惠券，（境外商户券币种与标价币种一致）
                 activity_id:
                   type: string
                   description: 活动ID

@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2024.11.18
+  x-last-updated-at: 2026.12.23
   x-role:
     - 直连商户
     - 服务商
@@ -71,6 +71,7 @@ get:
               - EXPIRE
               - UNAVAILABLE
               - DELETE
+              - IMPORTED #会员身份已通过手机号或OpenID导入，但用户未领取到微信卡包
           user_information:
             type: object
             properties:

@@ -156,6 +156,9 @@ post:
                       type: string
                       description: 出资账户类型
                       example: AVAILABLE
+                      enum:
+                        - AVAILABLE #可用余额
+                        - UNAVAILABLE #不可用余额
                     amount:
                       type: number
                       description: 出资金额
@@ -208,10 +211,16 @@ post:
                   type: string
                   description: 优惠范围
                   example: GLOBAL
+                  enum:
+                    - GLOBAL #全场代金券-以订单整体可优惠的金额为优惠门槛的代金券
+                    - SINGLE #单品优惠-以订单中具体某个单品的总金额为优惠门槛的代金券
                 type:
                   type: string
                   description: 优惠类型
                   example: COUPON
+                  enum:
+                    - CASH #预充值-带有结算资金的代金券，会随订单结算给订单收款商户
+                    - NOCASH #免充值-不带有结算资金的代金券，无资金结算给订单收款商户
                 amount:
                   type: number
                   description: 优惠券面额

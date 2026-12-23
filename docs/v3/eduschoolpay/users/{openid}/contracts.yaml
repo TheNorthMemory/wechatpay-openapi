@@ -25,6 +25,9 @@ get:
       required: true
       description: 签约状态
       example: ADD
+      enum:
+        - DELETE #已解约
+        - ALL #同时查询已签约和已解约
     - name: offset
       type: integer
       in: query
@@ -84,6 +87,9 @@ get:
                   type: string
                   description: 签约状态
                   example: ADD
+                  enum:
+                    - ADD #已签约
+                    - DELETE #已解约
                 create_time:
                   type: string
                   description: 签约时间

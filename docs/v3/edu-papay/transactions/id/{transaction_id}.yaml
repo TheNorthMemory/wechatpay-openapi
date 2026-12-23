@@ -141,6 +141,9 @@ get:
                   type: string
                   description: 优惠范围
                   example: GLOBALSINGLE
+                  enum:
+                    - GLOBAL #全场代金券
+                    - SINGLE #单品优惠
                 type:
                   type: string
                   description: 优惠类型

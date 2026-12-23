@@ -38,6 +38,7 @@ get:
         - ALL
         - SUCCESS
         - FAIL
+        - WAIT_PAY #待确认。待商户确认，符合免密条件时，系统会自动扭转为转账中
   responses:
     '200':
       schema:
@@ -79,10 +80,19 @@ get:
             type: string
             description: 批次状态
             example: ACCEPTED
+            enum:
+              - WAIT_PAY #待付款确认。需要付款出资商户在商家助手小程序或服务商助手小程序进行付款确认
+              - ACCEPTED #已受理。批次已受理成功，若发起批量转账的30分钟后，转账批次单仍处于该状态，可能原因是商户账户余额不足等。商户可查询账户资金流水，若该笔转账批次单的扣款已经发生，则表示批次已经进入转账中，请再次查单确认
+              - PROCESSING #转账中。已开始处理批次内的转账明细单
+              - FINISHED #已完成。批次内的所有转账明细单都已处理完成
+              - CLOSED #已关闭。可查询具体的批次关闭原因确认
           batch_type:
             type: string
             description: 批次类型
             example: API
+            enum:
+              - API #API方式发起
+              - WEB #页面方式发起
           authorization_type:
             type: string
             description: 特约商户授权类型
@@ -161,6 +171,13 @@ get:
                   type: string
                   description: 明细状态
                   example: SUCCESS
+                  enum:
+                    - INIT #初始态。 系统转账校验中
+                    - WAIT_PAY #待确认。待商户确认，符合免密条件时，系统会自动扭转为转账中
+                    - PROCESSING #转账中。正在处理中，转账结果尚未明确
+                    - SUCCESS #转账成功
+                    - FAIL #转账失败。需要确认失败原因后，再决定是否重新发起对该笔明细单的转账（并非整个转账批次单）
+                    - REFUND #退票
           sp_appid:
             type: string
             description: 服务商的appid

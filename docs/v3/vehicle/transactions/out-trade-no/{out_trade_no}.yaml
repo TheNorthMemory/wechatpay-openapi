@@ -70,6 +70,10 @@ get:
             type: string
             description: 交易状态
             example: SUCCESS
+            enum:
+              - SUCCESS #支付成功
+              - ACCEPTED #已接收，等待扣款
+              - REFUND #转入退款
           trade_state_description:
             type: string
             description: 交易状态描述
@@ -86,6 +90,9 @@ get:
             type: string
             description: 用户是否已还款
             example: Y
+            enum:
+              - Y #用户已还款
+              - N #用户未还款
           attach:
             type: string
             description: 附加数据
@@ -204,10 +211,16 @@ get:
                   type: string
                   description: 优惠范围
                   example: SINGLE
+                  enum:
+                    - GLOBAL #全场代金券
+                    - SINGLE #单品优惠
                 type:
                   type: string
                   description: 优惠类型
                   example: CASH
+                  enum:
+                    - CASH #充值型代金券
+                    - NOCASH #免充值型代金券
                 stock_id:
                   type: string
                   description: 活动ID

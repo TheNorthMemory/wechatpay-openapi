@@ -32,6 +32,10 @@ get:
             type: string
             description: 申请单状态
             example: PROCESSING
+            enum:
+              - PROCESSING #如果查到申请单是处理中的状态，请耐心等待，微信支付将会尽快完成处理
+              - PASSED #如果查到申请单是通过状态，表示结算规则修改成功
+              - FAILED #如果查到申请单是失败状态，表示结算规则修改失败
           update_time:
             type: string
             description: 最后更新时间

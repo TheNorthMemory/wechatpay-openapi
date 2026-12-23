@@ -79,6 +79,7 @@ post:
           - send_channel
           - product_coupon
           - stock
+          - brand_id
         properties:
           coupon_code:
             type: string
@@ -821,6 +822,10 @@ post:
                   enum:
                     - MEMBER #会员标签，标识该用户商品券为会员券
                     - MEMBER_ACTIVITY #会员活动标签，标识该用户券为会员活动券
+          brand_id:
+            type: string
+            description: 品牌ID
+            example: '120344'
 get:
   x-last-updated-at: 2026.12.18
   x-role:

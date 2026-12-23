@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2026.12.10
+  x-last-updated-at: 2026.12.23
   x-role:
     - 直连商户
     - 服务商
@@ -190,6 +190,8 @@ get:
                   enum:
                     - COUPON #代金券类型，需要走结算资金的充值型代金券
                     - DISCOUNT #优惠券类型，不走结算资金的免充值型优惠券
+                    - CASH #预充值-带有结算资金的代金券，会随订单结算给订单收款商户
+                    - NOCASH #免充值-不带有结算资金的代金券，无资金结算给订单收款商户
                 amount:
                   type: integer
                   description: 优惠券面额

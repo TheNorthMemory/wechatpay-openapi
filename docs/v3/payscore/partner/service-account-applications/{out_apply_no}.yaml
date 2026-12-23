@@ -57,6 +57,10 @@ get:
             type: string
             description: 受理状态
             example: APPROVED
+            enum:
+              - PROCESSING #处理中
+              - APPROVED #绑定成功
+              - REJECTED #绑定失败
           reject_reason:
             type: string
             description: 拒绝原因

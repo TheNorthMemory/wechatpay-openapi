@@ -51,6 +51,9 @@ get:
             type: string
             description: 签约状态
             example: ADD
+            enum:
+              - ADD #已签约
+              - DELETE #已解约
           create_time:
             type: string
             description: 签约时间

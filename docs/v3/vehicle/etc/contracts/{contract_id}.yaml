@@ -58,6 +58,10 @@ get:
             type: string
             description: ETC绑定状态
             example: DELETED
+            enum:
+              - OPENED #已开通
+              - PAUSE #已暂停
+              - DELETED #已关闭
           plate_number:
             type: string
             description: 绑定的车牌号

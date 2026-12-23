@@ -90,6 +90,9 @@ get:
                 type: string
                 description: 券或消费金类型
                 example: NORMAL
+                enum:
+                  - NORMAL #满减券
+                  - CUT_TO #减至券
               goods_tag:
                 type: array
                 description: 订单优惠标记
@@ -142,6 +145,7 @@ get:
               - EXCHAHGE
               - RANDOM
               - DISCOUNT_CUT
+              - OTHER #其他
           stock_id:
             type: string
             description: 批次号

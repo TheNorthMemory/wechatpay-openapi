@@ -58,6 +58,7 @@ get:
               - USED
               - EXPIRED
               - RECOVER
+              - REVOKED #已失效
           description:
             type: string
             description: 使用说明

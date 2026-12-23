@@ -118,6 +118,9 @@ post:
                 type: string
                 description: 标识电子小票图片类型
                 example: PNG
+                enum:
+                  - PNG #电子小票图片格式为PNG
+                  - JPG #电子小票图片格式为JPG
               create_time:
                 type: string
                 format: rfc3339

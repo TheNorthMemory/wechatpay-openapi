@@ -43,6 +43,10 @@ get:
             type: string
             description: 押金消费状态
             example: REVERSED
+            enum:
+              - REVERSED #押金已撤销
+              - SETTLING #押金消费已受理
+              - CONSUMED #押金消费成功
           total_amount:
             type: string
             description: 押金标价金额

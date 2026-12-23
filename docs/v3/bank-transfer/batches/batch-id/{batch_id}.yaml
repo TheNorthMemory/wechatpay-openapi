@@ -195,6 +195,7 @@ get:
                     - PROCESSING
                     - SUCCESS
                     - REFUND
+                    - FAIL #转账失败。需要确认失败原因后，再决定是否重新发起对该笔明细单的转账（并非整个转账批次单）
                 fail_reason:
                   type: string
                   description: 明细失败原因

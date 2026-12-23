@@ -127,6 +127,10 @@ post:
                 type: string
                 description: 风险名称
                 example: DEPOSIT
+                enum:
+                  - DEPOSIT #代表押金
+                  - ADVANCE #代表预付款
+                  - CASH_DEPOSIT #代表保证金
               amount:
                 type: number
                 description: 风险金额
@@ -335,7 +339,7 @@ post:
             description: 跳转微信侧小程序订单数据
             example: DJIOSQPYWDxsjdldeuwhdodwxasd_dDiodnwjh9we
 get:
-  x-last-updated-at: 2024.12.10
+  x-last-updated-at: 2026.12.23
   x-role:
     - 普通商户
   tags:
@@ -628,58 +632,6 @@ get:
                                   type: string
                                   description: 商品备注
                                   example: 商品备注信息
-              promotion_detail:
-                type: array
-                description: 优惠功能
-                items:
-                  type: string
-              coupon_id:
-                type: string
-                description: 券ID
-              name:
-                type: string
-                description: 优惠名称
-              scope:
-                type: string
-                description: 优惠范围
-              type:
-                type: string
-                description: 优惠类型
-              stock_id:
-                type: string
-                description: 活动ID
-              wechatpay_contribute:
-                type: integer
-                description: 微信出资
-              merchant_contribute:
-                type: integer
-                description: 商户出资
-              other_contribute:
-                type: integer
-                description: 其他出资
-              currency:
-                type: string
-                description: 优惠币种
-              goods_detail:
-                type: array
-                description: 单品列表
-                items:
-                  type: string
-              goods_id:
-                type: string
-                description: 商品编码
-              quantity:
-                type: integer
-                description: 商品数量
-              unit_price:
-                type: integer
-                description: 商品价格
-              discount_amount:
-                type: integer
-                description: 商品优惠金额
-              goods_remark:
-                type: string
-                description: 商品备注
           time_range:
             type: object
             description: 服务时间

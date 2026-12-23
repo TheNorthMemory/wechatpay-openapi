@@ -111,6 +111,10 @@ post:
                 type: string
                 description: 风险金名称
                 example: DEPOSIT
+                enum:
+                  - DEPOSIT #代表押金
+                  - ADVANCE #代表预付款
+                  - CASH_DEPOSIT #代表保证金
               amount:
                 type: integer
                 description: 风险金额
@@ -223,10 +227,19 @@ post:
             type: string
             description: 服务订单状态
             example: CREATED
+            enum:
+              - CREATED #商户已创建服务订单
+              - DOING #服务订单进行中
+              - DONE #服务订单完成(终态)
+              - REVOKED #商户取消服务订单(终态)
+              - EXPIRED #服务订单已失效，"商户已创建服务订单"状态超过30天未变动，则订单失效(终态)
           state_description:
             type: string
             description: 订单状态说明
             example: MCH_COMPLETE
+            enum:
+              - USER_CONFIRM #用户已确认状态，表示用户成功确认订单后所处状态
+              - MCH_COMPLETE #商户已完结状态，指商户调用完结接口成功后至扣款成功前的状态
           post_payments:
             type: array
             description: 后付费项目
@@ -287,6 +300,9 @@ post:
                 type: string
                 description: 风险金名称
                 example: DEPOSIT
+                enum:
+                  - ADVANCE #代表预付款
+                  - CASH_DEPOSIT #代表保证金
               amount:
                 type: integer
                 description: 风险金额
@@ -434,10 +450,19 @@ get:
             type: string
             description: 服务订单状态
             example: CREATED
+            enum:
+              - CREATED #商户已创建服务订单
+              - DOING #服务订单进行中
+              - DONE #服务订单完成(终态)
+              - REVOKED #商户取消服务订单(终态)
+              - EXPIRED #服务订单已失效，"商户已创建服务订单"状态超过30天未变动，则订单失效(终态)
           state_description:
             type: string
             description: 订单状态说明
             example: MCH_COMPLETE
+            enum:
+              - USER_CONFIRM #用户已确认状态，表示用户成功确认订单后所处状态
+              - MCH_COMPLETE #商户已完结状态，指商户调用完结接口成功后至扣款成功前的状态
           post_payments:
             type: array
             description: 后付费项目
@@ -498,6 +523,9 @@ get:
                 type: string
                 description: 风险金名称
                 example: DEPOSIT
+                enum:
+                  - ADVANCE #代表预付款
+                  - CASH_DEPOSIT #代表保证金
               amount:
                 type: integer
                 description: 风险金额
@@ -523,6 +551,9 @@ get:
                 type: string
                 description: 收款状态
                 example: USER_PAID
+                enum:
+                  - USER_PAYING #待支付
+                  - USER_PAID #已支付
               total_amount:
                 type: integer
                 description: 总收款金额
@@ -553,6 +584,9 @@ get:
                       type: string
                       description: 收款成功渠道
                       example: NEWTON
+                      enum:
+                        - NEWTON #微信支付分渠道，通过微信支付分渠道自动扣款或用户在支付分订单页主动支付后返回
+                        - MCH #商户渠道，用户通过其他渠道支付后，商户调用 [同步支付分订单状态](./4012691378.md) 接口成功后返回
                     paid_time:
                       type: string
                       description: 收款成功时间
@@ -582,10 +616,16 @@ get:
                             type: string
                             description: 优惠范围
                             example: GLOBAL
+                            enum:
+                              - GLOBAL #全场代金券-以订单整体可优惠的金额为优惠门槛的代金券
+                              - SINGLE #单品优惠-以订单中具体某个单品的总金额为优惠门槛的代金券
                           type:
                             type: string
                             description: 优惠类型
                             example: CASH
+                            enum:
+                              - CASH #预充值-带有结算资金的代金券，会随订单结算给订单收款商户
+                              - NOCASH #免充值-不带有结算资金的代金券，无资金结算给订单收款商户
                           amount:
                             type: integer
                             description: 优惠券面额

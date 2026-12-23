@@ -34,6 +34,7 @@ get:
               - NEED_SIGN
               - FINISH
               - FROZEN
+              - CANCELED #已作废
           applyment_state_desc:
             type: string
             description: 申请状态描述

@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2026.12.23
+  x-last-updated-at: 2026.12.25
   x-role:
     - 机构模式
   tags:
@@ -216,6 +216,10 @@ get:
             type: string
             description: 附加信息
             example: '555588889999'
+          merchant_introduction:
+            type: string
+            description: 主营业务
+            example: Our company specializes in developing and selling computer software.
 patch:
   x-last-updated-at: 2026.12.16
   x-role:

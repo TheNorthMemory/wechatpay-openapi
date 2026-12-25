@@ -507,7 +507,7 @@ post:
             type: boolean
             description: 是否启用动态码
 get:
-  x-last-updated-at: 2026.12.23
+  x-last-updated-at: 2026.12.25
   x-role:
     - 直连商户
     - 服务商

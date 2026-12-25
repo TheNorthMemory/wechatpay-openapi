@@ -38,7 +38,6 @@ get:
         - ALL
         - SUCCESS
         - FAIL
-        - REFUND
         - WAIT_PAY #待确认。待商户确认，符合免密条件时，系统会自动扭转为转账中
   responses:
     '200':

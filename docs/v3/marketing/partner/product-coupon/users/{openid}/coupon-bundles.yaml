@@ -60,7 +60,6 @@ post:
                   type: string
                   example: MEMBER
                   enum:
-                    - MEMBER
                     - MEMBER_ACTIVITY
   responses:
     '200':

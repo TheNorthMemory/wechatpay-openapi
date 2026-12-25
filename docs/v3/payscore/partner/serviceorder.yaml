@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.03.06
+  x-last-updated-at: 2026.12.24
   x-role:
     - 服务商
   tags:
@@ -110,7 +110,6 @@ post:
                   - DEPOSIT
                   - ADVANCE
                   - CASH_DEPOSIT
-                  - ESTIMATE_ORDER_COST
               amount:
                 type: integer
                 description: 风险金额
@@ -371,7 +370,7 @@ post:
             description: 跳转微信侧数据包
             example: DJIOSQPYWDxsjdldeuwhdodwxasd_dDiodnwjh9we
 get:
-  x-last-updated-at: 2026.12.23
+  x-last-updated-at: 2026.12.25
   x-role:
     - 服务商
   tags:

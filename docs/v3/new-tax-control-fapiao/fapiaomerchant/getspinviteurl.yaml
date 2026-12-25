@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2025.12.03
+  x-last-updated-at: 2026.12.24
   x-role:
     - 服务商
     - 渠道商
@@ -22,9 +22,8 @@ get:
       required: true
       in: query
       description: 开票模式
-      example: THIRD_OR_SELF_FAPIAO
+      example: TENCENT_DIGITAL_TAX
       enum:
-        - THIRD_OR_SELF_FAPIAO
         - TENCENT_DIGITAL_TAX
     - name: fapiao_ability_type_list
       type: array

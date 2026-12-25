@@ -69,3 +69,7 @@ get:
               - FEEDBACK_REASON_POLICY_HOLDER_CHANGED
               - FEEDBACK_REASON_TEST_POLICY
               - FEEDBACK_REASON_PENDING_INVESTIGATION
+          payee_mchid:
+            type: string
+            description: 收款方商户号
+            example: '1900000109'

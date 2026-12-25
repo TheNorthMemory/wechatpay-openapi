@@ -49,10 +49,6 @@ post:
                 enum:
                   - CERTIFICATE_TYPE_2388
                   - CERTIFICATE_TYPE_2389
-                  - CERTIFICATE_TYPE_2390
-                  - CERTIFICATE_TYPE_2391
-                  - CERTIFICATE_TYPE_2392
-                  - CERTIFICATE_TYPE_2393
                   - CERTIFICATE_TYPE_2394
                   - CERTIFICATE_TYPE_2395
                   - CERTIFICATE_TYPE_2396

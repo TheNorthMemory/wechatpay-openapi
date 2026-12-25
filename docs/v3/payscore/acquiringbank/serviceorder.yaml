@@ -364,7 +364,7 @@ post:
             description: 跳转微信侧数据包
             example: DJIOSQPYWDxsjdldeuwhdodwxasd_dDiodnwjh9we
 get:
-  x-last-updated-at: 2025.04.24
+  x-last-updated-at: 2026.12.24
   x-role:
     - 从业机构
   tags:

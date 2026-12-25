@@ -149,26 +149,33 @@ post:
                       micro_name:
                         type: string
                         description: 门店名称
+                        example: 大郎烧饼
                       micro_address_code:
                         type: string
                         description: 门店省市编码
+                        example: '440305'
                       micro_address:
                         type: string
                         description: 门店地址
+                        example: 南山区xx大厦x层xxxx室
                       store_entrance_pic:
                         type: string
                         format: MediaId
                         description: 门店门头照片
+                        example: 0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo
                       micro_indoor_copy:
                         type: string
                         format: MediaId
                         description: 店内环境照片
+                        example: 0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo
                       store_longitude:
                         type: string
                         description: 门店经度
+                        example: '113.941355'
                       store_latitude:
                         type: string
                         description: 门店纬度
+                        example: '22.546245'
                   micro_mobile_info:
                     type: object
                     description: 流动经营/便民服务
@@ -204,15 +211,19 @@ post:
                       micro_online_store:
                         type: string
                         description: 线上店铺名称
+                        example: 李三服装店
                       micro_ec_name:
                         type: string
                         description: 电商平台名称
+                        example: XX购物平台
                       micro_qrcode:
                         type: string
                         description: 店铺二维码
+                        example: https://www.qq.com
                       micro_link:
                         type: string
                         description: 店铺链接
+                        example: https://www.qq.com
               business_license_info:
                 type: object
                 description: 营业执照
@@ -276,10 +287,6 @@ post:
                     enum:
                       - CERTIFICATE_TYPE_2388
                       - CERTIFICATE_TYPE_2389
-                      - CERTIFICATE_TYPE_2390
-                      - CERTIFICATE_TYPE_2391
-                      - CERTIFICATE_TYPE_2392
-                      - CERTIFICATE_TYPE_2393
                       - CERTIFICATE_TYPE_2394
                       - CERTIFICATE_TYPE_2395
                       - CERTIFICATE_TYPE_2396

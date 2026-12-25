@@ -63,7 +63,6 @@ post:
                 items:
                   type: string
                   enum:
-                    - MEMBER
                     - MEMBER_ACTIVITY
   responses:
     '200':

@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.03.07
+  x-last-updated-at: 2026.12.25
   x-role:
     - 直连商户
     - 服务商
@@ -496,7 +496,7 @@ post:
                     description: 跳转按钮文案
                     example: 点击
 get:
-  x-last-updated-at: 2024.11.18
+  x-last-updated-at: 2026.12.25
   x-role:
     - 直连商户
     - 服务商

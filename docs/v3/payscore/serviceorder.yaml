@@ -1,5 +1,5 @@
 post:
-  x-last-updated-at: 2025.03.06
+  x-last-updated-at: 2026.12.25
   x-role:
     - 普通商户
   tags:
@@ -339,7 +339,7 @@ post:
             description: 跳转微信侧小程序订单数据
             example: DJIOSQPYWDxsjdldeuwhdodwxasd_dDiodnwjh9we
 get:
-  x-last-updated-at: 2026.12.23
+  x-last-updated-at: 2026.12.25
   x-role:
     - 普通商户
   tags:

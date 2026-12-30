@@ -1,5 +1,5 @@
 get:
-  x-last-updated-at: 2026.10.14
+  x-last-updated-at: 2026.12.28
   x-role: [直连商户, 服务商, 渠道商]
   tags:
     - 运营工具∙代金券
@@ -31,8 +31,9 @@ get:
           appid:
             type: string
             description: 公众账号ID
+            example: wx1234567890abcdef
 post:
-  x-last-updated-at: 2026.10.14
+  x-last-updated-at: 2026.12.28
   x-role: [直连商户, 服务商, 渠道商]
   tags:
     - 运营工具∙代金券
@@ -63,6 +64,7 @@ post:
           appid:
             type: string
             description: 公众账号ID
+            example: wx1234567890abcdef
   responses:
     200:
       schema:
@@ -82,3 +84,4 @@ post:
           appid:
             type: string
             description: 公众账号ID
+            example: wx1234567890abcdef

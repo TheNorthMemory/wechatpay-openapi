@@ -44,12 +44,13 @@ interface _sub_mchid_
      */
     public function patch(array $options = [
         'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 跨境(香港接入)
+        'sub_mchid' => '20000100',
         'json' => [
             'sp_appid' => 'wx8888888888888888',
             'sp_mchid' => '3200000001',
             'name' => 'Merchant name',
-            'sub_mchid' => '示例值: 20000100',
             'shortname' => 'Merchant shortname',
+            'merchant_introduction' => 'Our company specializes in developing and selling computer software.',
             'office_phone' => '075586010000',
             'contact' => [
                 'name' => '李先生',
@@ -100,12 +101,13 @@ interface _sub_mchid_
      */
     public function patchAsync(array $options = [
         'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 跨境(香港接入)
+        'sub_mchid' => '20000100',
         'json' => [
             'sp_appid' => 'wx8888888888888888',
             'sp_mchid' => '3200000001',
             'name' => 'Merchant name',
-            'sub_mchid' => '示例值: 20000100',
             'shortname' => 'Merchant shortname',
+            'merchant_introduction' => 'Our company specializes in developing and selling computer software.',
             'office_phone' => '075586010000',
             'contact' => [
                 'name' => '李先生',

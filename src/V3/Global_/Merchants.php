@@ -60,7 +60,7 @@ interface Merchants
             ],
             'apply_h5_payment' => true,
             'h5_payment_apply_info' => [
-                'h5_website_url' => 'https://qq.com',
+                'website_url' => 'https://qq.com',
                 'domains' => ['www.qq.com'],
             ],
             'attach' => '555588889999',
@@ -121,7 +121,7 @@ interface Merchants
             ],
             'apply_h5_payment' => true,
             'h5_payment_apply_info' => [
-                'h5_website_url' => 'https://qq.com',
+                'website_url' => 'https://qq.com',
                 'domains' => ['www.qq.com'],
             ],
             'attach' => '555588889999',

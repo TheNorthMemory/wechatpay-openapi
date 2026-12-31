@@ -21,6 +21,7 @@ interface Cancel
             'service_id' => '2002000000000558128851361561536',
             'sub_mchid' => '1900000109',
             'reason' => '用户投诉',
+            'appid' => 'wxd678efh567hg6787',
         ],
     ]): ResponseInterface;
 
@@ -36,6 +37,7 @@ interface Cancel
             'service_id' => '2002000000000558128851361561536',
             'sub_mchid' => '1900000109',
             'reason' => '用户投诉',
+            'appid' => 'wxd678efh567hg6787',
         ],
     ]): PromiseInterface;
 }

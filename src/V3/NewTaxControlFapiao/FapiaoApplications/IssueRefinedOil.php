@@ -64,6 +64,7 @@ interface IssueRefinedOil
                     'amount' => 382895,
                 ],],
                 'remark' => '备注',
+                'subtract_tax_levy_code' => 'PRIOR_3_PERCENT_INVOICE_CORRECTION | WAIVE_1_PERCENT_REDUCED_RATE',
             ],
         ],
         'headers' => [
@@ -126,6 +127,7 @@ interface IssueRefinedOil
                     'amount' => 382895,
                 ],],
                 'remark' => '备注',
+                'subtract_tax_levy_code' => 'PRIOR_3_PERCENT_INVOICE_CORRECTION | WAIVE_1_PERCENT_REDUCED_RATE',
             ],
         ],
         'headers' => [

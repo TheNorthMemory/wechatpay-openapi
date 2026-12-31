@@ -38,6 +38,13 @@ interface Transactions
                 'device_id' => '013467007045764',
                 'device_ip' => '128.0.0.1',
             ],
+            'detail' => [
+                'goods_detail' => [[
+                    'goods_name' => 'iPhone6s 16G',
+                    'quantity' => 1,
+                    'category' => 'FOOD_BEVERAGE ; 50201700',
+                ],],
+            ],
         ],
     ]): ResponseInterface;
 
@@ -67,6 +74,13 @@ interface Transactions
             'scene_info' => [
                 'device_id' => '013467007045764',
                 'device_ip' => '128.0.0.1',
+            ],
+            'detail' => [
+                'goods_detail' => [[
+                    'goods_name' => 'iPhone6s 16G',
+                    'quantity' => 1,
+                    'category' => 'FOOD_BEVERAGE ; 50201700',
+                ],],
             ],
         ],
     ]): PromiseInterface;

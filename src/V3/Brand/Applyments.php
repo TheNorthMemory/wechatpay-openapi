@@ -67,6 +67,7 @@ interface Applyments
                 'no_trademark_addition_prove' => 'jTpGmxUX3FBWVQ5NJTZvvDujqhThn4ReFxikqJ5YW6zFQ',
                 'no_trademark_addition_prove_list' => ['jTpGmxUX3FBWVQ5NJTZvvDujqhThn4Re'],
             ],
+            'sub_mchid' => 'example_sub_mchid',
         ],
         'headers' => [
             'Wechatpay-Serial' => 'PUB_KEY_ID_0114232134912410000000000000',
@@ -128,6 +129,7 @@ interface Applyments
                 'no_trademark_addition_prove' => 'jTpGmxUX3FBWVQ5NJTZvvDujqhThn4ReFxikqJ5YW6zFQ',
                 'no_trademark_addition_prove_list' => ['jTpGmxUX3FBWVQ5NJTZvvDujqhThn4Re'],
             ],
+            'sub_mchid' => 'example_sub_mchid',
         ],
         'headers' => [
             'Wechatpay-Serial' => 'PUB_KEY_ID_0114232134912410000000000000',

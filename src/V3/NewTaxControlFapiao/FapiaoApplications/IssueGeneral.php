@@ -59,6 +59,7 @@ interface IssueGeneral
                     'amount' => 382895,
                 ],],
                 'remark' => '备注',
+                'subtract_tax_levy_code' => 'SELL_USED_FIXED_ASSETS | OLD_GOODS_SELL | PRIOR_3_PERCENT_INVOICE_CORRECTION | WAIVE_1_PERCENT_REDUCED_RATE',
             ],
         ],
         'headers' => [
@@ -116,6 +117,7 @@ interface IssueGeneral
                     'amount' => 382895,
                 ],],
                 'remark' => '备注',
+                'subtract_tax_levy_code' => 'SELL_USED_FIXED_ASSETS | OLD_GOODS_SELL | PRIOR_3_PERCENT_INVOICE_CORRECTION | WAIVE_1_PERCENT_REDUCED_RATE',
             ],
         ],
         'headers' => [

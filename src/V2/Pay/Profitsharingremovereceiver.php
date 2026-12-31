@@ -17,6 +17,7 @@ interface Profitsharingremovereceiver
     public function post(array $options = [
         'xml' => [
             'mch_id' => '1900000100',
+            'brand_mch_id' => '1900000109',
             'sub_mch_id' => '1900000109',
             'appid' => 'wx8888888888888888',
             'sub_appid' => 'wx8888888888888888',
@@ -36,6 +37,7 @@ interface Profitsharingremovereceiver
     public function postAsync(array $options = [
         'xml' => [
             'mch_id' => '1900000100',
+            'brand_mch_id' => '1900000109',
             'sub_mch_id' => '1900000109',
             'appid' => 'wx8888888888888888',
             'sub_appid' => 'wx8888888888888888',

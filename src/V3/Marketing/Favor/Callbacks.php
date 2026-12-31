@@ -41,7 +41,7 @@ interface Callbacks
             'mchid' => '9856888',
             'notify_url' => 'https://pay.weixin.qq.com',
             'switch' => true,
-            'appid' => '',
+            'appid' => 'wx1234567890abcdef',
         ],
     ]): ResponseInterface;
 
@@ -55,7 +55,7 @@ interface Callbacks
             'mchid' => '9856888',
             'notify_url' => 'https://pay.weixin.qq.com',
             'switch' => true,
-            'appid' => '',
+            'appid' => 'wx1234567890abcdef',
         ],
     ]): PromiseInterface;
 }

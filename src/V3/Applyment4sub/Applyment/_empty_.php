@@ -37,13 +37,13 @@ interface _empty_
                 'micro_biz_info' => [
                     'micro_biz_type' => 'MICRO_TYPE_STORE | MICRO_TYPE_MOBILE | MICRO_TYPE_ONLINE',
                     'micro_store_info' => [
-                        'micro_name' => '',
-                        'micro_address_code' => '',
-                        'micro_address' => '',
-                        'store_entrance_pic' => '',
-                        'micro_indoor_copy' => '',
-                        'store_longitude' => '',
-                        'store_latitude' => '',
+                        'micro_name' => '大郎烧饼',
+                        'micro_address_code' => '440305',
+                        'micro_address' => '南山区xx大厦x层xxxx室',
+                        'store_entrance_pic' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+                        'micro_indoor_copy' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+                        'store_longitude' => '113.941355',
+                        'store_latitude' => '22.546245',
                     ],
                     'micro_mobile_info' => [
                         'micro_mobile_name' => '',
@@ -52,10 +52,10 @@ interface _empty_
                         'micro_mobile_pics' => ['MediaId'],
                     ],
                     'micro_online_info' => [
-                        'micro_online_store' => '',
-                        'micro_ec_name' => '',
-                        'micro_qrcode' => '',
-                        'micro_link' => '',
+                        'micro_online_store' => '李三服装店',
+                        'micro_ec_name' => 'XX购物平台',
+                        'micro_qrcode' => 'https://www.qq.com',
+                        'micro_link' => 'https://www.qq.com',
                     ],
                 ],
                 'business_license_info' => [
@@ -69,7 +69,7 @@ interface _empty_
                 ],
                 'certificate_info' => [
                     'cert_copy' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
-                    'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2390 | CERTIFICATE_TYPE_2391',
+                    'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2394 | CERTIFICATE_TYPE_2395',
                     'cert_number' => '111111111111',
                     'merchant_name' => 'xx公益团体',
                     'company_address' => '广东省深圳市南山区xx路xx号',
@@ -215,13 +215,13 @@ interface _empty_
                 'micro_biz_info' => [
                     'micro_biz_type' => 'MICRO_TYPE_STORE | MICRO_TYPE_MOBILE | MICRO_TYPE_ONLINE',
                     'micro_store_info' => [
-                        'micro_name' => '',
-                        'micro_address_code' => '',
-                        'micro_address' => '',
-                        'store_entrance_pic' => '',
-                        'micro_indoor_copy' => '',
-                        'store_longitude' => '',
-                        'store_latitude' => '',
+                        'micro_name' => '大郎烧饼',
+                        'micro_address_code' => '440305',
+                        'micro_address' => '南山区xx大厦x层xxxx室',
+                        'store_entrance_pic' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+                        'micro_indoor_copy' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+                        'store_longitude' => '113.941355',
+                        'store_latitude' => '22.546245',
                     ],
                     'micro_mobile_info' => [
                         'micro_mobile_name' => '',
@@ -230,10 +230,10 @@ interface _empty_
                         'micro_mobile_pics' => ['MediaId'],
                     ],
                     'micro_online_info' => [
-                        'micro_online_store' => '',
-                        'micro_ec_name' => '',
-                        'micro_qrcode' => '',
-                        'micro_link' => '',
+                        'micro_online_store' => '李三服装店',
+                        'micro_ec_name' => 'XX购物平台',
+                        'micro_qrcode' => 'https://www.qq.com',
+                        'micro_link' => 'https://www.qq.com',
                     ],
                 ],
                 'business_license_info' => [
@@ -247,7 +247,7 @@ interface _empty_
                 ],
                 'certificate_info' => [
                     'cert_copy' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
-                    'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2390 | CERTIFICATE_TYPE_2391',
+                    'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2394 | CERTIFICATE_TYPE_2395',
                     'cert_number' => '111111111111',
                     'merchant_name' => 'xx公益团体',
                     'company_address' => '广东省深圳市南山区xx路xx号',

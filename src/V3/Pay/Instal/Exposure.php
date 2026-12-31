@@ -20,6 +20,7 @@ interface Exposure
             'appid' => 'wxd678efh567hg6787',
             'user_id_type' => 'OPENID',
             'openid' => '123456789',
+            'oaid' => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
         ],
     ]): ResponseInterface;
 
@@ -34,6 +35,7 @@ interface Exposure
             'appid' => 'wxd678efh567hg6787',
             'user_id_type' => 'OPENID',
             'openid' => '123456789',
+            'oaid' => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
         ],
     ]): PromiseInterface;
 }

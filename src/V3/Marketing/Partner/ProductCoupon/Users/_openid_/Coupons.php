@@ -26,10 +26,7 @@ interface Coupons
             'send_request_no' => '34657_20250101_123456',
             'attach' => 'example_attach',
             'coupon_tag_info' => [
-                'coupon_tag_list' => ['MEMBER'],
-                'member_tag_info' => [
-                    'member_card_id' => 'MemberCardId_1234567890',
-                ],
+                'coupon_tag_list' => ['MEMBER_ACTIVITY'],
             ],
         ],
     ]): ResponseInterface;
@@ -50,10 +47,7 @@ interface Coupons
             'send_request_no' => '34657_20250101_123456',
             'attach' => 'example_attach',
             'coupon_tag_info' => [
-                'coupon_tag_list' => ['MEMBER'],
-                'member_tag_info' => [
-                    'member_card_id' => 'MemberCardId_1234567890',
-                ],
+                'coupon_tag_list' => ['MEMBER_ACTIVITY'],
             ],
         ],
     ]): PromiseInterface;

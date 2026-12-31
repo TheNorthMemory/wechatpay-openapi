@@ -26,7 +26,7 @@ interface Refunds
             'sp_appid' => 'wx8888888888888888',
             'sub_appid' => 'wx8888888888888888',
             'transaction_id' => '1217752501201407033233368018',
-            'out_trade_no' => '',
+            'out_trade_no' => '1217752501201407033233368018',
             'out_refund_no' => '1217752501201407033233368018',
             'reason' => '商品已售完',
             'amount' => [
@@ -39,6 +39,7 @@ interface Refunds
                 ],],
             ],
             'notify_url' => 'https://www.weixin.qq.com/wxpay/pay.php',
+            'source' => 'REFUND_SOURCE_UNSETTLED_FUNDS | REFUND_SOURCE_RECHARGE_FUNDS',
         ],
     ]): ResponseInterface;
 
@@ -57,7 +58,7 @@ interface Refunds
             'sp_appid' => 'wx8888888888888888',
             'sub_appid' => 'wx8888888888888888',
             'transaction_id' => '1217752501201407033233368018',
-            'out_trade_no' => '',
+            'out_trade_no' => '1217752501201407033233368018',
             'out_refund_no' => '1217752501201407033233368018',
             'reason' => '商品已售完',
             'amount' => [
@@ -70,6 +71,7 @@ interface Refunds
                 ],],
             ],
             'notify_url' => 'https://www.weixin.qq.com/wxpay/pay.php',
+            'source' => 'REFUND_SOURCE_UNSETTLED_FUNDS | REFUND_SOURCE_RECHARGE_FUNDS',
         ],
     ]): PromiseInterface;
 

@@ -17,7 +17,7 @@ interface Getspinviteurl
     public function get(array $options = [
         'query' => [
             'operation_type' => 'AUTH_BINDING',
-            'fapiao_mode' => 'THIRD_OR_SELF_FAPIAO',
+            'fapiao_mode' => 'TENCENT_DIGITAL_TAX',
             'fapiao_ability_type_list' => 'BASE_ABILITY',
             'invite_channel' => 'miniprogram',
             'operate_user' => 'mI7HGEJ4Q2B91IGjHZu/Gthm',
@@ -38,7 +38,7 @@ interface Getspinviteurl
     public function getAsync(array $options = [
         'query' => [
             'operation_type' => 'AUTH_BINDING',
-            'fapiao_mode' => 'THIRD_OR_SELF_FAPIAO',
+            'fapiao_mode' => 'TENCENT_DIGITAL_TAX',
             'fapiao_ability_type_list' => 'BASE_ABILITY',
             'invite_channel' => 'miniprogram',
             'operate_user' => 'mI7HGEJ4Q2B91IGjHZu/Gthm',

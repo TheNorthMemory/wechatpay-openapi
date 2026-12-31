@@ -69,6 +69,7 @@ interface RealEstateLeasing
                     'amount' => 382895,
                 ],],
                 'remark' => '备注',
+                'subtract_tax_levy_code' => 'PERSONAL_HOUSE_RENTAL | HOUSE_RENTAL | PRIOR_3_PERCENT_INVOICE_CORRECTION | WAIVE_1_PERCENT_REDUCED_RATE',
             ],
         ],
         'headers' => [
@@ -136,6 +137,7 @@ interface RealEstateLeasing
                     'amount' => 382895,
                 ],],
                 'remark' => '备注',
+                'subtract_tax_levy_code' => 'PERSONAL_HOUSE_RENTAL | HOUSE_RENTAL | PRIOR_3_PERCENT_INVOICE_CORRECTION | WAIVE_1_PERCENT_REDUCED_RATE',
             ],
         ],
         'headers' => [

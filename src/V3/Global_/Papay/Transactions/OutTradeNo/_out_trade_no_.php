@@ -17,7 +17,7 @@ interface _out_trade_no_
      */
     public function get(array $options = [
         'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 跨境(香港接入)
-        'transaction_id' => '1217752501201407033233368018',
+        'out_trade_no' => '1217752501201407033233368018',
         'query' => [
             'sub_mchid' => '1900000109',
         ],
@@ -30,7 +30,7 @@ interface _out_trade_no_
      */
     public function getAsync(array $options = [
         'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 跨境(香港接入)
-        'transaction_id' => '1217752501201407033233368018',
+        'out_trade_no' => '1217752501201407033233368018',
         'query' => [
             'sub_mchid' => '1900000109',
         ],

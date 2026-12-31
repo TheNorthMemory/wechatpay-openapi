@@ -18,6 +18,7 @@ interface Preauthorize
         'json' => [
             'openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
             'preauthorize_session_id' => '181167098309019291163',
+            'organization_id' => '1004',
         ],
     ]): ResponseInterface;
 
@@ -30,6 +31,7 @@ interface Preauthorize
         'json' => [
             'openid' => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
             'preauthorize_session_id' => '181167098309019291163',
+            'organization_id' => '1004',
         ],
     ]): PromiseInterface;
 }

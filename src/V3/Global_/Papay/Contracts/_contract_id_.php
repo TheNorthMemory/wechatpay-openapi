@@ -22,9 +22,7 @@ interface _contract_id_
             'appid' => 'wxd678efh567hg6787',
             'sub_mchid' => '1230000109',
             'sp_appid' => 'wx8888888888888888',
-            'sp_mchid' => '3200000001',
             'sub_appid' => 'wxcbda96de0b165484',
-            'plan_id' => 123,
         ],
     ]): ResponseInterface;
 
@@ -40,9 +38,7 @@ interface _contract_id_
             'appid' => 'wxd678efh567hg6787',
             'sub_mchid' => '1230000109',
             'sp_appid' => 'wx8888888888888888',
-            'sp_mchid' => '3200000001',
             'sub_appid' => 'wxcbda96de0b165484',
-            'plan_id' => 123,
         ],
     ]): PromiseInterface;
 }

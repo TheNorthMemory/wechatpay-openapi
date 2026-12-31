@@ -20,7 +20,7 @@ interface _empty_
             'organization_type' => '2401 | 2500 | 4 | 2',
             'finance_institution' => true,
             'business_license_info' => [
-                'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2390 | CERTIFICATE_TYPE_2391',
+                'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2394 | CERTIFICATE_TYPE_2395',
                 'business_license_copy' => '47ZC6GC-vnrbEny__Ie_An5-tCpqxucuxi-vByf3Gjm7KE53JXvGy9tqZm2XAUf-4KGprrKhpVBDIUv0OF4wFNIO4kqg05InE4d2I6_H7I4',
                 'business_license_number' => '123456789012345678',
                 'merchant_name' => '腾讯科技有限公司',
@@ -117,7 +117,7 @@ interface _empty_
             'organization_type' => '2401 | 2500 | 4 | 2',
             'finance_institution' => true,
             'business_license_info' => [
-                'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2390 | CERTIFICATE_TYPE_2391',
+                'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2394 | CERTIFICATE_TYPE_2395',
                 'business_license_copy' => '47ZC6GC-vnrbEny__Ie_An5-tCpqxucuxi-vByf3Gjm7KE53JXvGy9tqZm2XAUf-4KGprrKhpVBDIUv0OF4wFNIO4kqg05InE4d2I6_H7I4',
                 'business_license_number' => '123456789012345678',
                 'merchant_name' => '腾讯科技有限公司',

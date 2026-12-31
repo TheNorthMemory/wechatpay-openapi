@@ -36,7 +36,7 @@ interface Applyment
                 'subject_type' => 'SUBJECT_TYPE_INDIVIDUAL | SUBJECT_TYPE_ENTERPRISE | SUBJECT_TYPE_OTHERS | SUBJECT_TYPE_MICRO',
                 'is_finance_institution' => true,
                 'certificate_info' => [
-                    'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2390 | CERTIFICATE_TYPE_2391',
+                    'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2394 | CERTIFICATE_TYPE_2395',
                     'cert_number' => '111111111111',
                     'cert_copy' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
                     'merchant_name' => 'xx公益团体',
@@ -100,6 +100,8 @@ interface Applyment
             ],],
             'addition_info' => [
                 'confirm_mchid_list' => ['string'],
+                'business_addition_pics' => ['string'],
+                'business_addition_msg' => 'example_business_addition_msg',
             ],
         ],
         'headers' => [
@@ -131,7 +133,7 @@ interface Applyment
                 'subject_type' => 'SUBJECT_TYPE_INDIVIDUAL | SUBJECT_TYPE_ENTERPRISE | SUBJECT_TYPE_OTHERS | SUBJECT_TYPE_MICRO',
                 'is_finance_institution' => true,
                 'certificate_info' => [
-                    'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2390 | CERTIFICATE_TYPE_2391',
+                    'cert_type' => 'CERTIFICATE_TYPE_2388 | CERTIFICATE_TYPE_2389 | CERTIFICATE_TYPE_2394 | CERTIFICATE_TYPE_2395',
                     'cert_number' => '111111111111',
                     'cert_copy' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
                     'merchant_name' => 'xx公益团体',
@@ -195,6 +197,8 @@ interface Applyment
             ],],
             'addition_info' => [
                 'confirm_mchid_list' => ['string'],
+                'business_addition_pics' => ['string'],
+                'business_addition_msg' => 'example_business_addition_msg',
             ],
         ],
         'headers' => [

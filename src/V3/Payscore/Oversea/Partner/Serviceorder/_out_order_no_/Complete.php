@@ -47,6 +47,7 @@ interface Complete
             'profit_sharing' => true,
             'complete_time' => '2019-11-11T16:24:05+08:00',
             'goods_tag' => 'goods_tag',
+            'appid' => 'wxd678efh567hg6787',
         ],
     ]): ResponseInterface;
 
@@ -88,6 +89,7 @@ interface Complete
             'profit_sharing' => true,
             'complete_time' => '2019-11-11T16:24:05+08:00',
             'goods_tag' => 'goods_tag',
+            'appid' => 'wxd678efh567hg6787',
         ],
     ]): PromiseInterface;
 }

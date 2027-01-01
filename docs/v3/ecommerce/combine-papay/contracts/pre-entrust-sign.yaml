@@ -76,6 +76,8 @@ post:
           miniprogram_username:
             type: string
             description: 跳转签约小程序的username
+            example: gh_xxxxxxxxxxxxx
           miniprogram_path:
             type: string
             description: 跳转签约小程序的path
+            example: pages/index/index?sign_scene=app&domain_type=cn&pre_entrustweb_id=xxxxxxxxxx

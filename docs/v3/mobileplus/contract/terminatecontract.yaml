@@ -1,0 +1,50 @@
+post:
+  x-last-updated-at: 2026.12.16
+  x-role:
+    - 直连商户
+    - 服务商
+  tags:
+    - 高速手机+免密支付
+  summary: 解约
+  description: 商户侧解约（在途单未结清返回解约中，商户不得当失败重试）
+  parameters:
+    - name: _
+      in: body
+      required: true
+      schema:
+        type: object
+        required:
+          - openid
+          - contract_no
+        properties:
+          openid:
+            type: string
+            description: 用户标识
+            example: oUpF8uMuAJOM2pxb1Q
+          sub_mchid:
+            type: string
+            description: 子商户号
+            example: '1900000109'
+          sub_openid:
+            type: string
+            description: 子商户AppID下的用户标识
+            example: oUpF8uMuAJOM2pxb1Q
+          contract_no:
+            type: string
+            description: 签约协议号
+            example: '2045011120563805041758214605'
+          terminate_scene:
+            type: string
+            description: 解约场景
+            enum:
+              - UNKNOWN #未知解约场景，不可作为请求值
+              - MERCHANT_TERMINATE #商户发起解约
+  responses:
+    '200':
+      schema:
+        type: object
+        properties:
+          error_message:
+            type: string
+            description: 错误文案
+            example: example_error_message

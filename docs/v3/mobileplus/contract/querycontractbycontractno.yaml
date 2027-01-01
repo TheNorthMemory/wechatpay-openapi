@@ -1,0 +1,118 @@
+get:
+  x-last-updated-at: 2026.12.17
+  x-role:
+    - 直连商户
+    - 服务商
+  tags:
+    - 高速手机+免密支付
+  summary: 通过签约协议号查询签约信息
+  description: 商户侧通过签约协议号查询签约信息
+  parameters:
+    - name: openid
+      in: query
+      type: string
+      required: true
+      description: 用户标识
+      example: oUpF8uMuAJOM2pxb1Q
+    - name: contract_no
+      in: query
+      type: string
+      required: true
+      description: 签约协议号
+      example: '2045011120563805041758214605'
+  responses:
+    '200':
+      schema:
+        type: object
+        required:
+          - openid
+          - plan_id
+          - contract_state
+          - out_contract_no
+          - plate_bind_time
+        properties:
+          contract_no:
+            type: string
+            description: 签约协议号
+            example: '2045011120563805041758214605'
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888
+          openid:
+            type: string
+            description: 用户标识
+            example: oUpF8uMuAJOM2pxb1Q
+          sub_mchid:
+            type: string
+            description: 子商户号
+            example: '1900000109'
+          sub_appid:
+            type: string
+            description: 子商户公众号ID
+            example: wx8888888888888888
+          sub_openid:
+            type: string
+            description: 子商户AppID下的用户标识
+            example: oUpF8uMuAJOM2pxb1Q
+          plan_id:
+            type: string
+            description: 签约方案ID
+            example: '101164396123311331'
+          contract_state:
+            type: string
+            description: 签约状态
+            enum:
+              - UNKNOWN #未知签约状态，不可作为请求值
+              - NOT_SIGNED #签约状态为未签约
+              - SIGNED #签约状态为已签约
+              - TERMINATED #签约状态为已解约
+          create_time:
+            type: string
+            format: rfc3339
+            description: 签约时间
+            example: '2017-08-26T09:43:39+08:00'
+          out_contract_no:
+            type: string
+            description: 商户侧签约号
+            example: '20190806125346'
+          cancel_time:
+            type: string
+            format: rfc3339
+            description: 解约时间
+            example: '2017-08-26T09:43:39+08:00'
+          plate:
+            type: object
+            description: 签约车牌
+            required:
+              - plate_no
+              - plate_color
+              - car_type
+            properties:
+              plate_no:
+                type: string
+                description: 车牌号
+                example: 京A12345
+              plate_color:
+                type: string
+                description: 车牌颜色
+                enum:
+                  - UNKNOWN #未知车牌颜色，不可作为请求值
+                  - BLUE #蓝色车牌
+                  - YELLOW #黄色车牌
+                  - BLACK #黑色车牌
+                  - WHITE #白色车牌
+                  - GREEN #绿色车牌
+                  - LIMEGREEN #黄绿色车牌
+              car_type:
+                type: string
+                description: 车辆类型
+                enum:
+                  - UNKNOWN #未知车辆类型，不可作为请求值
+                  - CAR #客车
+                  - TRUCK #货车
+          plate_bind_time:
+            type: string
+            format: rfc3339
+            description: 车牌绑定时间
+            example: '2017-08-26T09:43:39+08:00'

@@ -1,0 +1,102 @@
+post:
+  x-last-updated-at: 2026.12.17
+  x-role:
+    - 直连商户
+    - 服务商
+  tags:
+    - 高速手机+免密支付
+  summary: 预签约
+  description: 商户侧预签约
+  parameters:
+    - name: _
+      in: body
+      required: true
+      schema:
+        type: object
+        required:
+          - appid
+          - plan_id
+          - out_contract_code
+          - notify_url
+          - plate
+        properties:
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888
+          openid:
+            type: string
+            description: 用户标识
+            example: oUpF8uMuAJOM2pxb1Q
+          sub_mchid:
+            type: string
+            description: 子商户号
+            example: '1900000109'
+          sub_appid:
+            type: string
+            description: 子商户公众号ID
+            example: wx8888888888888888
+          sub_openid:
+            type: string
+            description: 子商户AppID下的用户标识
+            example: oUpF8uMuAJOM2pxb1Q
+          plan_id:
+            type: string
+            description: 签约方案ID
+            example: '101164396123311331'
+          out_contract_code:
+            type: string
+            description: 商户侧合同号
+            example: '20190806125346'
+          notify_url:
+            type: string
+            description: 回调通知地址
+            example: https://www.weixin.qq.com/wxpay/pay
+          sign_scene:
+            type: string
+            description: 签约场景
+            enum:
+              - UNKNOWN #未知签约场景，不可作为请求值
+              - MINIPROGRAM #用户在商户小程序内完成签约
+              - APP #用户在商户App内完成签约
+          plate:
+            type: object
+            description: 车牌信息
+            required:
+              - plate_no
+              - plate_color
+              - car_type
+            properties:
+              plate_no:
+                type: string
+                description: 车牌号
+                example: 京A12345
+              plate_color:
+                type: string
+                description: 车牌颜色
+                enum:
+                  - UNKNOWN #未知车牌颜色，不可作为请求值
+                  - BLUE #蓝色车牌
+                  - YELLOW #黄色车牌
+                  - BLACK #黑色车牌
+                  - WHITE #白色车牌
+                  - GREEN #绿色车牌
+                  - LIMEGREEN #黄绿色车牌
+              car_type:
+                type: string
+                description: 车辆类型
+                enum:
+                  - UNKNOWN #未知车辆类型，不可作为请求值
+                  - CAR #客车
+                  - TRUCK #货车
+  responses:
+    '200':
+      schema:
+        type: object
+        required:
+          - pre_sign_token
+        properties:
+          pre_sign_token:
+            type: string
+            description: 预签约码
+            example: 0044de6c799739c2e8534b

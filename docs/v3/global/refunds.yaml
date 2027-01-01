@@ -239,7 +239,7 @@ post:
                 description: 货币类型
                 example: CNY
 get:
-  x-last-updated-at: 2026.12.07
+  x-last-updated-at: 2026.12.30
   x-role:
     - 直连模式
     - 机构模式

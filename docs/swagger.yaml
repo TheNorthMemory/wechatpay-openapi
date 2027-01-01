@@ -1573,6 +1573,18 @@ paths:
     $ref: ./v3/merchantfund/merchant/income-records.yaml
   /v3/merchantfund/partner/income-records:
     $ref: ./v3/merchantfund/partner/income-records.yaml
+  /v3/mobileplus/contract/presign:
+    $ref: ./v3/mobileplus/contract/presign.yaml
+  /v3/mobileplus/contract/querycontractbycontractno:
+    $ref: ./v3/mobileplus/contract/querycontractbycontractno.yaml
+  /v3/mobileplus/contract/querycontractbyoutcontractno:
+    $ref: ./v3/mobileplus/contract/querycontractbyoutcontractno.yaml
+  /v3/mobileplus/contract/terminatecontract:
+    $ref: ./v3/mobileplus/contract/terminatecontract.yaml
+  /v3/mobileplus/orders:
+    $ref: ./v3/mobileplus/orders.yaml
+  /v3/mobileplus/orders/out-trade-no/{out_trade_no}:
+    $ref: ./v3/mobileplus/orders/out-trade-no/{out_trade_no}.yaml
   /v3/multiuse/stocks/{stock_id}/refund-flow:
     $ref: ./v3/multiuse/stocks/{stock_id}/refund-flow.yaml
   /v3/multiuse/stocks/{stock_id}/send-flow:

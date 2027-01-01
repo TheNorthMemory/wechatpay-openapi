@@ -1,0 +1,182 @@
+post:
+  x-last-updated-at: 2026.12.16
+  x-role:
+    - 直连商户
+    - 服务商
+  tags:
+    - 高速手机+免密支付
+  summary: 创建代扣订单
+  description: 商户侧申请高速手机+代扣
+  parameters:
+    - name: _
+      in: body
+      required: true
+      schema:
+        type: object
+        required:
+          - appid
+          - openid
+          - body
+          - out_trade_no
+          - total_fee
+          - notify_url
+          - contract_no
+          - scene_info
+        properties:
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888
+          openid:
+            type: string
+            description: 用户标识
+            example: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
+          sub_appid:
+            type: string
+            description: 子商户公众号ID
+            example: wx8888888888888888
+          sub_mchid:
+            type: string
+            description: 子商户号
+            example: '1900000109'
+          body:
+            type: string
+            description: 商品描述
+            example: 高速通行费
+          detail:
+            type: string
+            description: 商品详情
+            example: example_detail
+          attach:
+            type: string
+            description: 附加数据
+            example: example_attach
+          out_trade_no:
+            type: string
+            description: 商户订单号
+            example: '1217752501201407033233368018'
+          total_fee:
+            type: integer
+            description: 订单金额
+            example: 100
+          currency:
+            type: string
+            description: 货币类型
+            example: CNY
+          goods_tag:
+            type: string
+            description: 订单优惠标记
+            example: example_goods_tag
+          notify_url:
+            type: string
+            description: 回调通知地址
+            example: https://example.com/pay/notify
+          contract_no:
+            type: string
+            description: 签约号
+            example: EE088059BBC9141264F8D14293AD6C4B
+          scene_info:
+            type: object
+            description: 场景信息
+            required:
+              - mobile_plus_info
+            properties:
+              mobile_plus_info:
+                type: object
+                description: 高速手机+场景信息
+                required:
+                  - plate_number
+                  - plate_color
+                  - start_time
+                  - end_time
+                  - car_type
+                  - entrance
+                  - exit
+                properties:
+                  plate_number:
+                    type: string
+                    description: 车牌号
+                    example: 粤B888888
+                  plate_color:
+                    type: string
+                    description: 车牌颜色
+                    enum:
+                      - UNKNOWN #未知车牌颜色，不可作为请求值
+                      - BLUE #蓝色车牌
+                      - YELLOW #黄色车牌
+                      - BLACK #黑色车牌
+                      - WHITE #白色车牌
+                      - GREEN #绿色车牌
+                      - LIMEGREEN #黄绿色车牌
+                  start_time:
+                    type: string
+                    format: rfc3339
+                    description: 入站时间
+                    example: '2017-08-26T09:43:39+08:00'
+                  end_time:
+                    type: string
+                    format: rfc3339
+                    description: 出站时间
+                    example: '2017-08-26T10:43:39+08:00'
+                  channel_type:
+                    type: string
+                    description: 通道类型
+                    enum:
+                      - UNKNOWN #未知通道类型，不可作为请求值
+                      - MOBILE_PLUS #手机+通道，即用户通过手机+方式通行高速
+                  car_type:
+                    type: string
+                    description: 车辆类型
+                    enum:
+                      - UNKNOWN #未知车辆类型，不可作为请求值
+                      - CAR #客车
+                      - TRUCK #货车
+                  entrance:
+                    type: string
+                    description: 入口名称
+                    example: 沿江深圳-大铲湾
+                  exit:
+                    type: string
+                    description: 出口名称
+                    example: 广珠东线-珠海站
+                  carrying_capacity:
+                    type: integer
+                    description: 承载人数
+                    example: 5
+                  carrying_range:
+                    type: string
+                    description: 荷载范围
+                    example: 6-12
+          client_ip:
+            type: string
+            description: 终端IP
+            example: 8.8.8.8
+          device_id:
+            type: string
+            description: 设备ID
+            example: example_device_id
+          outer_id:
+            type: string
+            description: 商户侧用户标识
+            example: example_outer_id
+          version:
+            type: string
+            description: 接口版本号
+            example: '1.0'
+  responses:
+    '200':
+      schema:
+        type: object
+        properties:
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888
+          sub_mchid:
+            type: string
+            description: 子商户号
+            example: '1900000109'
+          sub_appid:
+            type: string
+            description: 子商户公众账号ID
+            example: wx8888888888888888

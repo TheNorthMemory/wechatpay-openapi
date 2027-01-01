@@ -1,0 +1,206 @@
+get:
+  x-last-updated-at: 2026.12.16
+  x-role:
+    - 直连商户
+    - 服务商
+  tags:
+    - 高速手机+免密支付
+  summary: 查询订单详情
+  description: 商户按商户订单号查询高速手机+代扣订单
+  parameters:
+    - name: out_trade_no
+      in: path
+      type: string
+      required: true
+      description: 商户订单号
+      example: '1217752501201407033233368018'
+    - name: sub_mchid
+      in: query
+      type: string
+      required: false
+      description: 子商户号
+      example: '1900000109'
+  responses:
+    '200':
+      schema:
+        type: object
+        required:
+          - mchid
+          - out_trade_no
+          - contract_no
+          - trade_type
+          - trade_state
+          - amount
+          - scene_info
+        properties:
+          appid:
+            type: string
+            description: 公众账号ID
+            example: wx8888888888888888
+          mchid:
+            type: string
+            description: 商户号
+            example: '1900000109'
+          sub_mchid:
+            type: string
+            description: 子商户号
+            example: '1900000109'
+          sub_appid:
+            type: string
+            description: 子商户公众号ID
+            example: wx8888888888888888
+          out_trade_no:
+            type: string
+            description: 商户订单号
+            example: '1217752501201407033233368018'
+          transaction_id:
+            type: string
+            description: 微信支付订单号
+            example: '4200000001202609031234567890'
+          contract_no:
+            type: string
+            description: 签约号
+            example: '2045011120563805041758214605'
+          body:
+            type: string
+            description: 商品描述
+            example: 高速通行费
+          detail:
+            type: string
+            description: 商品详情
+            example: 高速通行费明细
+          attach:
+            type: string
+            description: 附加数据
+            example: 自定义数据
+          trade_type:
+            type: string
+            description: 交易类型
+            enum:
+              - PAP #委托代扣
+          trade_state:
+            type: string
+            description: 交易状态
+            enum:
+              - SUCCESS #支付成功
+              - ACCEPTED #已受理
+              - PAY_FAIL #支付失败
+              - REFUND #转入退款
+              - CLOSED #已关闭
+          trade_state_desc:
+            type: string
+            description: 交易状态描述
+            example: 支付成功
+          bank_type:
+            type: string
+            description: 付款银行
+            example: CMC
+          success_time:
+            type: string
+            format: rfc3339
+            description: 支付完成时间
+            example: 2026-09-03T10:50+08:00
+          payer:
+            type: object
+            description: 支付者
+            required:
+              - openid
+            properties:
+              openid:
+                type: string
+                description: 用户标识
+                example: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
+          amount:
+            type: object
+            description: 订单金额
+            required:
+              - total
+            properties:
+              total:
+                type: integer
+                description: 订单总金额
+                example: 100
+              currency:
+                type: string
+                description: 货币类型
+                example: CNY
+          device_id:
+            type: string
+            description: 设备ID
+            example: DEVICE_001
+          outer_id:
+            type: string
+            description: 商户侧用户标识
+            example: USER_001
+          scene_info:
+            type: object
+            description: 场景信息
+            required:
+              - mobile_plus_info
+            properties:
+              mobile_plus_info:
+                type: object
+                description: 高速手机+场景信息
+                required:
+                  - plate_number
+                  - plate_color
+                  - start_time
+                  - end_time
+                  - car_type
+                  - entrance
+                  - exit
+                properties:
+                  plate_number:
+                    type: string
+                    description: 车牌号
+                    example: 粤B888888
+                  plate_color:
+                    type: string
+                    description: 车牌颜色
+                    enum:
+                      - UNKNOWN #未知车牌颜色，不可作为请求值
+                      - BLUE #蓝色车牌
+                      - YELLOW #黄色车牌
+                      - BLACK #黑色车牌
+                      - WHITE #白色车牌
+                      - GREEN #绿色车牌
+                      - LIMEGREEN #黄绿色车牌
+                  start_time:
+                    type: string
+                    format: rfc3339
+                    description: 入站时间
+                    example: '2017-08-26T09:43:39+08:00'
+                  end_time:
+                    type: string
+                    format: rfc3339
+                    description: 出站时间
+                    example: '2017-08-26T10:43:39+08:00'
+                  channel_type:
+                    type: string
+                    description: 通道类型
+                    enum:
+                      - UNKNOWN #未知通道类型，不可作为请求值
+                      - MOBILE_PLUS #手机+通道，即用户通过手机+方式通行高速
+                  car_type:
+                    type: string
+                    description: 车辆类型
+                    enum:
+                      - UNKNOWN #未知车辆类型，不可作为请求值
+                      - CAR #客车
+                      - TRUCK #货车
+                  entrance:
+                    type: string
+                    description: 入口名称
+                    example: 沿江深圳-大铲湾
+                  exit:
+                    type: string
+                    description: 出口名称
+                    example: 广珠东线-珠海站
+                  carrying_capacity:
+                    type: integer
+                    description: 承载人数
+                    example: 5
+                  carrying_range:
+                    type: string
+                    description: 荷载范围
+                    example: 6-12
